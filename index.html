@@ -888,7 +888,8 @@ function renderRequests() {
       </div>
     </label>`;
   }).join("") || `<div class="empty-msg">표시할 요청 대기 항목이 없어요.</div>`;
-  document.getElementById("req-checked-cnt").textContent = cnt;
+  const cntEl = document.getElementById("req-checked-cnt");
+  if (cntEl) cntEl.textContent = cnt;
   const reqTab = document.querySelector('.tab-btn[data-tab="requests"]');
   if (reqTab) reqTab.textContent = "🙋 개인정보·요청대기 (" + openCnt + ")";
   renderDeleted("req", "req-deleted", hidden, it => `${it.brand} · ${it.title}`);
