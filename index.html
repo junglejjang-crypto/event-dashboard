@@ -215,6 +215,7 @@
   .ch-insta { background: var(--rose-soft); color: var(--rose); }
   .ch-yt { background: var(--amber-soft); color: var(--amber); }
   .ch-pub { background: var(--purple-soft); color: var(--purple); }
+  .ch-prize { background: var(--amber-soft); color: var(--amber); }
   .item-title { font-size: 12.5px; color: var(--text-sub); }
   .item-prize { font-size: 13.5px; font-weight: 700; }
   .item-status { font-size: 12px; font-weight: 700; color: #1a7f37; line-height: 1.45; }
@@ -308,6 +309,16 @@
   .del-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .restore-btn { border: 1px solid var(--primary); color: var(--primary); background: transparent; font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 8px; cursor: pointer; flex-shrink: 0; }
   .empty-msg { grid-column: 1/-1; text-align: center; color: var(--text-sub); font-size: 13px; padding: 14px 0; }
+  /* 💡 추천·미응모 */
+  .rec-card { display: flex; gap: 11px; align-items: flex-start; }
+  .rec-card.checked { border-color: var(--primary); background: var(--primary-soft); }
+  .rec-card.checked .rec-chk { accent-color: var(--primary); }
+  .rec-chk { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; cursor: pointer; }
+  .due-badge { font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: var(--surface-alt); color: var(--text-sub); display: inline-block; margin-left: 5px; vertical-align: middle; white-space: nowrap; }
+  .due-badge.soon { background: var(--rose-soft); color: var(--rose); }
+  .due-badge.over { background: var(--surface-alt); color: var(--text-sub); opacity: .65; }
+  .rec-memo { font-size: 11.5px; font-weight: 700; color: var(--amber); line-height: 1.45; }
+  .rec-tools { display: flex; flex-wrap: wrap; gap: 6px; }
 </style>
 </head>
 <body>
@@ -377,6 +388,7 @@
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="wins">🏆 당첨 (43)</button>
     <button class="tab-btn" data-tab="requests">🙋 개인정보·요청대기 (2)</button>
+    <button class="tab-btn" data-tab="rec">💡 추천·미응모 (<span id="rec-tab-cnt">13</span>)</button>
     <button class="tab-btn" data-tab="pending">📅 발표대기</button>
     <button class="tab-btn" data-tab="public">🏛️ 공공기관</button>
     <button class="tab-btn" data-tab="youtube">📋 응모현황 (303)</button>
@@ -407,6 +419,26 @@
     <p class="hint">자동 응모에서 보류된 항목(개인정보 입력·구글폼/설문·별도 확인 필요)입니다. 인스타 @woobro2025 등으로 추가 응모하는 게 아니라, 체크 후 요청하시면 기본 명의로 지니가 대신 응모/제출해 드립니다.</p>
     <div class="list-grid" id="requests-list"></div>
     <div id="req-deleted"></div>
+  </section>
+
+  <!-- 1-3. 추천·미응모 (아직 응모하지 않은 추천 이벤트 선택 응모) -->
+  <section id="tab-rec" class="hidden">
+    <p class="hint">아직 응모하지 않은 <strong>추천 이벤트·공모전</strong>입니다. 응모할 항목을 체크한 뒤 위 버튼을 누르면 지니에게 그대로 요청이 전달돼요. 체크 상태는 미니앱에 저장됩니다.</p>
+    <div class="toolbar">
+      <div class="chip-group" id="rec-filters">
+        <button class="chip active" data-rec-cat="all">전체 <span data-rec-cnt="all">13</span></button>
+        <button class="chip" data-rec-cat="yt">📺 유튜브 <span data-rec-cnt="yt">7</span></button>
+        <button class="chip" data-rec-cat="insta">📸 인스타 <span data-rec-cnt="insta">4</span></button>
+        <button class="chip" data-rec-cat="pub">🏛️ 공공·설문 <span data-rec-cnt="pub">2</span></button>
+        <button class="chip" data-rec-cat="contest">🏆 공모전 <span data-rec-cnt="contest">0</span></button>
+      </div>
+      <div class="rec-tools">
+        <button class="chip" id="rec-sel-all">현재 목록 전체 선택</button>
+        <button class="chip" id="rec-sel-none">선택 해제</button>
+      </div>
+    </div>
+    <div class="list-grid" id="rec-list"></div>
+    <div id="rec-deleted"></div>
   </section>
 
   <!-- 2. 발표 대기 -->
@@ -704,6 +736,24 @@ const YOUTUBE_LIST = [
   { id:"yt_t21", type:"todo", brand:"현대모비스", title:"12월 모비템 (~12/31)", prize:"네이버페이 10,000원 10명", meta:"12-31 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=eyBMer5CncU" }
 ];
 
+// 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-05 기준)
+// cat: yt(유튜브) · insta(인스타) · pub(공공·설문) · contest(공모전)
+const RECOMMENDED = [
+  { id:"rec_ig_warmemorial", cat:"insta", brand:"전쟁기념관 어린이박물관", title:"어린이박물관 SNS 이벤트", prize:"네이버페이 1만원 (30명)", due:"2026-12-06", announce:"", cond:"팔로우 + 좋아요 + 댓글", meta:"빅맘 님 12/5 공유 · 주말 마감", url:"https://www.instagram.com/p/DgYoZtiTdm4" },
+  { id:"rec_ig_dongnae", cat:"insta", brand:"동래더존한방병원", title:"SNS 이벤트", prize:"배민 1만원 (10명)", due:"2026-12-06", announce:"", cond:"팔로우 + 좋아요 + 댓글", meta:"빅맘 님 12/5 공유 · 주말 마감", url:"https://www.instagram.com/p/DgbUybikvoc" },
+  { id:"rec_ig_yeonam", cat:"insta", brand:"연암공과대", title:"2027 수시 합격 기원 이벤트", prize:"메가MGC 아메리카노 (100명)", due:"2026-12-06", announce:"", cond:"정답 '연암공대 합격기원' 댓글", meta:"빅맘 님 12/5 공유 · 주말 마감", url:"https://www.instagram.com/p/DflrWFhE1Ql" },
+  { id:"rec_ig_barbour", cat:"insta", brand:"바버(Barbour)", title:"크리스마스 이벤트", prize:"타탄 캔버스백 (30명)", due:"2026-12-06", announce:"", cond:"해시태그 #바버크리스마스 댓글", meta:"빅맘 님 12/5 공유 · 주말 마감", url:"https://www.instagram.com/p/DgZgI0omHlx" },
+  { id:"rec_yt_mirae", cat:"yt", brand:"미래에셋 스마트머니", title:"〈두 친구 EP.1〉", prize:"버거킹 몬스터와퍼세트 (80명)", due:"2026-12-08", announce:"12/10", cond:"유튜브 댓글 + 네이버폼", meta:"빅맘 님 12/5 08:56 공유", url:"https://www.youtube.com/watch?v=36LJnEfXx4E" },
+  { id:"rec_yt_library", cat:"yt", brand:"법원도서관", title:"〈판례 대 판례 3화〉", prize:"네이버페이 5천원 (30명)", due:"2026-12-09", announce:"12/10", cond:"영상 댓글", meta:"빅맘 님 12/5 08:56 공유", url:"https://www.youtube.com/watch?v=qibB2Xyc7Wo" },
+  { id:"rec_yt_aussie", cat:"yt", brand:"호주청정우", title:"〈채고의 식탁 3 EP.1〉", prize:"와규 선물세트·올리브영 1만원 등", due:"2026-12-09", announce:"12/16", cond:"댓글 + 구글폼 제출", meta:"빅맘 님 12/5 08:56 공유", url:"https://www.youtube.com/watch?v=IP6c8S8lomY" },
+  { id:"rec_yt_hsad", cat:"yt", brand:"HSAD", title:"〈영업비밀 EP.2〉", prize:"네이버페이 1만원 (15명)", due:"2026-12-10", announce:"12/11", cond:"댓글 + 구글폼 제출", meta:"빅맘 님 12/5 08:56 공유", url:"https://www.youtube.com/watch?v=rLfB9GEWLJw" },
+  { id:"rec_yt_nh", cat:"yt", brand:"NH농협중앙회", title:"〈제철대첩 EP.12〉", prize:"농협맛선 과일 미니 (50명)", due:"2026-12-10", announce:"12/15", cond:"정답 '순무청' 댓글", meta:"빅맘 님 12/5 08:56 공유", url:"https://www.youtube.com/watch?v=HiCV9bDG4KU" },
+  { id:"rec_pub_gyeyang_sns", cat:"pub", brand:"인천 계양구", title:"2026 계양구 공식 SNS 만족도 조사", prize:"파리바게뜨 티라미수 케이크 (30명)", due:"2026-12-11", announce:"12/17", cond:"SNS 1곳 구독 + 설문 + 완료댓글·좋아요", meta:"고단가 루틴 이월 후보 · 폼은 게시물에서 확인", url:"https://blog.naver.com/gyeyang_gu" },
+  { id:"rec_yt_lg", cat:"yt", brand:"LG그룹", title:"〈스마일 모먼트〉", prize:"네이버페이 1만원 (50명)", due:"2026-12-13", announce:"12/16", cond:"영상 댓글", meta:"빅맘 님 12/5 08:56 공유", url:"https://www.youtube.com/watch?v=tl4tO4LSm6c" },
+  { id:"rec_pub_saemaul", cat:"pub", brand:"새마을운동중앙회", title:"2026 SNS 만족도 설문", prize:"투썸 스초생(5)·올리브영 5천원(20)·투썸 아아(25)", due:"2026-12-14", announce:"12/17", cond:"구글폼 설문 제출", meta:"고단가 루틴 이월 후보", url:"https://forms.gle/ZGEJiNNKAmtqoeTy8" },
+  { id:"rec_yt_baemin", cat:"yt", brand:"배달의민족", title:"〈12월 배민소식〉", prize:"커피 기프티콘 (10명)", due:"2026-12-15", announce:"12/21", cond:"영상 댓글", meta:"빅맘 님 12/5 08:56 공유", url:"https://www.youtube.com/watch?v=q2ZYoX82oPA" }
+];
+
 const WIN_STATES = [
   { key:"done", label:"수령 완료", cls:"st-done" },
   { key:"form", label:"폼 제출", cls:"st-form" },
@@ -717,7 +767,8 @@ const PEND_STATES = [
 ];
 
 let curFilter = "all", curQuery = "", curPFilter = "all", curPubFilter = "all", curYtFilter = "all", curSort = "new";
-const delOpen = { req: false, pend: false, pub: false };
+const delOpen = { req: false, pend: false, pub: false, rec: false };
+let curRecCat = "all";
 
 function isDeleted(kind, id) { return localStorage.getItem("del_" + kind + "_" + id) === "1"; }
 function delItem(kind, id) { localStorage.setItem("del_" + kind + "_" + id, "1"); }
@@ -726,6 +777,7 @@ function rerenderKind(kind) {
   if (kind === "req") renderRequests();
   else if (kind === "pend") renderPending();
   else if (kind === "pub") renderPublic();
+  else if (kind === "rec") renderRecommended();
 }
 function renderDeleted(kind, panelId, hidden, labelFn) {
   const panel = document.getElementById(panelId);
@@ -921,11 +973,68 @@ function renderRequests() {
   }));
 }
 
+function getRecChecked(id) { return localStorage.getItem("rec_sel_" + id) === "1"; }
+function recDueInfo(it) {
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const target = new Date(it.due + "T00:00:00");
+  const days = Math.round((target - now) / 86400000);
+  const md = Number(it.due.slice(5, 7)) + "/" + Number(it.due.slice(8, 10));
+  if (days < 0) return { text: md + " 마감 지남", cls: "over" };
+  if (days <= 2) return { text: "~" + md + " 마감임박", cls: "soon" };
+  return { text: "~" + md, cls: "" };
+}
+function renderRecommended() {
+  const box = document.getElementById("rec-list");
+  if (!box) return;
+  const visible = RECOMMENDED.filter(it => !isDeleted("rec", it.id));
+  const hidden = RECOMMENDED.filter(it => isDeleted("rec", it.id));
+  const list = visible.filter(it => curRecCat === "all" || it.cat === curRecCat)
+    .slice().sort((a, b) => String(a.due).localeCompare(String(b.due)));
+  const catLabel = { yt: ["📺 유튜브", "ch-yt"], insta: ["📸 인스타", "ch-insta"], pub: ["🏛️ 공공·설문", "ch-pub"], contest: ["🏆 공모전", "ch-prize"] };
+  const cnt = visible.filter(it => getRecChecked(it.id)).length;
+  box.innerHTML = list.map(it => {
+    const chk = getRecChecked(it.id);
+    const cb = catLabel[it.cat] || ["기타", "ch-pub"];
+    const due = recDueInfo(it);
+    return `<div class="item-card rec-card ${chk ? 'checked' : ''}">
+      <input class="rec-chk" type="checkbox" data-rec-id="${it.id}" ${chk ? 'checked' : ''} aria-label="${it.brand} 선택">
+      <div class="req-body">
+        <div class="item-brand">${it.brand}<span class="badge ${cb[1]}">${cb[0]}</span><span class="due-badge ${due.cls}">${due.text}</span></div>
+        <div class="item-title">${it.title}</div>
+        <div class="item-prize">${it.prize}</div>
+        <div class="rec-memo">${it.cond}</div>
+        <div class="item-foot"><span>${it.meta}${it.announce ? " · 발표 " + it.announce : ""}</span><span class="foot-right"><a class="ext-link" href="${it.url}" target="_blank" rel="noopener noreferrer">원문 보기</a><button class="del-btn" data-del-rec="${it.id}">삭제</button></span></div>
+      </div>
+    </div>`;
+  }).join("") || `<div class="empty-msg">표시할 추천 항목이 없어요.</div>`;
+  document.querySelectorAll("[data-rec-cat]").forEach(c => c.classList.toggle("active", c.getAttribute("data-rec-cat") === curRecCat));
+
+  const cntEl = document.getElementById("rec-checked-cnt");
+  if (cntEl) cntEl.textContent = cnt;
+  const tabCnt = document.getElementById("rec-tab-cnt");
+  if (tabCnt) tabCnt.textContent = visible.length;
+  const setCnt = (k, n) => { const el = document.querySelector('[data-rec-cnt="' + k + '"]'); if (el) el.textContent = n; };
+  setCnt("all", visible.length);
+  ["yt", "insta", "pub", "contest"].forEach(k => setCnt(k, visible.filter(it => it.cat === k).length));
+
+  renderDeleted("rec", "rec-deleted", hidden, it => `${it.brand} · ${it.prize}`);
+
+  box.querySelectorAll("[data-rec-id]").forEach(el => el.addEventListener("change", () => {
+    localStorage.setItem("rec_sel_" + el.getAttribute("data-rec-id"), el.checked ? "1" : "0");
+    renderRecommended();
+  }));
+  box.querySelectorAll("[data-del-rec]").forEach(b => b.addEventListener("click", (e) => {
+    e.preventDefault(); e.stopPropagation();
+    delItem("rec", b.getAttribute("data-del-rec"));
+    renderRecommended();
+  }));
+}
+
 document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   const tab = btn.getAttribute("data-tab");
-  ["wins", "requests", "pending", "public", "youtube"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab));
+  ["wins", "requests", "rec", "pending", "public", "youtube"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab));
 }));
 
 document.querySelectorAll("#win-filters .chip").forEach(c => c.addEventListener("click", () => {
@@ -950,9 +1059,24 @@ document.querySelectorAll("#yt-filters .chip").forEach(c => c.addEventListener("
   document.querySelectorAll("#yt-filters .chip").forEach(x => x.classList.remove("active"));
   c.classList.add("active"); curYtFilter = c.getAttribute("data-yt"); renderYoutube();
 }));
+document.querySelectorAll("#rec-filters .chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll("#rec-filters .chip").forEach(x => x.classList.remove("active"));
+  c.classList.add("active"); curRecCat = c.getAttribute("data-rec-cat"); renderRecommended();
+}));
+document.getElementById("rec-sel-all").addEventListener("click", () => {
+  RECOMMENDED.filter(it => !isDeleted("rec", it.id))
+    .filter(it => curRecCat === "all" || it.cat === curRecCat)
+    .forEach(it => localStorage.setItem("rec_sel_" + it.id, "1"));
+  renderRecommended();
+});
+document.getElementById("rec-sel-none").addEventListener("click", () => {
+  RECOMMENDED.forEach(it => localStorage.setItem("rec_sel_" + it.id, "0"));
+  renderRecommended();
+});
 
 renderWins();
 renderRequests();
+renderRecommended();
 renderPending();
 renderPublic();
 renderYoutube();
