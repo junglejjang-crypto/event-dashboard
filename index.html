@@ -1270,7 +1270,7 @@ const YT_DATA = Array.from(document.querySelectorAll('#youtube-list .item-card[d
   else if (ann.date) bucket = ann.date === BASE_DATE ? "today" : (ann.date > BASE_DATE ? "future" : "past");
   return { no: i + 1, brand, title, prize: prizeEl ? prizeEl.textContent.trim() : "",
     note: noteEl ? noteEl.textContent.trim() : "", url: linkEl ? linkEl.getAttribute("href") : "",
-    win, ann, bucket };
+    win, ann, bucket, cardEl: card };
 });
 
 // 발표 점검으로 결과가 확정된 유튜브 항목(최근 점검분)
@@ -1290,6 +1290,7 @@ const modalSearch = document.getElementById("modal-search");
 let modalLastFocus = null;
 
 function openDetailModal(opt) {
+  restoreRowLinks();
   document.getElementById("modal-kind").textContent = opt.kind || "상세 현황";
   document.getElementById("modal-title").textContent = opt.title || "";
   document.getElementById("modal-sub").innerHTML = opt.sub || "";
@@ -1300,11 +1301,13 @@ function openDetailModal(opt) {
   document.body.style.overflow = "hidden";
   modalLastFocus = document.activeElement;
   modalBody.scrollTop = 0;
+  mountRowLinks();
   const cb = document.getElementById("modal-close");
   if (cb && cb.focus) cb.focus({ preventScroll: true });
 }
 function closeDetailModal() {
   modal.hidden = true;
+  restoreRowLinks();
   document.body.style.overflow = "";
   if (modalLastFocus && modalLastFocus.focus) modalLastFocus.focus({ preventScroll: true });
 }
@@ -1332,8 +1335,28 @@ function ytRow(it, i) {
     </div>
     <div class="m-prize">${esc(it.prize || "경품 미기재")}</div>
     ${it.note ? `<div class="m-note">${esc(it.note)}</div>` : ""}
-    <div class="m-foot"><span>${esc(annText)}</span>${it.url ? `<a class="ext-link" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">원문 열기 ↗</a>` : `<span>원문 링크 미기재</span>`}</div>
+    <div class="m-foot"><span>${esc(annText)}</span>${it.url ? `<span class="m-link-slot" data-link-idx="${it.no - 1}"></span>` : `<span>원문 링크 미기재</span>`}</div>
   </div>`;
+}
+
+// 응모현황 카드에 있는 원문 <a>를 모달로 옮겨 붙였다가 닫을 때 되돌린다
+// (미니앱은 파일에 적힌 <a href>만 링크로 열어 주기 때문)
+const movedLinks = [];
+function restoreRowLinks() {
+  while (movedLinks.length) {
+    const m = movedLinks.pop();
+    if (m.next && m.next.parentNode === m.parent) m.parent.insertBefore(m.el, m.next);
+    else m.parent.appendChild(m.el);
+  }
+}
+function mountRowLinks() {
+  modalBody.querySelectorAll("[data-link-idx]").forEach(slot => {
+    const d = YT_DATA[Number(slot.getAttribute("data-link-idx"))];
+    const a = d && d.cardEl ? d.cardEl.querySelector("a.ext-link") : null;
+    if (!a) { slot.textContent = "원문 링크 미기재"; return; }
+    movedLinks.push({ el: a, parent: a.parentNode, next: a.nextSibling });
+    slot.appendChild(a);
+  });
 }
 
 const YT_LABEL = {
