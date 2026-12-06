@@ -843,51 +843,6 @@ const PUBLIC_APPS = [
   { id:"pub33", brand:"전남광주통합특별시 광산구", title:"2026 SNS 채널 만족도 조사", prize:"배달앱 1만원 쿠폰 100명", date:"12-05 응모", announce:"12-15 발표", status:"done" }
 ];
 
-const YOUTUBE_LIST = [
-  // 응모 완료 건
-  { id:"yt_d1", type:"applied", brand:"KTV국민방송", title:"2026 KTV 나의 최애 영상은? (좋아요+폼)", prize:"파파존스 L+콜라 100명", meta:"11-30 완료 · 발표 12-08", url:"https://www.youtube.com/watch?v=nEj1Tw6atPE" },
-  { id:"yt_d2", type:"applied", brand:"용산구청", title:"용산설화 EP.1 108계단의 흔적", prize:"CJ 4만 · 쿠팡 5천 · 담요", meta:"11-30 완료 · 발표 12-21", url:"https://www.youtube.com/watch?v=477VmY5jZpo" },
-  { id:"yt_d3", type:"applied", brand:"SK텔레콤", title:"숨고 SKT관 결합 선언 댓글", prize:"네이버페이 10,000원 45명", meta:"11-30 완료 · 발표 12-10", url:"https://www.youtube.com/watch?v=RjM-MfUvRIY" },
-  { id:"yt_d4", type:"applied", brand:"KOLON 코오롱", title:"노래 급습 코오롱송 댓글", prize:"헬리녹스 자켓 · 네페 1만", meta:"11-30 완료 · 발표 12-09", url:"https://www.youtube.com/watch?v=IFI4S3PSU3c" },
-  { id:"yt_d5", type:"applied", brand:"강남구", title:"낭만배출 김사부 Shorts + 구글폼", prize:"올리브영 10,000원 20명", meta:"11-30 완료 · 발표 12-09", url:"https://www.youtube.com/shorts/2rMUfncE3-8" },
-  { id:"yt_d6", type:"applied", brand:"송파구 (송파TV)", title:"송파TV 만족도 조사 설문", prize:"마샬 스탠모어3 · CJ 10만", meta:"11-30 완료 · 발표 12-14", url:"https://forms.gle/XZsmzACb6dMfHR5R7" },
-  { id:"yt_d7", type:"applied", brand:"인천관광공사", title:"여행다큐 인천은 좋다 댓글", prize:"네페 5천 · 메가커피", meta:"11-30 완료 · 발표 12-09", url:"https://www.youtube.com/watch?v=RxvzMD9NH5E" },
-  { id:"yt_d8", type:"applied", brand:"국토교통부", title:"2026 감사 캠페인 댓글+폼", prize:"배달의민족 10,000원 500명", meta:"11-29 완료 · 발표 12-07", url:"https://www.youtube.com/watch?v=gjQKvi7MFT0" },
-  { id:"yt_d9", type:"applied", brand:"보건복지부TV", title:"혼자 돌봄에서 함께 더봄으로+폼", prize:"배달의민족 10,000원 100명", meta:"11-29 완료 · 발표 12-04", url:"https://www.youtube.com/watch?v=QHmH-ZesisU" },
-  { id:"yt_d10", type:"applied", brand:"국가보훈부", title:"순국선열의 노래 AI 리믹스", prize:"커피 기프티콘 50명", meta:"기응모 확인 · 발표 12-11", url:"https://www.youtube.com/watch?v=cbohmjc87ic" },
-
-  // 2026-12-05 대시보드 선택분 응모 완료
-  { id:"yt_a_mirae", type:"applied", brand:"미래에셋 스마트머니", title:"〈두 친구 EP.1〉 댓글+네이버폼", prize:"버거킹 몬스터와퍼세트 80명", meta:"12-05 댓글·네이버폼 완료(직접 접수) · 발표 12-10", url:"https://www.youtube.com/watch?v=36LJnEfXx4E" },
-  { id:"yt_a_library", type:"applied", brand:"법원도서관", title:"〈판례 대 판례 3화〉 영상 댓글", prize:"네이버페이 5,000원 30명", meta:"12-05 완료 · 발표 12-10", url:"https://www.youtube.com/watch?v=qibB2Xyc7Wo" },
-  { id:"yt_a_hsad", type:"applied", brand:"HSAD", title:"〈영업비밀 EP.2〉 댓글+구글폼", prize:"네이버페이 10,000원 15명", meta:"12-05 완료 · 발표 12-11", url:"https://www.youtube.com/watch?v=rLfB9GEWLJw" },
-  { id:"yt_a_nh", type:"applied", brand:"NH농협중앙회", title:"〈제철대첩 EP.12〉 정답 '순무청'", prize:"농협맛선 과일 미니 50명", meta:"12-05 완료 · 발표 12-15", url:"https://www.youtube.com/watch?v=HiCV9bDG4KU" },
-  { id:"yt_a_lg", type:"applied", brand:"LG그룹", title:"〈스마일 모먼트〉 영상 댓글", prize:"네이버페이 10,000원 50명", meta:"12-05 완료 · 발표 12-16", url:"https://www.youtube.com/watch?v=tl4tO4LSm6c" },
-  { id:"yt_a_baemin", type:"applied", brand:"배달의민족", title:"〈12월 배민소식〉 영상 댓글", prize:"커피 기프티콘 10명", meta:"12-05 완료 · 발표 12-21", url:"https://www.youtube.com/watch?v=q2ZYoX82oPA" },
-
-  // 직접 응모 후보 (오늘 12/2 빅맘 공유 + 핫딜헌터 마감 임박순)
-  { id:"yt_t1", type:"todo", brand:"경북신용보증재단", title:"[오늘 12/2 마감] 커뮤니티 댓글", prize:"배달의민족 상품권", meta:"12-02 마감 · 순수 댓글", url:"https://www.youtube.com/post/UgkxhFB07jwaIAOaMaUjqOFdcFHa-3Oh1i2w" },
-  { id:"yt_t2", type:"todo", brand:"코웨이", title:"[오늘 12/2 마감] 영상 댓글", prize:"투썸플레이스", meta:"12-02 마감 · 순수 댓글", url:"https://www.youtube.com/watch?v=NlblVpvK8Z8" },
-  { id:"yt_t3", type:"todo", brand:"동원그룹", title:"[오늘 12/2 마감] 영상 댓글", prize:"치킨 기프티콘", meta:"12-02 마감 · 순수 댓글", url:"https://www.youtube.com/watch?v=B0wOoh7_r5k" },
-  { id:"yt_t4", type:"todo", brand:"한강유역환경청", title:"[오늘 12/2 마감] 구글폼 제출", prize:"네이버페이 10,000원 50명", meta:"12-02 마감 · 발표 12-04", url:"https://forms.gle/g3BRHbQkmXdHBngr9" },
-  { id:"yt_t5", type:"todo", brand:"NH농협은행", title:"퀴즈 정답 '살뤼' (~12/3)", prize:"던킨 10개입", meta:"12-03 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=zg-tLVKHzko" },
-  { id:"yt_t6", type:"todo", brand:"대구광역시 남구", title:"커뮤니티 이벤트 (~12/3)", prize:"치킨 21명", meta:"12-03 마감 · 순수 댓글", url:"https://www.youtube.com/post/UgkxKqSHC9n_VXqZ3XwDov8IBpIXaKrkpt1e" },
-  { id:"yt_t7", type:"todo", brand:"배민커넥트", title:"영상 댓글 (~12/4)", prize:"배민 5,000원 60명", meta:"12-04 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=vjisK_EVbYg" },
-  { id:"yt_t8", type:"todo", brand:"경북신용보증재단 #2", title:"커뮤니티 댓글 (~12/4)", prize:"네이버페이 10,000원", meta:"12-04 마감 · 순수 댓글", url:"https://www.youtube.com/post/UgkxQt3u5tjX1YGMdUO-3OtQLGRCtwF_ksig" },
-  { id:"yt_t9", type:"todo", brand:"한국산업은행", title:"영상 댓글 (~12/4)", prize:"네이버페이 20명", meta:"12-04 마감 · 순수 댓글", url:"https://www.youtube.com/watch?v=q50ZMWdiRAc" },
-  { id:"yt_t10", type:"todo", brand:"경기 광주시의회", title:"유튜브 이벤트 (~12/5)", prize:"이디야 10,000원 100명", meta:"12-05 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=ijmic63Fopw" },
-  { id:"yt_t11", type:"todo", brand:"LG그룹", title:"영상 댓글 (~12/6)", prize:"네이버페이 10,000원 50명", meta:"12-06 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=gujvclhDGHA" },
-  { id:"yt_t12", type:"todo", brand:"CJ그룹", title:"영상 댓글 (~12/6)", prize:"발뮤다 리베이커·교촌·올영", meta:"12-06 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=4_kT-XrUljg" },
-  { id:"yt_t13", type:"todo", brand:"대한민국정부", title:"영상 댓글 (~12/6)", prize:"문화상품권 3만·뷰티·커피 75명", meta:"12-06 마감 · 발표 12-17", url:"https://www.youtube.com/watch?v=JEMDwEmIV4Y" },
-  { id:"yt_t14", type:"todo", brand:"질병관리청", title:"영상 댓글 (~12/7)", prize:"투썸 스초생 20명", meta:"12-07 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=wYHRL2E_cR4" },
-  { id:"yt_t15", type:"todo", brand:"경산시", title:"영상 댓글 (~12/8)", prize:"에어팟5 · 배라 · 스벅 141명", meta:"12-08 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=cQQi9srPQuU" },
-  { id:"yt_t16", type:"todo", brand:"호주청정우", title:"커뮤니티 댓글 (~12/9)", prize:"와규 세트", meta:"12-09 마감 · 순수 댓글", url:"https://www.youtube.com/post/UgkxG19Olr33EZgMYizTpcnN3JWEknW4fnRG" },
-  { id:"yt_t17", type:"todo", brand:"부산진구", title:"영상 댓글 (~12/10)", prize:"다이슨 에어랩·네페 1만 100명", meta:"12-10 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=IpNfICP7HoY" },
-  { id:"yt_t18", type:"todo", brand:"삼우종합건축사사무소", title:"영상 댓글 (~12/11)", prize:"네이버페이 20,000원 5명", meta:"12-11 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=FdkyQ7870Os" },
-  { id:"yt_t19", type:"todo", brand:"이마트", title:"영상 댓글 (~12/13)", prize:"이마티콘 30,000원 10명", meta:"12-13 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=tGHdGJSvezg" },
-  { id:"yt_t20", type:"todo", brand:"부산광역시", title:"영상 댓글 (~12/14)", prize:"네이버페이 10,000원 10명", meta:"12-14 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=7ht1cmFIMTA" },
-  { id:"yt_t21", type:"todo", brand:"현대모비스", title:"12월 모비템 (~12/31)", prize:"네이버페이 10,000원 10명", meta:"12-31 마감 · 빅맘 공유", url:"https://www.youtube.com/watch?v=eyBMer5CncU" }
-];
-
 // 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-05 기준)
 // cat: yt(유튜브) · insta(인스타) · pub(공공·설문) · contest(공모전)
 const RECOMMENDED = [
