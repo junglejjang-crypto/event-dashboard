@@ -363,7 +363,7 @@
   .modal-close { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-sub); font-family: inherit; font-size: 15px; line-height: 1; cursor: pointer; }
   .modal-filter { padding: 9px 16px 0; flex: 0 0 auto; }
   .modal-filter[hidden] { display: none; }
-  .modal-filter input { width: 100%; border: 1px solid var(--border); background: var(--surface-alt); border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 13px; color: var(--text); }
+  .modal-filter input { width: 100%; border: 1px solid var(--border); background: var(--surface-alt); border-radius: 10px; padding: 9px 11px; font-family: inherit; font-size: 16px; color: var(--text); }
   .modal-body { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 11px 16px calc(18px + env(safe-area-inset-bottom)); flex: 1 1 auto; }
   .m-item { border: 1px solid var(--border); border-radius: 12px; padding: 10px 11px; margin-bottom: 8px; }
   .m-item[hidden] { display: none; }
@@ -1341,6 +1341,8 @@ const YT_LABEL = {
   win: ["🎉 유튜브 당첨", "당첨 확인된 유튜브 응모예요 — #56 대구광역시 시민의삶 EP.28 · 투썸 기프티콘(가액 미기재)."],
   today: ["📅 오늘(12/6) 발표", "오늘 발표 예정이지만 아직 결과가 게시되지 않은 건이에요(발표 전)."],
   future: ["📅 발표 예정", "발표일이 오늘(12/6)보다 뒤로 잡혀 있는 응모예요."],
+  pending: ["⏳ 발표대기 (최근 점검분)", "12/3~12/6 발표 점검에서 아직 당첨 발표가 확인되지 않은 건이에요."],
+  miss: ["❌ 미당첨 확정 (최근 점검분)", "12/3~12/6 발표 점검에서 미당첨으로 확정된 건이에요."],
   past: ["⏳ 발표일 경과 · 결과 미기록", "발표일이 지났는데 시트에 결과가 기록되지 않은 건이에요. 당첨자 공지·DM 확인이 필요해요."],
   unknown: ["❔ 발표일 미정", "시트에 발표일이 비었거나 '미확인·대댓글 개별 안내'처럼 날짜가 정해지지 않은 건이에요."]
 };
@@ -1511,6 +1513,7 @@ winsBox.addEventListener("click", e => {
 });
 winsBox.addEventListener("keydown", e => {
   if (e.key !== "Enter" && e.key !== " ") return;
+  if (e.target.closest("button, a")) return;
   const card = e.target.closest("[data-win-card]");
   if (card) { e.preventDefault(); openWinDetail(card.getAttribute("data-win-card")); }
 });
