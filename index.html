@@ -97,7 +97,7 @@
   }
   .kpi-row {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
     gap: 10px;
     margin-bottom: 12px;
   }
@@ -111,6 +111,22 @@
   .kpi-val.green { color: var(--primary); }
   .kpi-val.blue { color: var(--accent); }
   .kpi-sub { font-size: 11px; color: var(--text-sub); margin-top: 2px; }
+  /* 📺 유튜브 응모·당첨 현황 */
+  .yt-summary { margin-bottom: 12px; }
+  .yt-sum-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 10px; }
+  .yt-sum-head strong { font-size: 14px; }
+  .yt-sum-head span { font-size: 11px; color: var(--text-sub); }
+  .yt-stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 8px; }
+  .yt-stat { background: var(--surface-alt); border-radius: 10px; padding: 8px 9px; }
+  .yt-stat b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .yt-stat span { font-size: 10.5px; color: var(--text-sub); line-height: 1.35; display: block; margin-top: 2px; }
+  .yt-stat.win b { color: var(--primary); }
+  .yt-stat.today b { color: var(--rose); }
+  .yt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .yt-chips button { border: 1px solid var(--border); background: var(--surface); color: var(--text-sub); font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+  .yt-chips button:active { background: var(--primary-soft); color: var(--primary); }
+  .yt-note { margin-top: 9px; font-size: 11.5px; color: var(--text-sub); line-height: 1.55; }
+  .yt-note strong { color: var(--text); }
   .bar-chart { display: flex; flex-direction: column; gap: 8px; }
   .bar-row { display: flex; flex-direction: column; gap: 4px; }
   .bar-head { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; }
@@ -326,7 +342,7 @@
   <header>
     <div class="title-block">
       <h1>🏆 이벤트 당첨·응모 대시보드</h1>
-      <p>2026-12-05 23:05 기준 · 당첨 43건(LG유플러스 치킨 폼 제출 완료) · 시트 269 + 12/4~5 응모 45 = 314건</p>
+      <p>2026-12-06 09:55 기준 · 당첨 43건(LG유플러스 치킨 폼 제출 완료) · 응모 314건(유튜브 245·인스타 31·기타 38) · 12/6 발표 점검 반영</p>
     </div>
   </header>
 
@@ -347,6 +363,11 @@
           <div class="kpi-label">발표 대기</div>
           <div class="kpi-val blue" id="kpi-pending">0건</div>
           <div class="kpi-sub">인스타·유튜브·공공</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">📺 유튜브 응모</div>
+          <div class="kpi-val">245건</div>
+          <div class="kpi-sub">당첨 1 · 오늘 발표 3</div>
         </div>
       </div>
       <div class="bar-chart">
@@ -381,8 +402,8 @@
 
 
   <div class="today-strip">
-    <strong>🆕 오늘(12/5) 새 응모 17건</strong>
-    <span>공공 설문·퀴즈 5건(KIOST·계양구·충남관광·비짓부산·광산구) · 인스타 1건(전통시장육성재단 친구태그 댓글 보완) · 대시보드 선택 11건(인스타 3·공공 2·유튜브 6, 계양구·미래에셋은 봉자 님 직접 접수) · 신규 당첨 0건</span>
+    <strong>🔍 오늘(12/6) 발표 점검 · 신규 당첨 0건</strong>
+    <span>거창군(12/5 발표) <b>미당첨 확정</b> — 커뮤니티 당첨자 50명 명단에 @빠우삐롱 없음 · 오늘 발표 3건(추성웅 KFC 밤 대댓글·키버덕 22시 고정댓글·박곰희TV 21시 커뮤니티)은 <b>발표 전</b> · 배민외식업광장(마감 12/6) 대댓글 대기 · K Car는 응모 기록 없음 · 공유 시트 신규 0건(공유장부 12-05 22:33 / 유튜브시트 번호 #269)</span>
   </div>
 
   <nav class="tabs" role="tablist">
@@ -396,11 +417,36 @@
 
   <!-- 1. 당첨 내역 -->
   <section id="tab-wins">
+    <div class="card yt-summary">
+      <div class="yt-sum-head">
+        <strong>📺 유튜브 응모·당첨 현황</strong>
+        <span>2026-12-06 09:55 기준 · 유튜브응모현황 시트 142행(유튜브 119·기타 24) + 응모현황 314건 대조</span>
+      </div>
+      <div class="yt-stat-row">
+        <div class="yt-stat"><b>245</b><span>유튜브 응모</span></div>
+        <div class="yt-stat win"><b>1</b><span>유튜브 당첨<br>(가액 미확정)</span></div>
+        <div class="yt-stat today"><b>3</b><span>오늘(12/6) 발표<br>발표 전</span></div>
+        <div class="yt-stat"><b>63</b><span>발표 예정</span></div>
+        <div class="yt-stat"><b>138</b><span>발표일 경과<br>결과 미기록</span></div>
+        <div class="yt-stat"><b>41</b><span>발표일 미정</span></div>
+      </div>
+      <div class="yt-chips">
+        <button data-sum-ch="all">전체 응모 314</button>
+        <button data-sum-ch="yt">📺 유튜브 응모 245</button>
+        <button data-sum-ch="insta">📸 인스타 31</button>
+        <button data-sum-ch="etc">🏛️ 기타 38</button>
+      </div>
+      <div class="yt-note">
+        <strong>최근 점검분(발표대기 탭)</strong> 유튜브 대기 13건 · 미당첨 확정 4건 · 당첨 1건(시트 #56 대구광역시 시민의삶 EP.28 · 투썸 기프티콘).<br>
+        <strong>12/6 확인</strong> 거창군(12/5 발표) <b>미당첨</b> — 커뮤니티 당첨자 50명 명단에 @빠우삐롱 없음 · K Car(12/4 발표)는 봉자 님 <b>응모 기록 없음</b>(두 시트·대시보드 전수) · 추성웅 KFC·키버덕·박곰희TV는 오늘 밤 발표 예정.
+      </div>
+    </div>
     <div class="toolbar">
       <div class="chip-group" id="win-filters">
         <button class="chip active" data-filter="all">전체 43</button>
         <button class="chip" data-filter="b">봉자 29</button>
         <button class="chip" data-filter="m">빅맘 14</button>
+        <button class="chip" data-filter="yt">📺 유튜브 당첨 1</button>
         <button class="chip" data-filter="todo">미수령/확인필요</button>
       </div>
       <div class="chip-group" id="win-sorts">
@@ -451,7 +497,7 @@
         <button class="chip" data-pfilter="insta">📸 인스타</button>
       </div>
     </div>
-    <p class="hint">배지를 탭하면 <strong>대기 중 → 당첨 🎉 → 미당첨</strong> 순으로 상태가 저장돼요.</p>
+    <p class="hint">배지를 탭하면 <strong>대기 중 → 당첨 🎉 → 미당첨</strong> 순으로 상태가 저장돼요. · 12/6 확인: K Car(케이카)는 봉자 님 응모 기록이 없어 점검 대상에서 제외했어요.</p>
     <div id="pending-list"></div>
     <div id="pending-deleted"></div>
   </section>
@@ -475,11 +521,12 @@
       <div class="crew-box"><strong>🐰 지니 (12/5)</strong>10시 고단가 신규 5건 제출(KIOST·계양구 관광·충남관광·비짓부산·광산구) + 전통시장육성재단 댓글 보완 · 22시 대시보드 선택 11건(인스타 3·공공 2·유튜브 6) 중 9건 완료, 보류 2건은 봉자 님 직접 접수로 마감 · 주말이라 인스타 루틴은 쉼</div>
       <div class="crew-box"><strong>🤝 빅맘 (12/5)</strong>11:26 인스타 13건 공유(월요일 이후 유효) → 12/7 08시·15시 회차 후보로 적재 · 주말 마감 2건(연암공대·바버)은 12/6까지</div>
       <div class="crew-box"><strong>🤖 피클지원봇 (12/5)</strong>주말 휴무 · 공유 장부 12-05 신규 6건 모두 [타계정완료] 표시 확인 <a class="ext-link" href="https://docs.google.com/spreadsheets/d/1IKjsYwxb98ZJoSks_yqo7wsPO2A6ahIPSwwXgcbDCeo/edit" target="_blank" rel="noopener noreferrer">공유시트 ↗</a></div>
+      <div class="crew-box"><strong>🐰 지니 (12/6)</strong>09:55 유튜브 발표 점검 — 거창군 12/5 커뮤니티 당첨자 50명 대조 → 미당첨 확인 · 오늘 발표 3건(추성웅 KFC·키버덕·박곰희TV)은 발표 전 · 공유 시트 신규 행 0건</div>
     </div>
     <div class="toolbar">
       <div class="chip-group" id="yt-filters">
         <button class="chip active" data-yt="all">전체 314</button>
-        <button class="chip" data-yt="today">🆕 오늘 17</button>
+        <button class="chip" data-yt="today">🆕 12/5 응모 17</button>
         <button class="chip" data-yt="yt">📺 유튜브 245</button>
         <button class="chip" data-yt="insta">📸 인스타 31</button>
         <button class="chip" data-yt="etc">🏛️ 그 외 38</button>
@@ -487,7 +534,7 @@
       </div>
       <input type="search" id="sh-search" class="search-input" placeholder="시트 내역 검색 (이벤트명·경품·날짜)...">
     </div>
-    <p class="hint">구글 시트 <strong>유튜브응모현황</strong> 269건 + <strong>12/4~5 인스타·공공·유튜브 45건</strong> = 314건이에요. 열기 ↗를 누르면 바로 이동해요.</p>
+    <p class="hint">구글 시트 <strong>유튜브응모현황</strong>(번호 #269까지) + <strong>12/4~5 인스타·공공·유튜브 45건</strong> = 314건이에요. 열기 ↗를 누르면 바로 이동해요.</p>
     <div class="list-grid" id="youtube-list"><div class="item-card" data-sh-cat="insta" data-sh-win="0" data-sh-new="1" data-sh-q="전쟁기념관 어린이박물관 @warmemo_kids 12주년 이벤트 네이버페이 1만원 30명 참여 2026-12-05 · 마감 2026-12-06 · 발표 미정"><div class="item-top"><div><div class="item-brand">전쟁기념관 어린이박물관 @warmemo_kids<span class="badge ch-insta">인스타</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-06 · 발표 미정</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">네이버페이 1만원 30명</div><div class="item-foot"><span>22:16 팔로우·좋아요·댓글</span><a class="ext-link" href="https://www.instagram.com/p/DgYoZtiTdm4/" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="insta" data-sh-win="0" data-sh-new="1" data-sh-q="동래더존한방병원 @dnthezoneh 2행시 이벤트 배민 1만원 10명 참여 2026-12-05 · 마감 2026-12-06 · 발표 미정"><div class="item-top"><div><div class="item-brand">동래더존한방병원 @dnthezoneh<span class="badge ch-insta">인스타</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-06 · 발표 미정</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">배민 1만원 10명</div><div class="item-foot"><span>22:17 팔로우·좋아요·ㄷㅈ 2행시 댓글</span><a class="ext-link" href="https://www.instagram.com/p/DgbUybikvoc/" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="insta" data-sh-win="0" data-sh-new="1" data-sh-q="바버 @barboursouthkorea 크리스마스 이벤트 타탄 캔버스백 30명 참여 2026-12-05 · 마감 2026-12-06 · 발표 2026-12-07"><div class="item-top"><div><div class="item-brand">바버 @barboursouthkorea<span class="badge ch-insta">인스타</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-06 · 발표 2026-12-07</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">타탄 캔버스백 30명</div><div class="item-foot"><span>22:18 팔로우·좋아요·#바버크리스마스 댓글</span><a class="ext-link" href="https://www.instagram.com/p/DgZgI0omHlx/" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="etc" data-sh-win="0" data-sh-new="1" data-sh-q="인천 계양구 2026 공식 sns 만족도 조사 파리바게뜨 티라미수 케이크 30명 참여 2026-12-05 · 마감 2026-12-11 · 발표 2026-12-17"><div class="item-top"><div><div class="item-brand">인천 계양구 2026 공식 SNS 만족도 조사<span class="badge ch-pub">공공</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-11 · 발표 2026-12-17</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">파리바게뜨 티라미수 케이크 30명</div><div class="item-foot"><span>12-05 밤 봉자 님 직접 접수(설문+완료댓글)</span><a class="ext-link" href="https://naver.me/G3vO3eKP" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="etc" data-sh-win="0" data-sh-new="1" data-sh-q="새마을운동중앙회 2026 sns 만족도 설문 투썸 스초생 올리브영 5천원 투썸 아아 참여 2026-12-05 · 마감 2026-12-14 · 발표 2026-12-17"><div class="item-top"><div><div class="item-brand">새마을운동중앙회 2026 SNS 만족도 설문<span class="badge ch-pub">공공</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-14 · 발표 2026-12-17</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">투썸 스초생 · 올리브영 5천원 · 투썸 아아</div><div class="item-foot"><span>22:25 구글폼 13페이지 제출</span><a class="ext-link" href="https://forms.gle/ZGEJiNNKAmtqoeTy8" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="yt" data-sh-win="0" data-sh-new="1" data-sh-q="미래에셋 스마트머니 두 친구 ep.1 버거킹 몬스터와퍼세트 80명 참여 2026-12-05 · 마감 2026-12-08 · 발표 2026-12-10"><div class="item-top"><div><div class="item-brand">미래에셋 스마트머니 〈두 친구 EP.1〉<span class="badge ch-yt">유튜브</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-08 · 발표 2026-12-10</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">버거킹 몬스터와퍼세트 80명</div><div class="item-foot"><span>22:26 구독·좋아요·댓글 + 밤 봉자 님 네이버폼 직접 접수</span><a class="ext-link" href="https://www.youtube.com/watch?v=36LJnEfXx4E" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="yt" data-sh-win="0" data-sh-new="1" data-sh-q="법원도서관 판례 대 판례 3화 네이버페이 5천원 30명 참여 2026-12-05 · 마감 2026-12-09 · 발표 2026-12-10"><div class="item-top"><div><div class="item-brand">법원도서관 〈판례 대 판례 3화〉<span class="badge ch-yt">유튜브</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-09 · 발표 2026-12-10</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">네이버페이 5,000원 30명</div><div class="item-foot"><span>22:27 영상 댓글</span><a class="ext-link" href="https://www.youtube.com/watch?v=qibB2Xyc7Wo" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="yt" data-sh-win="0" data-sh-new="1" data-sh-q="hsad 영업비밀 ep.2 네이버페이 1만원 15명 참여 2026-12-05 · 마감 2026-12-10 · 발표 2026-12-11"><div class="item-top"><div><div class="item-brand">HSAD 〈영업비밀 EP.2〉<span class="badge ch-yt">유튜브</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-10 · 발표 2026-12-11</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">네이버페이 1만원 15명</div><div class="item-foot"><span>22:29 댓글 + 구글폼(참여 캡처 첨부)</span><a class="ext-link" href="https://www.youtube.com/watch?v=rLfB9GEWLJw" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="yt" data-sh-win="0" data-sh-new="1" data-sh-q="nh농협중앙회 제철대첩 ep.12 정답 순무청 농협맛선 과일 미니 50명 참여 2026-12-05 · 마감 2026-12-10 · 발표 2026-12-15"><div class="item-top"><div><div class="item-brand">NH농협중앙회 〈제철대첩 EP.12〉<span class="badge ch-yt">유튜브</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-10 · 발표 2026-12-15</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">농협맛선 과일 미니 50명</div><div class="item-foot"><span>22:31 정답 '순무청' 포함 댓글</span><a class="ext-link" href="https://www.youtube.com/watch?v=HiCV9bDG4KU" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="yt" data-sh-win="0" data-sh-new="1" data-sh-q="lg그룹 스마일 모먼트 네이버페이 1만원 50명 참여 2026-12-05 · 마감 2026-12-13 · 발표 2026-12-16"><div class="item-top"><div><div class="item-brand">LG그룹 〈스마일 모먼트〉<span class="badge ch-yt">유튜브</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-13 · 발표 2026-12-16</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">네이버페이 1만원 50명</div><div class="item-foot"><span>22:32 영상 댓글</span><a class="ext-link" href="https://www.youtube.com/watch?v=tl4tO4LSm6c" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="yt" data-sh-win="0" data-sh-new="1" data-sh-q="배달의민족 12월 배민소식 커피 기프티콘 10명 참여 2026-12-05 · 마감 2026-12-15 · 발표 2026-12-21"><div class="item-top"><div><div class="item-brand">배달의민족 〈12월 배민소식〉<span class="badge ch-yt">유튜브</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-15 · 발표 2026-12-21</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">커피 기프티콘 10명</div><div class="item-foot"><span>22:33 구독 + 영상 댓글</span><a class="ext-link" href="https://www.youtube.com/watch?v=q2ZYoX82oPA" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div><div class="item-card" data-sh-cat="etc" data-sh-win="0" data-sh-new="1" data-sh-q="한국해양과학기술원(kiost) 2026 sns채널 만족도 조사 올리브영 3만원 10명 · 배민 5,000원 20명 참여 2026-12-05 · 마감 2026-12-06 · 발표 2026-12-08"><div class="item-top"><div><div class="item-brand">한국해양과학기술원(KIOST) 2026 SNS채널 만족도 조사<span class="badge ch-pub">공공</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-06 · 발표 2026-12-08</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">올리브영 3만원 10명 · 배민 5,000원 20명</div><div class="item-foot"><span>10:06 네이버폼 제출 · @kiost_kio 팔로우·참여완료 댓글</span><a class="ext-link" href="https://form.naver.com/response/Q4smZSqap9" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div>
 <div class="item-card" data-sh-cat="etc" data-sh-win="0" data-sh-new="1" data-sh-q="인천광역시 계양구 관광 활성화 설문 이벤트 네이버페이 1만원 100명 · 투썸 아메리카노 200명 참여 2026-12-05 · 마감 2026-12-16 · 발표 2026-12-21"><div class="item-top"><div><div class="item-brand">인천광역시 계양구 관광 활성화 설문 이벤트<span class="badge ch-pub">공공</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-16 · 발표 2026-12-21</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">네이버페이 1만원 100명 · 투썸 아메리카노 200명</div><div class="item-foot"><span>10:09 네이버폼 제출 · 관광퀴즈 6문항 정답</span><a class="ext-link" href="https://form.naver.com/response/1zoq55zrvGV" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div>
 <div class="item-card" data-sh-cat="etc" data-sh-win="0" data-sh-new="1" data-sh-q="충청남도(충남관광) 2026 sns 만족도 조사 올리브영 1만원권 30명 참여 2026-12-05 · 마감 2026-12-07 · 발표 2026-12-11"><div class="item-top"><div><div class="item-brand">충청남도(충남관광) 2026 SNS 만족도 조사<span class="badge ch-pub">공공</span></div><div class="item-title">참여 2026-12-05 · 마감 2026-12-07 · 발표 2026-12-11</div></div><span class="status-btn st-done">응모 완료</span></div><div class="item-prize">올리브영 1만원권 30명</div><div class="item-foot"><span>10:11 구글폼 제출 · @chungnamtour 팔로우</span><a class="ext-link" href="https://docs.google.com/forms/d/e/1FAIpQLScWMDySrOg7SNa28C9fub9WEPRtAwtWl_4DtwIQRVXCCVGo5g/viewform" target="_blank" rel="noopener noreferrer">열기 ↗</a></div></div>
@@ -515,7 +562,7 @@ const WINS = [
   { id:"b0-6", owner:"b", brand:"동아제약", event:"숏츠 이벤트 당첨", date:"2026-11-26", prize:"롯데시네마 영화표 2매", val:30000, def:"done" },
   { id:"b0-5", owner:"b", brand:"홍짜장", event:"수능댓글 이벤트 당첨", date:"2026-11-26", prize:"공차 10,000원권", val:10000, def:"done" },
   { id:"b0-4", owner:"b", brand:"새미그룹", event:"2027 벽걸이 달력 이벤트", date:"2026-11-26", prize:"2027 벽걸이 달력", val:0, def:"done" },
-  { id:"b0-3", owner:"b", brand:"대구TV (유튜브)", event:"시민의 삶 ep.28 댓글 이벤트", date:"2026-11-25", prize:"경품 미확인 (수령 폼 제출)", val:0, def:"done" },
+  { id:"b0-3", owner:"b", brand:"대구TV (유튜브)", event:"시민의 삶 ep.28 댓글 이벤트", date:"2026-11-25", prize:"경품 미확인 (수령 폼 제출)", val:0, def:"done", ch:"yt" },
   { id:"b0-2", owner:"b", brand:"대학일자리센터", event:"이벤트 당첨", date:"2026-11-24", prize:"네이버페이 포인트 10,000원", val:10000, def:"done" },
   { id:"b0-1", owner:"b", brand:"크리넥스 공식", event:"키친크로스 & 테이블매트 댓글", date:"2026-11-23", prize:"키친크로스 테이블매트 2롤 세트", val:14040, def:"done" },
   { id:"b0", owner:"b", brand:"호주청정우", event:"인스타그램 이벤트 당첨", date:"2026-11-23", prize:"네이버페이 포인트 30,000원", val:30000, def:"done" },
@@ -557,6 +604,14 @@ const EXTRA_REQUESTS = [
 ];
 
 const PENDING = [
+  { date:"2026-12-06 (일) · 발표 점검 결과", today:true, items:[
+    { id:"p_geochang", ch:"yt", brand:"거창군 (@geochanggun)", detail:"유튜브 영상 댓글 (11/20 응모)", prize:"네이버페이 1만원 (50명)", def:"miss", note:"12-06 09:55 확인 · 12/5 커뮤니티 당첨자 50명 명단에 @빠우삐롱 없음 → 미당첨 · 당첨자는 12/7(월) 자정까지 구글폼 제출" },
+    { id:"p_kfc_chu", ch:"yt", brand:"추성웅 KFC 둠스데이 리뷰", detail:"영상 댓글 'KFC 먹을래요' (12/2 응모)", prize:"KFC 1만원 상품권 (3명)", def:"wait", note:"12-06 09:55 확인 · 공지상 오늘(12/6) 밤 대댓글 발표 · 고정댓글에 당첨 안내 없음 → 발표 전" },
+    { id:"p_keyberduck", ch:"yt", brand:"키버덕 VARO HV108 구독자 이벤트", detail:"영상 댓글 (12/1 응모)", prize:"VARO HV108 키보드 1명(리뷰품·착불)", def:"wait", note:"12-06 09:55 확인 · 공지상 오늘 22:00 이후 이 영상 고정댓글 발표 · 아직 미게시 → 발표 전" },
+    { id:"p_parkgomhee", ch:"yt", brand:"박곰희TV 연금 절세 공식", detail:"영상 댓글 (11/30 응모)", prize:"연금 절세 공식 책 (10명)", def:"wait", note:"12-06 09:55 확인 · 공지상 오늘 21:00 커뮤니티 공지 · 아직 미게시 → 발표 전" },
+    { id:"p_baemin_square", ch:"yt", brand:"배민외식업광장 장사과몰입 EP.18", detail:"영상 댓글 (12/3 응모)", prize:"커피 상품권 1만원 (10명)", def:"wait", note:"12-06 09:55 확인 · 마감 12/6 · 대댓글 개별 공지 예정(시각 미정) · 내 댓글에 답글 없음 → 발표 전" },
+    { id:"p_gangnam_short", ch:"yt", brand:"강남구 정책공감 숏폼드라마", detail:"유튜브 댓글 (12/3 응모)", prize:"올리브영 1만원 (20명)", def:"wait", note:"12-06 09:55 확인 · 마감 12/6 · 시트에 발표일·주소 미기재 → 발표 여부 확인 불가(개별 공지 확인 필요)" }
+  ]},
   { date:"2026-12-05 (토) · 대시보드 선택 11건 응모 결과", today:false, items:[
     { id:"p_rec_warmemorial", ch:"insta", brand:"전쟁기념관 어린이박물관", detail:"SNS 이벤트 (팔로우·좋아요·댓글)", prize:"네이버페이 1만원 (30명)", def:"wait", note:"12/5 22:16 응모 완료 · 마감 12/6 · 발표 미정" },
     { id:"p_rec_dongnae", ch:"insta", brand:"동래더존한방병원", detail:"2행시 이벤트 (팔로우·좋아요·댓글)", prize:"배민 1만원 (10명)", def:"wait", note:"12/5 22:17 응모 완료 · 마감 12/6" },
@@ -816,6 +871,7 @@ function renderWins() {
     const st = getWinState(it);
     if (curFilter === "b" && it.owner !== "b") return false;
     if (curFilter === "m" && it.owner !== "m") return false;
+    if (curFilter === "yt" && it.ch !== "yt") return false;
     if (curFilter === "todo" && st !== "wait" && st !== "form") return false;
     if (q && !(it.brand + " " + it.event + " " + it.prize).toLowerCase().includes(q)) return false;
     return true;
@@ -1083,6 +1139,18 @@ document.getElementById("rec-sel-none").addEventListener("click", () => {
   RECOMMENDED.forEach(it => localStorage.setItem("rec_sel_" + it.id, "0"));
   renderRecommended();
 });
+
+document.querySelectorAll("[data-sum-ch]").forEach(b => b.addEventListener("click", () => {
+  const ch = b.getAttribute("data-sum-ch");
+  curYtFilter = ch;
+  document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+  const ytTab = document.querySelector('.tab-btn[data-tab="youtube"]');
+  if (ytTab) ytTab.classList.add("active");
+  ["wins", "requests", "rec", "pending", "public", "youtube"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== "youtube"));
+  document.querySelectorAll("#yt-filters .chip").forEach(x => x.classList.toggle("active", x.getAttribute("data-yt") === ch));
+  renderYoutube();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}));
 
 renderWins();
 renderRequests();
