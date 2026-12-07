@@ -489,10 +489,10 @@
         <button type="button" class="yt-stat" data-yt-bucket="unknown"><b data-yt-count="unknown">43</b><span>발표일 미정</span></button>
       </div>
       <div class="yt-chips">
-        <button data-sum-ch="all">전체 응모 314</button>
+        <button data-sum-ch="all">전체 응모 341</button>
         <button data-sum-ch="yt">📺 유튜브 응모 245</button>
-        <button data-sum-ch="insta">📸 인스타 31</button>
-        <button data-sum-ch="etc">🏛️ 기타 38</button>
+        <button data-sum-ch="insta">📸 인스타 52</button>
+        <button data-sum-ch="etc">🏛️ 기타 44</button>
       </div>
       <div class="yt-note">
         <strong>유튜브 당첨 1건</strong> 시트 #56 대구광역시 시민의삶 EP.28 · 투썸 기프티콘(가액 미기재).<br>
@@ -1283,6 +1283,11 @@ function shCardHtml(r) {
   setChip('insta', '📸 인스타 ' + catN('insta'));
   setChip('etc', '🏛️ 그 외 ' + catN('etc'));
   setChip('win', '🎉 당첨 ' + winN);
+  const setSum = (v, t) => { const b = document.querySelector('[data-sum-ch="' + v + '"]'); if (b) b.textContent = t; };
+  setSum('all', '전체 응모 ' + cards.length);
+  setSum('yt', '📺 유튜브 응모 ' + catN('yt'));
+  setSum('insta', '📸 인스타 ' + catN('insta'));
+  setSum('etc', '🏛️ 기타 ' + catN('etc'));
   const tab = document.querySelector('.tab-btn[data-tab="youtube"]');
   if (tab) tab.textContent = '📋 응모현황 (' + cards.length + ')';
 })();
