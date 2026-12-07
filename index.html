@@ -685,8 +685,6 @@ const PENDING = [
     { id:"p_bok_final", ch:"yt", brand:"한국은행 (유튜브)", detail:"커뮤니티 게시물 당첨 명단", prize:"투썸 모바일상품권 1만원 (50명)", def:"miss", note:"12-07 09:12 빅맘 님 측 검증 · 고정댓글→커뮤니티 게시물(/post/Ugkx6RaF5oMiW…) 명단 대조 완료, @빠우삐롱 없음 → 미당첨 확정" },
     { id:"p_mods_final", ch:"yt", brand:"국가데이터처 (@MODS_korea)", detail:"게시물 내 구글시트 명단", prize:"네이버페이 (인원 미확인)", def:"miss", note:"12-07 09:12 빅맘 님 측 검증 · 게시물(2일 전) 구글시트 명단 대조 완료 → 미당첨 확정" },
     { id:"p_tongil_final", ch:"yt", brand:"통일부 (@mounikorea)", detail:"카드뉴스 1~2페이지 명단", prize:"추첨 30명 선물", def:"miss", note:"12-07 09:12 빅맘 님 측 검증 · 카드뉴스(5일 전) 70명 명단 대조 완료 → 미당첨" },
-    { id:"p_jb_gas", ch:"pub", brand:"JB주식회사 가스안전 릴레이 6회차", detail:"인스타 릴레이 보너스 (11/19 게시물·네이버폼 인증)", prize:"신세계상품권 5만원 (50명)", def:"wait", note:"12-07 발표일 · 원문에 발표 채널·방법이 안내되지 않아 공개 게시 확인 불가 → 개별 안내/공식 채널 확인 필요" },
-    { id:"p_hanbok_sns", ch:"pub", brand:"한복진흥센터 SNS 만족도 조사", detail:"인스타 설문 (11/20~11/30)", prize:"올리브영 2만원권 (25명)", def:"wait", note:"12-07 발표일 확인 · 당첨자는 인스타 게시물·카카오채널 공지 방식 — 로그인 장벽으로 공개 확인 불가" },
     { id:"p_khoa_survey", ch:"pub", brand:"국립해양측위정보원 인지도 설문", detail:"모두의광장 설문 (11/16~11/30)", prize:"모바일상품권 1만원 (10명)", def:"wait", note:"12-07 발표일 · 공식 블로그(mofndgps) 최신 글이 12-02로 당첨 공지 없음 → 개별 안내·12월 중 발송 예정" }
   ]},
   { date:"2026-12-06 (일)~12-07 (월) · 발표 점검 결과", today:false, items:[
@@ -754,8 +752,8 @@ const PENDING = [
     { id:"p_bok", ch:"insta", brand:"한국은행", detail:"인스타 DM", prize:"2027 캘린더 세트 (100명)" }
   ]},
   { date:"2026-12-07 (월) ~ 12-08 (화)", items:[
-    { id:"p_jb_gas", ch:"pub", brand:"JB주식회사 가스안전 릴레이", detail:"공공 웹폼", prize:"신세계상품권 50,000원 (50명)" },
-    { id:"p_hanbok", ch:"pub", brand:"한복진흥센터", detail:"공공 구글폼", prize:"올리브영 20,000원권 (25명)" },
+    { id:"p_jb_gas", ch:"pub", brand:"JB주식회사 가스안전 릴레이", detail:"공공 웹폼", prize:"신세계상품권 50,000원 (50명)", def:"wait", note:"12-07 발표일 · 원문에 발표 채널·방법 미안내 → 공개 게시 확인 불가 · 개별 안내/공식 채널 확인 필요" },
+    { id:"p_hanbok", ch:"pub", brand:"한복진흥센터", detail:"공공 구글폼", prize:"올리브영 20,000원권 (25명)", def:"wait", note:"12-07 발표일 · 인스타·카카오채널 공지 방식 — 로그인 장벽으로 공개 확인 불가" },
     { id:"p_nhis", ch:"pub", brand:"국민건강보험공단 건강모아", detail:"공공 설문", prize:"GS25 모바일상품권 10,000원 (250명)" },
     { id:"p_yt_molit", ch:"yt", brand:"국토교통부", detail:"유튜브+폼", prize:"배달의민족 10,000원권 (500명)" },
     { id:"p_yt_ktv", ch:"yt", brand:"KTV국민방송", detail:"유튜브+폼", prize:"파파존스 L+콜라 (100명 · 12/8)" },
@@ -858,7 +856,7 @@ const RECOMMENDED = [
   { id:"rec_yt_cj", cat:"yt", brand:"CJ그룹", title:"요즘그거어때 EP.4", prize:"CJ상품권 10만 1명 · BHC 3명 · 투썸 10명", due:"2026-12-13", announce:"12/18", cond:"영상 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/7 09:12 공유 · 미응모", url:"https://www.youtube.com/watch?v=eVMp7_4gmp4" },
   { id:"rec_yt_kolon", cat:"yt", brand:"코오롱", title:"#EVENT 페이스메이커", prize:"네이버페이 3만 10명 · 투썸 10명", due:"2026-12-10", announce:"12/17", cond:"영상 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/7 09:12 공유 · 미응모", url:"https://www.youtube.com/watch?v=bZuATfziLpk" },
   { id:"rec_yt_daegu", cat:"yt", brand:"대구 동구", title:"투어코스 소개 이벤트", prize:"투썸 디저트 50명", due:"2026-12-09", announce:"12/11", cond:"영상 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/7 09:12 공유 · 미응모", url:"https://www.youtube.com/watch?v=ysRGCaeNTSA" },
-  { id:"rec_yt_hwaseong", cat:"yt", brand:"화성시", title:"어저다화성 EP.2-1", prize:"투썸 디저트 30명", due:"2026-12-09", announce:"12/11", cond:"영상 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/7 09:12 공유 · 미응모", url:"https://www.youtube.com/watch?v=4EOWjY_l0ZA" },
+  { id:"rec_yt_hwaseong", cat:"yt", brand:"화성시", title:"어쩌다화성 EP.2-1", prize:"투썸 디저트 30명", due:"2026-12-09", announce:"12/11", cond:"영상 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/7 09:12 공유 · 미응모", url:"https://www.youtube.com/watch?v=4EOWjY_l0ZA" },
   { id:"rec_yt_invent", cat:"yt", brand:"한국발명진흥회", title:"발명·지식재산 영상 이벤트", prize:"네이버페이 1만 10명", due:"2026-12-11", announce:"12/18", cond:"영상 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/7 09:12 공유 · 미응모", url:"https://www.youtube.com/watch?v=Vp8AM8TC8bw" },
   { id:"rec_yt_inoen", cat:"yt", brand:"CH.이노엔", title:"회식플래너 7화 컨디션 퀴즈", prize:"컨디션 관련 경품 (품목 미기재)", due:"2026-12-09", announce:"12/9", cond:"퀴즈 정답 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/7 09:12 공유 · 미응모", url:"https://www.youtube.com/watch?v=-cbiWrMIdvw" },
   { id:"rec_yt_aussie", cat:"yt", brand:"호주청정우", title:"〈채고의 식탁 3 EP.1〉", prize:"와규 선물세트·올리브영 1만원 등", due:"2026-12-09", announce:"12/16", cond:"댓글 + 구글폼 제출", meta:"빅맘 님 12/5 08:56 공유 (미선택)", url:"https://www.youtube.com/watch?v=IP6c8S8lomY" },
