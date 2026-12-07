@@ -437,7 +437,7 @@
         <button type="button" class="kpi-box" data-kpi="yt" aria-label="유튜브 응모 245건 상세 보기">
           <div class="kpi-label">📺 유튜브 응모</div>
           <div class="kpi-val">245건</div>
-          <div class="kpi-sub">당첨 1 · 오늘 발표 5</div>
+          <div class="kpi-sub">당첨 2 · 오늘 발표 5</div>
         </button>
       </div>
       <div class="bar-chart">
@@ -465,7 +465,7 @@
       <div class="legend">
         <div class="legend-item"><span><span class="dot" style="background:var(--primary)"></span>포인트·상품권</span><strong>155,000원</strong></div>
         <div class="legend-item"><span><span class="dot" style="background:var(--accent)"></span>실물·기프티콘</span><strong>108,340원</strong></div>
-        <div class="legend-item"><span><span class="dot" style="background:var(--amber)"></span>미확정/품목미상</span><strong>15건 (추정+)</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:var(--amber)"></span>미확정/품목미상</span><strong id="legend-unknown">22건 (추정+)</strong></div>
       </div>
     </div>
   </section>
@@ -980,6 +980,7 @@ function updateWinCounts(active) {
   set("kpi-wins", WINS.length + "건");
   set("kpi-wins-sub", "봉자 " + WINS.filter(it => it.owner === "b").length + " · 빅맘 " + WINS.filter(it => it.owner === "m").length);
   set("kpi-value", wonTxt(totalVal));
+  set("legend-unknown", WINS.filter(it => !it.val).length + "건 (추정+)");
   set("bar-b", "봉자 님 확인 가액 (" + wonTxt(bVal) + ")");
   set("bar-m", "빅맘 님 확인 가액 (" + wonTxt(mVal) + ")");
   const bp = totalVal ? Math.round(bVal / totalVal * 1000) / 10 : 0;
