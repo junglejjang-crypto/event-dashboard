@@ -412,7 +412,7 @@
   <header>
     <div class="title-block">
       <h1>🏆 이벤트 당첨·응모 대시보드</h1>
-      <p>2026-12-07 17:50 기준 · 당첨 45건(확인 가액 263,340원) · 응모 403건(유튜브 245·인스타 110·공공 18·기타 30) · 12/4~7 누락 점검에서 LIFEPLUS 라플위클리(라이엇 게임즈)·해치말차 웰니스 말차 당첨 추가 · 수령완료 7일 경과분은 목록에서 빼고 월간 누적에만 집계</p>
+      <p>2026-12-07 18:10 기준 · 당첨 45건(확인 가액 403,340원) · 응모 403건(유튜브 245·인스타 110·공공 18·기타 30) · LIFEPLUS 라플위클리(라이엇 게임즈) 경품 가액 140,000원 반영(봉자 님 확인) · 수령완료 7일 경과분은 목록에서 빼고 월간 누적에만 집계</p>
     </div>
   </header>
 
@@ -424,9 +424,9 @@
           <div class="kpi-val green" id="kpi-wins">45건</div>
           <div class="kpi-sub" id="kpi-wins-sub">봉자 31 · 빅맘 14</div>
         </button>
-        <button type="button" class="kpi-box" data-kpi="value" aria-label="확인 가액 263,340원 상세 보기">
+        <button type="button" class="kpi-box" data-kpi="value" aria-label="확인 가액 403,340원 상세 보기">
           <div class="kpi-label">확인 가액</div>
-          <div class="kpi-val" id="kpi-value">263,340원</div>
+          <div class="kpi-val" id="kpi-value">403,340원</div>
           <div class="kpi-sub">7일 경과 보관분 포함</div>
         </button>
         <button type="button" class="kpi-box" data-kpi="pending" aria-label="발표 대기 상세 보기">
@@ -442,12 +442,12 @@
       </div>
       <div class="bar-chart">
         <div class="bar-row">
-          <div class="bar-head"><span id="bar-b">봉자 님 확인 가액 (164,540원)</span><span id="bar-b-pct">62.5%</span></div>
-          <div class="bar-track"><div class="bar-fill-a" id="bar-b-fill" style="width: 62.5%"></div></div>
+          <div class="bar-head"><span id="bar-b">봉자 님 확인 가액 (304,540원)</span><span id="bar-b-pct">75.5%</span></div>
+          <div class="bar-track"><div class="bar-fill-a" id="bar-b-fill" style="width: 75.5%"></div></div>
         </div>
         <div class="bar-row">
-          <div class="bar-head"><span id="bar-m">빅맘 님 확인 가액 (98,800원)</span><span id="bar-m-pct">37.5%</span></div>
-          <div class="bar-track"><div class="bar-fill-b" id="bar-m-fill" style="width: 37.5%"></div></div>
+          <div class="bar-head"><span id="bar-m">빅맘 님 확인 가액 (98,800원)</span><span id="bar-m-pct">24.5%</span></div>
+          <div class="bar-track"><div class="bar-fill-b" id="bar-m-fill" style="width: 24.5%"></div></div>
         </div>
       </div>
     </div>
@@ -455,17 +455,17 @@
     <div class="card chart-card">
       <svg width="100" height="100" viewBox="0 0 36 36" aria-label="당첨 구성 비율">
         <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--surface-alt)" stroke-width="4.2"></circle>
-        <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--primary)" stroke-width="4.2"
-          stroke-dasharray="58.9 41.1" stroke-dashoffset="25"></circle>
-        <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--accent)" stroke-width="4.2"
-          stroke-dasharray="41.1 58.9" stroke-dashoffset="-33.9"></circle>
-        <text x="18" y="17.2" text-anchor="middle" fill="var(--text)" font-size="5.6" font-weight="800">26.3만</text>
+        <circle id="donut-p" cx="18" cy="18" r="15.915" fill="none" stroke="var(--primary)" stroke-width="4.2"
+          stroke-dasharray="38.4 61.6" stroke-dashoffset="25"></circle>
+        <circle id="donut-g" cx="18" cy="18" r="15.915" fill="none" stroke="var(--accent)" stroke-width="4.2"
+          stroke-dasharray="61.6 38.4" stroke-dashoffset="-13.4"></circle>
+        <text id="donut-center" x="18" y="17.2" text-anchor="middle" fill="var(--text)" font-size="5.6" font-weight="800">40.3만</text>
         <text x="18" y="22.4" text-anchor="middle" fill="var(--text-sub)" font-size="3.1">확인 가액</text>
       </svg>
       <div class="legend">
-        <div class="legend-item"><span><span class="dot" style="background:var(--primary)"></span>포인트·상품권</span><strong>155,000원</strong></div>
-        <div class="legend-item"><span><span class="dot" style="background:var(--accent)"></span>실물·기프티콘</span><strong>108,340원</strong></div>
-        <div class="legend-item"><span><span class="dot" style="background:var(--amber)"></span>미확정/품목미상</span><strong id="legend-unknown">22건 (추정+)</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:var(--primary)"></span>포인트·상품권</span><strong id="legend-points">155,000원</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:var(--accent)"></span>실물·기프티콘</span><strong id="legend-goods">248,340원</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:var(--amber)"></span>미확정/품목미상</span><strong id="legend-unknown">21건 (추정+)</strong></div>
       </div>
     </div>
   </section>
@@ -473,7 +473,7 @@
 
   <div class="today-strip">
     <strong>🔍 12/4~12/7 전수 점검 · 누락 당첨 2건 추가</strong>
-    <span><b>LIFEPLUS 라플위클리 ep.26(라이엇 게임즈)</b> 유튜브 댓글 이벤트 <b>당첨</b> — 채널 @LifePlus_h 당첨 답글(12/5), 경품 2026 Worlds Unlocked 컬렉터 에디션 굿즈·코드. 단 <b>당첨자 정보 입력 기한 12/6(일) 경과 → 제출 여부 확인 필요</b> · <b>해치말차 웰니스 말차 3종</b> 인스타 댓글 이벤트 <b>당첨</b> — 12/7 14시경 게시자 고정댓글 명단에 <b>@threebro_papa</b>(SNS봇 계정) 포함, 배송폼 안내는 아직 없음 · 인스타 DM·요청함·알림 / 4개 메일함 / 크루 단톡방 / 유튜브봇 결과시트에서는 12/4~12/7 신규 당첨 0건 · 오늘 발표 4건(대상그룹·한국은행·국가데이터처·통일부) <b>모두 미당첨</b> · JB주식회사·한복진흥센터·국립해양측위정보원은 공개 게시 확인 불가(개별 안내)· 전남광주 북구 정책퀴즈는 발표일 경과·결과 미기록</span>
+    <span><b>LIFEPLUS 라플위클리 ep.26(라이엇 게임즈)</b> 유튜브 댓글 이벤트 <b>당첨</b> — 채널 @LifePlus_h 당첨 답글(12/5), 경품 2026 Worlds Unlocked 컬렉터 에디션 굿즈·코드 <b>가액 140,000원(봉자 님 확인)</b>. 단 <b>당첨자 정보 입력 기한 12/6(일) 경과 → 제출 여부 확인 필요</b> · <b>해치말차 웰니스 말차 3종</b> 인스타 댓글 이벤트 <b>당첨</b> — 12/7 14시경 게시자 고정댓글 명단에 <b>@threebro_papa</b>(SNS봇 계정) 포함, 배송폼 안내는 아직 없음 · 인스타 DM·요청함·알림 / 4개 메일함 / 크루 단톡방 / 유튜브봇 결과시트에서는 12/4~12/7 신규 당첨 0건 · 오늘 발표 4건(대상그룹·한국은행·국가데이터처·통일부) <b>모두 미당첨</b> · JB주식회사·한복진흥센터·국립해양측위정보원은 공개 게시 확인 불가(개별 안내)· 전남광주 북구 정책퀴즈는 발표일 경과·결과 미기록</span>
   </div>
 
   <nav class="tabs" role="tablist">
@@ -503,7 +503,7 @@
       </div>
       <div class="yt-stat-row">
         <button type="button" class="yt-stat" data-yt-bucket="all"><b data-yt-count="all">245</b><span>유튜브 응모</span></button>
-        <button type="button" class="yt-stat win" data-yt-bucket="win"><b data-yt-count="win">1</b><span>유튜브 당첨<br>(가액 미확정)</span></button>
+        <button type="button" class="yt-stat win" data-yt-bucket="win"><b data-yt-count="win">2</b><span>유튜브 당첨<br>(LIFEPLUS 14만)</span></button>
         <button type="button" class="yt-stat today" data-yt-bucket="today"><b data-yt-count="today">5</b><span>오늘(12/7) 발표<br>4건 미당첨 확인</span></button>
         <button type="button" class="yt-stat" data-yt-bucket="pending"><b data-yt-count="pending">18</b><span>발표대기<br>(최근 점검분)</span></button>
         <button type="button" class="yt-stat" data-yt-bucket="miss"><b data-yt-count="miss">5</b><span>미당첨 확정<br>(최근 점검분)</span></button>
@@ -648,7 +648,7 @@
 <script>
 const WINS = [
   { id:"b0-19", owner:"b", brand:"해치말차 × yj_____07.08 (@haechi_malcha)", event:"웰니스 말차 3종 댓글 이벤트 (12/7 당첨자 발표 · @threebro_papa 명의)", date:"2026-12-07", prize:"웰니스 말차 3종 세트 (바이오틱 레몬·리차지 패션후르츠·스위티)", val:0, def:"wait", ch:"insta" },
-  { id:"b0-18", owner:"b", brand:"LIFEPLUS (@LifePlus_h)", event:"라플위클리 딥다이브 [라이엇 게임즈] 편 댓글 이벤트 (12/5 당첨 답글)", date:"2026-12-05", prize:"2026 Worlds Unlocked: 컬렉터 에디션 굿즈·코드 (당첨자 정보 12/6 기한)", val:0, def:"wait", ch:"yt" },
+  { id:"b0-18", owner:"b", brand:"LIFEPLUS (@LifePlus_h)", event:"라플위클리 딥다이브 [라이엇 게임즈] 편 댓글 이벤트 (12/5 당첨 답글)", date:"2026-12-05", prize:"2026 Worlds Unlocked: 컬렉터 에디션 굿즈·코드 (140,000원 상당 · 당첨자 정보 12/6 기한)", val:140000, def:"wait", ch:"yt" },
   { id:"b0-17", owner:"b", brand:"LG유플러스 (@lguplus)", event:"2027 수능 응원 이벤트 (12/4 DM 당첨)", date:"2026-12-04", prize:"BBQ 황금올리브치킨 + 콜라 1.25L (구글폼 제출 완료)", val:0, def:"form" },
   { id:"b0-16", owner:"b", brand:"대구남구맛집 (@nam.daegu)", event:"앞산큰골집 등갈비찜 댓글 이벤트 (11/18 응모)", date:"2026-12-03", prize:"당첨 폼 제출 완료 (봉자 님 직접 제출)", val:0, def:"form" },
   { id:"b0-15", owner:"b", brand:"롯데웰푸드 | 푸드채널", event:"11월 푸드찬스 이벤트 (12/3 16:20 DM 당첨)", date:"2026-12-03", prize:"파스퇴르 그릭 3EA · 구글폼 제출 완료", val:0, def:"form" },
@@ -986,6 +986,20 @@ function updateWinCounts(active) {
   const bp = totalVal ? Math.round(bVal / totalVal * 1000) / 10 : 0;
   set("bar-b-pct", bp + "%");
   set("bar-m-pct", (totalVal ? Math.round(mVal / totalVal * 1000) / 10 : 0) + "%");
+  // 확인 가액 구성: 포인트·상품권 합계는 2026-12-07 기준 수동 집계 상수, 실물·기프티콘은 전체에서 차감해 계산
+  const P_VAL = 155000;
+  const gVal = Math.max(totalVal - P_VAL, 0);
+  const pPct = totalVal ? P_VAL / totalVal * 100 : 0;
+  set("legend-points", wonTxt(P_VAL));
+  set("legend-goods", wonTxt(gVal));
+  set("donut-center", totalVal ? (totalVal / 10000).toFixed(1) + "만" : "0만");
+  const dp = document.getElementById("donut-p");
+  const dg = document.getElementById("donut-g");
+  if (dp) dp.setAttribute("stroke-dasharray", pPct.toFixed(1) + " " + (100 - pPct).toFixed(1));
+  if (dg) {
+    dg.setAttribute("stroke-dasharray", (100 - pPct).toFixed(1) + " " + pPct.toFixed(1));
+    dg.setAttribute("stroke-dashoffset", String(25 - pPct));
+  }
   const fb = document.getElementById("bar-b-fill");
   const fm = document.getElementById("bar-m-fill");
   if (fb) fb.style.width = bp + "%";
@@ -1511,7 +1525,7 @@ function mountRowLinks() {
 
 const YT_LABEL = {
   all: ["📺 유튜브 응모 전체", "응모현황 시트·공유장부 대조분 전부예요. 유튜브 245건(인스타·기타 제외)."],
-  win: ["🎉 유튜브 당첨", "당첨 확인된 유튜브 응모예요 — #56 대구광역시 시민의삶 EP.28(투썸 기프티콘) · #257 LIFEPLUS 라플위클리(2026 Worlds Unlocked 굿즈·코드)."],
+  win: ["🎉 유튜브 당첨", "당첨 확인된 유튜브 응모예요 — #56 대구광역시 시민의삶 EP.28(투썸 기프티콘) · #257 LIFEPLUS 라플위클리(2026 Worlds Unlocked 굿즈·코드, 140,000원 상당)."],
   today: ["📅 오늘(12/7) 발표", "발표일이 오늘로 잡힌 응모예요. 점검에서 미당첨으로 확인된 건도 함께 들어 있어요."],
   future: ["📅 발표 예정", "발표일이 오늘(12/7)보다 뒤로 잡혀 있는 응모예요."],
   pending: ["⏳ 발표대기 (최근 점검분)", "12/3~12/7 발표 점검에서 아직 당첨 발표가 확인되지 않은 건이에요."],
@@ -1555,7 +1569,7 @@ function openPendingDetail(state) {
 // 당첨 카드 보강 정보(근거·링크)
 const WIN_EXTRA = {
   "b0-19": { url: "https://www.instagram.com/reel/DgW1MlcRMIr/", memo: "12/7 14시경 게시자 yj_____07.08 고정댓글 '📍이벤트 당첨자 발표 @park_geon_ji @yuna__2182 @threebro_papa' → 당첨 확인(참여 계정 @threebro_papa) · 별도 배송폼 안내 없음 → 게시자 DM·브랜드 배송 안내 확인 필요" },
-  "b0-18": { url: "https://naver.me/xZKnw8md", memo: "12/5 유튜브 알림(@LifePlus_h 당첨 답글) · 경품 2026 Worlds Unlocked 컬렉터 에디션 굿즈·코드 · 당첨자 정보 입력 기한 12/6(일) 경과 — 제출 여부 확인 필요(네이버폼 로그인 필요)" },
+  "b0-18": { url: "https://naver.me/xZKnw8md", memo: "12/5 유튜브 알림(@LifePlus_h 당첨 답글) · 경품 2026 Worlds Unlocked 컬렉터 에디션 굿즈·코드 · 가액 140,000원(봉자 님 확인, 실물·기프티콘 분류) · 당첨자 정보 입력 기한 12/6(일) 경과 — 제출 여부 확인 필요(네이버폼 로그인 필요)" },
   "b0-3": { url: "https://www.youtube.com/watch?v=fwnx08vd7PE", memo: "유튜브응모현황 시트 #56 · 2026-11-20 발표 · 당첨 폼 제출 완료 · 경품(투썸 기프티콘) 수령 전" },
   "b0-15": { url: "https://forms.gle/ZDxjWSjjRd7Jr6sz8", memo: "12/3 16:20 인스타 DM 당첨 · 배송정보 12/10(목) 자정까지 구글폼 제출" },
   "b0-14": { url: "https://forms.gle/FG7pnanmXPwwoXSf8", memo: "12/3 인스타 DM 당첨 · 배송정보 12/7(월)까지 구글폼 제출" },
