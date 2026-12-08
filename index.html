@@ -479,7 +479,7 @@
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="wins" id="tab-wins-btn">🏆 당첨 (14)</button>
     <button class="tab-btn" data-tab="requests">🙋 개인정보·요청대기 (2)</button>
-    <button class="tab-btn" data-tab="rec">💡 추천·미응모 (<span id="rec-tab-cnt">10</span>)</button>
+    <button class="tab-btn" data-tab="rec">💡 추천·미응모 (<span id="rec-tab-cnt">18</span>)</button>
     <button class="tab-btn" data-tab="pending">📅 발표대기</button>
     <button class="tab-btn" data-tab="public">🏛️ 공공기관</button>
     <button class="tab-btn" data-tab="youtube">📋 응모현황 (402)</button>
@@ -556,10 +556,10 @@
     <p class="hint">아직 응모하지 않은 <strong>추천 이벤트·공모전</strong>입니다. 응모할 항목을 체크한 뒤 위 버튼을 누르면 지니에게 그대로 요청이 전달돼요. 체크 상태는 미니앱에 저장됩니다.</p>
     <div class="toolbar">
       <div class="chip-group" id="rec-filters">
-        <button class="chip active" data-rec-cat="all">전체 <span data-rec-cnt="all">13</span></button>
-        <button class="chip" data-rec-cat="yt">📺 유튜브 <span data-rec-cnt="yt">7</span></button>
-        <button class="chip" data-rec-cat="insta">📸 인스타 <span data-rec-cnt="insta">4</span></button>
-        <button class="chip" data-rec-cat="pub">🏛️ 공공·설문 <span data-rec-cnt="pub">2</span></button>
+        <button class="chip active" data-rec-cat="all">전체 <span data-rec-cnt="all">18</span></button>
+        <button class="chip" data-rec-cat="yt">📺 유튜브 <span data-rec-cnt="yt">15</span></button>
+        <button class="chip" data-rec-cat="insta">📸 인스타 <span data-rec-cnt="insta">0</span></button>
+        <button class="chip" data-rec-cat="pub">🏛️ 공공·설문 <span data-rec-cnt="pub">3</span></button>
         <button class="chip" data-rec-cat="contest">🏆 공모전 <span data-rec-cnt="contest">0</span></button>
       </div>
       <div class="rec-tools">
@@ -882,7 +882,7 @@ const PUBLIC_APPS = [
   { id:"pub33", brand:"전남광주통합특별시 광산구", title:"2026 SNS 채널 만족도 조사", prize:"배달앱 1만원 쿠폰 100명", date:"12-05 응모", announce:"12-15 발표", status:"done" }
 ];
 
-// 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-07 15:45 기준)
+// 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-08 09시 갱신 · 빅맘 님 유튜브 8건 추가)
 // cat: yt(유튜브) · insta(인스타) · pub(공공·설문) · contest(공모전)
 const RECOMMENDED = [
   { id:"rec_yt_cj", cat:"yt", brand:"CJ그룹", title:"요즘그거어때 EP.4", prize:"CJ상품권 10만 1명 · BHC 3명 · 투썸 10명", due:"2026-12-13", announce:"12/18", cond:"영상 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/7 09:12 공유 · 미응모", url:"https://www.youtube.com/watch?v=eVMp7_4gmp4" },
@@ -894,7 +894,16 @@ const RECOMMENDED = [
   { id:"rec_yt_aussie", cat:"yt", brand:"호주청정우", title:"〈채고의 식탁 3 EP.1〉", prize:"와규 선물세트·올리브영 1만원 등", due:"2026-12-09", announce:"12/16", cond:"댓글 + 구글폼 제출", meta:"빅맘 님 12/5 08:56 공유 (미선택)", url:"https://www.youtube.com/watch?v=IP6c8S8lomY" },
   { id:"rec_pub_yeonje", cat:"pub", brand:"부산광역시 연제구", title:"2026년 11월 〈분리배출 올바로 알기〉 퀴즈", prize:"문화상품권 (당첨 인원 미공지 · 매월 추첨)", due:"2026-12-09", announce:"", cond:"정답 ③번 '유색페트병도 투명페트병으로 배출한다'", meta:"빅맘 님 12/7 14:09 공유 · 평일 마감(봉자 님 직접 접수)", url:"https://form.naver.com/response/FK6PWxCVmrW" },
   { id:"rec_pub_pocheon", cat:"pub", brand:"포천시", title:"2026 포천시 10대 뉴스 선정 및 시민 의견 수렴", prize:"CU 1만원 100명 + 캐릭터 키링 20명(150자 이상)", due:"2026-12-10", announce:"12/14", cond:"설문 + 자유의견 150자 이상 작성", meta:"빅맘 님 12/7 14:09 공유 · 평일 마감(봉자 님 직접 접수)", url:"https://form.naver.com/response/JeNoRB6NWod" },
-  { id:"rec_pub_seoulmetro", cat:"pub", brand:"서울교통공사", title:"교통약자 배려문화·임산부 배려석 설문", prize:"올리브영 5천원 50명", due:"2026-12-20", announce:"12/30", cond:"설문 + 자유의견 작성", meta:"빅맘 님 12/7 14:09 공유 · 주말 고단가 후보", url:"https://form.naver.com/response/ILvbAn4zlZu" }
+  { id:"rec_pub_seoulmetro", cat:"pub", brand:"서울교통공사", title:"교통약자 배려문화·임산부 배려석 설문", prize:"올리브영 5천원 50명", due:"2026-12-20", announce:"12/30", cond:"설문 + 자유의견 작성", meta:"빅맘 님 12/7 14:09 공유 · 주말 고단가 후보", url:"https://form.naver.com/response/ILvbAn4zlZu" },
+  // === 2026-12-08 빅맘 님 유튜브 9건 공유 → 8건 반영 (연구개발특구진흥재단 '인턴 Vlog'는 12-03 응모 #265와 중복이라 제외) ===
+  { id:"rec_yt_cheil", cat:"yt", brand:"제일기획(채널일)", title:"띠키타카 EP.8 특별편", prize:"단백질바 1BOX (10명)", due:"2026-12-08", announce:"12/9", cond:"영상 댓글 (봉자 님 직접 응모)", meta:"빅맘 님 12/8 오전 공유 · 오늘 23:59 마감", url:"https://www.youtube.com/watch?v=KUMt_AhuxAA" },
+  { id:"rec_yt_nexen2", cat:"yt", brand:"넥센타이어", title:"이상적 토크 2화", prize:"배민 1만원권 (20명)", due:"2026-12-10", announce:"12/16", cond:"영상 댓글", meta:"빅맘 님 12/8 오전 공유 · 1화는 11-25 응모(다른 영상)", url:"https://www.youtube.com/watch?v=f5osc_oO9Zs" },
+  { id:"rec_yt_castle", cat:"yt", brand:"롯데캐슬", title:"부탁캐요 EP.02", prize:"롯데백화점 모바일교환권", due:"2026-12-10", announce:"12/17", cond:"영상 댓글", meta:"빅맘 님 12/8 오전 공유 · 미응모", url:"https://www.youtube.com/watch?v=HUYyzR8E3oY" },
+  { id:"rec_yt_busan2", cat:"yt", brand:"부산광역시(VISIT BUSAN)", title:"송경의 일일알바 — 이흥용과자점 두실점", prize:"이흥용과자점 쿠키세트 (15명)", due:"2026-12-10", announce:"12/14", cond:"정답 '두실점' 댓글 + 네이버폼 제출 (로그인 필요 · naver.me/5QsbBLeh)", meta:"빅맘 님 12/8 오전 공유 · 미응모", url:"https://www.youtube.com/watch?v=jTAsahcntpk" },
+  { id:"rec_yt_innoc", cat:"yt", brand:"이노션", title:"친절한 트렌드 뒷담화 2027", prize:"도서 (5명) · 파리바게뜨 케이크 (5명)", due:"2026-12-11", announce:"12/16", cond:"영상 댓글", meta:"빅맘 님 12/8 오전 공유 · 미응모", url:"https://www.youtube.com/watch?v=Ka3rHH0241s" },
+  { id:"rec_yt_golfzon2", cat:"yt", brand:"골프존", title:"2026 차이나 오픈 댓글 이벤트", prize:"커피 상품권 1만원권 (10명)", due:"2026-12-13", announce:"12/18", cond:"영상 댓글(기대평) + 좋아요·구독", meta:"빅맘 님 12/8 오전 공유 · 11-27 '차이나오픈 예고'는 마감(다른 영상)", url:"https://www.youtube.com/watch?v=STttak8vLHw" },
+  { id:"rec_yt_lottetown", cat:"yt", brand:"롯데그룹", title:"롯데타운 라이트 오픈", prize:"롯데백화점 모바일 상품권 1만원권 (10명)", due:"2026-12-15", announce:"12/22", cond:"댓글(함께 보고 싶은 사람) + 좋아요·구독", meta:"빅맘 님 12/8 오전 공유 · 미응모", url:"https://www.youtube.com/watch?v=lo7l_ER1bSE" },
+  { id:"rec_yt_worldvision2", cat:"yt", brand:"월드비전", title:"자립선배 김아영", prize:"CGV 3만원 (3명) · 투썸 (5명)", due:"2026-12-20", announce:"12/25", cond:"영상 댓글", meta:"빅맘 님 12/8 오전 공유 · 미응모", url:"https://www.youtube.com/watch?v=GMF0CxzV5mc" }
 ];
 
 const WIN_STATES = [
