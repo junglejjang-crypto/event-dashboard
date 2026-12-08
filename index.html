@@ -412,21 +412,21 @@
   <header>
     <div class="title-block">
       <h1>🏆 이벤트 당첨·응모 대시보드</h1>
-      <p>2026-12-08 10:45 기준 · 당첨 46건(확인 가액 403,340원) · 응모 403건(유튜브 245·인스타 110·공공 18·기타 30) · 12/8 🎉 한국은행 2027 캘린더 세트 당첨 DM 수신·배송폼 입력 완료(수령 대기) 반영 · 12/7 발표 점검 완료 — 미당첨 3건 확정(건강모아·JB 가스안전·한국수산회) · 수령완료 7일 경과분은 목록에서 빼고 월간 누적에만 집계</p>
+      <p>2026-12-08 15:40 기준 · 당첨 48건(확인 가액 412,840원) · 응모 403건(유튜브 245·인스타 110·공공 18·기타 30) · 12/8 🎉 한국은행 2027 캘린더 세트 당첨 DM 수신·배송폼 입력 완료(수령 대기) · 12/8 🎉 빅맘 님 당첨·수령 2건 반영(한국토종닭협회 공차 타로 밀크티 L 4,500원·경기앵커센터 다이소 5,000원) · 12/7 발표 점검 완료 — 미당첨 3건 확정(건강모아·JB 가스안전·한국수산회) · 수령완료 7일 경과분은 목록에서 빼고 월간 누적에만 집계</p>
     </div>
   </header>
 
   <section class="hero-grid">
     <div class="card">
       <div class="kpi-row">
-        <button type="button" class="kpi-box" data-kpi="wins" aria-label="누적 당첨 46건 상세 보기">
+        <button type="button" class="kpi-box" data-kpi="wins" aria-label="누적 당첨 48건 상세 보기">
           <div class="kpi-label">총 누적 당첨</div>
-          <div class="kpi-val green" id="kpi-wins">46건</div>
-          <div class="kpi-sub" id="kpi-wins-sub">봉자 32 · 빅맘 14</div>
+          <div class="kpi-val green" id="kpi-wins">48건</div>
+          <div class="kpi-sub" id="kpi-wins-sub">봉자 32 · 빅맘 16</div>
         </button>
-        <button type="button" class="kpi-box" data-kpi="value" aria-label="확인 가액 403,340원 상세 보기">
+        <button type="button" class="kpi-box" data-kpi="value" aria-label="확인 가액 412,840원 상세 보기">
           <div class="kpi-label">확인 가액</div>
-          <div class="kpi-val" id="kpi-value">403,340원</div>
+          <div class="kpi-val" id="kpi-value">412,840원</div>
           <div class="kpi-sub">7일 경과 보관분 포함</div>
         </button>
         <button type="button" class="kpi-box" data-kpi="pending" aria-label="발표 대기 상세 보기">
@@ -442,12 +442,12 @@
       </div>
       <div class="bar-chart">
         <div class="bar-row">
-          <div class="bar-head"><span id="bar-b">봉자 님 확인 가액 (304,540원)</span><span id="bar-b-pct">75.5%</span></div>
-          <div class="bar-track"><div class="bar-fill-a" id="bar-b-fill" style="width: 75.5%"></div></div>
+          <div class="bar-head"><span id="bar-b">봉자 님 확인 가액 (304,540원)</span><span id="bar-b-pct">73.8%</span></div>
+          <div class="bar-track"><div class="bar-fill-a" id="bar-b-fill" style="width: 73.8%"></div></div>
         </div>
         <div class="bar-row">
-          <div class="bar-head"><span id="bar-m">빅맘 님 확인 가액 (98,800원)</span><span id="bar-m-pct">24.5%</span></div>
-          <div class="bar-track"><div class="bar-fill-b" id="bar-m-fill" style="width: 24.5%"></div></div>
+          <div class="bar-head"><span id="bar-m">빅맘 님 확인 가액 (108,300원)</span><span id="bar-m-pct">26.2%</span></div>
+          <div class="bar-track"><div class="bar-fill-b" id="bar-m-fill" style="width: 26.2%"></div></div>
         </div>
       </div>
     </div>
@@ -456,20 +456,25 @@
       <svg width="100" height="100" viewBox="0 0 36 36" aria-label="당첨 구성 비율">
         <circle cx="18" cy="18" r="15.915" fill="none" stroke="var(--surface-alt)" stroke-width="4.2"></circle>
         <circle id="donut-p" cx="18" cy="18" r="15.915" fill="none" stroke="var(--primary)" stroke-width="4.2"
-          stroke-dasharray="38.4 61.6" stroke-dashoffset="25"></circle>
+          stroke-dasharray="37.5 62.5" stroke-dashoffset="25"></circle>
         <circle id="donut-g" cx="18" cy="18" r="15.915" fill="none" stroke="var(--accent)" stroke-width="4.2"
-          stroke-dasharray="61.6 38.4" stroke-dashoffset="-13.4"></circle>
-        <text id="donut-center" x="18" y="17.2" text-anchor="middle" fill="var(--text)" font-size="5.6" font-weight="800">40.3만</text>
+          stroke-dasharray="62.5 37.5" stroke-dashoffset="-12.5"></circle>
+        <text id="donut-center" x="18" y="17.2" text-anchor="middle" fill="var(--text)" font-size="5.6" font-weight="800">41.3만</text>
         <text x="18" y="22.4" text-anchor="middle" fill="var(--text-sub)" font-size="3.1">확인 가액</text>
       </svg>
       <div class="legend">
         <div class="legend-item"><span><span class="dot" style="background:var(--primary)"></span>포인트·상품권</span><strong id="legend-points">155,000원</strong></div>
-        <div class="legend-item"><span><span class="dot" style="background:var(--accent)"></span>실물·기프티콘</span><strong id="legend-goods">248,340원</strong></div>
-        <div class="legend-item"><span><span class="dot" style="background:var(--amber)"></span>미확정/품목미상</span><strong id="legend-unknown">21건 (추정+)</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:var(--accent)"></span>실물·기프티콘</span><strong id="legend-goods">257,840원</strong></div>
+        <div class="legend-item"><span><span class="dot" style="background:var(--amber)"></span>미확정/품목미상</span><strong id="legend-unknown">22건 (추정+)</strong></div>
       </div>
     </div>
   </section>
 
+
+  <div class="today-strip">
+    <strong>🎉 12/8 빅맘 님 당첨·수령 2건 확인</strong>
+    <span><b>한국토종닭협회 @kchicken_official</b> — 11/11 응모한 <b>토종닭곰탕 명칭 맞히기</b> 이벤트의 <b>공차 타로 밀크티 L 모바일 쿠폰</b>을 <b>12/8 오후 인스타 DM으로 수령 완료</b> · <b>경기앵커센터</b> — <b>12/7 DM 당첨 안내</b> 받은 <b>다이소 5,000원 교환권</b>을 <b>12/8 수령 완료</b> · 두 건 모두 빅맘 님 개인 비서 공유 → 빅맘 확인 가액 98,800원 → <b>108,300원</b></span>
+  </div>
 
   <div class="today-strip">
     <strong>🎉 12/8 당첨 확인 · 한국은행 2027 캘린더 세트</strong>
@@ -482,7 +487,7 @@
   </div>
 
   <nav class="tabs" role="tablist">
-    <button class="tab-btn active" data-tab="wins" id="tab-wins-btn">🏆 당첨 (14)</button>
+    <button class="tab-btn active" data-tab="wins" id="tab-wins-btn">🏆 당첨 (16)</button>
     <button class="tab-btn" data-tab="requests">🙋 개인정보·요청대기 (2)</button>
     <button class="tab-btn" data-tab="rec">💡 추천·미응모 (<span id="rec-tab-cnt">18</span>)</button>
     <button class="tab-btn" data-tab="pending">📅 발표대기</button>
@@ -653,6 +658,8 @@
 
 <script>
 const WINS = [
+  { id:"b0-22", owner:"m", brand:"한국토종닭협회 (@kchicken_official)", event:"토종닭곰탕 명칭 맞히기 댓글 이벤트 (11/11 응모 · 12/8 DM 쿠폰 수령)", date:"2026-12-08", doneDate:"2026-12-08", prize:"공차 타로 밀크티 L 모바일 쿠폰 · 12/8 인스타 DM 수령 완료 (라지 매장가 4,500원 기준)", val:4500, def:"done", ch:"insta" },
+  { id:"b0-21", owner:"m", brand:"경기앵커센터", event:"인스타그램 이벤트 (12/7 DM 당첨 안내 · 설문 제출 후 12/8 수령)", date:"2026-12-07", doneDate:"2026-12-08", prize:"다이소 5,000원 교환권 (모바일 기프티콘) · 12/8 수령 완료", val:5000, def:"done", ch:"insta" },
   { id:"b0-20", owner:"b", brand:"한국은행 (@thebankofkorea)", event:"2027 캘린더 세트 댓글 이벤트 (12/2 08시 응모 · 12/8 개별 DM 당첨)", date:"2026-12-08", prize:"2027 캘린더 세트 (벽걸이+탁상) · 당첨 DM 수신 후 배송폼 입력 완료(수령 대기)", val:0, def:"form", ch:"insta" },
   { id:"b0-19", owner:"b", brand:"해치말차 × yj_____07.08 (@haechi_malcha)", event:"웰니스 말차 3종 댓글 이벤트 (12/7 당첨자 발표 · @threebro_papa 명의)", date:"2026-12-07", prize:"웰니스 말차 3종 세트 (바이오틱 레몬·리차지 패션후르츠·스위티)", val:0, def:"wait", ch:"insta" },
   { id:"b0-18", owner:"b", brand:"LIFEPLUS (@LifePlus_h)", event:"라플위클리 딥다이브 [라이엇 게임즈] 편 댓글 이벤트 (12/5 당첨 답글)", date:"2026-12-05", prize:"2026 Worlds Unlocked: 컬렉터 에디션 굿즈·코드 (140,000원 상당 · 당첨자 정보 12/6 기한)", val:140000, def:"wait", ch:"yt" },
@@ -958,7 +965,7 @@ function getPendState(it) { return localStorage.getItem("pending_status_" + it.i
 /* ============================================================
    🗓️ 수령완료 7일 보관 규칙
    - '수령 완료'를 누른 날짜를 win_done_date_<id>에 저장한다.
-   - 그 값이 없으면(예전 수령완료) 당첨 확인일(it.date)을 수령일로 본다.
+   - 그 값이 없으면 레코드의 it.doneDate(수령일 지정) → 당첨 확인일(it.date) 순으로 수령일로 본다.
    - 수령일로부터 7일이 지난 수령완료 건은 개별 카드 목록에서 빼고
      상단 KPI·📅 월간 당첨 누적에만 합산한다(기록은 WINS에 그대로 보존).
    ============================================================ */
@@ -968,7 +975,7 @@ function todayIso() {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
 const TODAY_ISO = todayIso();
-function getDoneDate(it) { return localStorage.getItem("win_done_date_" + it.id) || it.date; }
+function getDoneDate(it) { return localStorage.getItem("win_done_date_" + it.id) || it.doneDate || it.date; }
 function daysSince(iso) {
   const p = String(iso || "").split("-").map(Number);
   if (p.length !== 3 || !p[0]) return 0;
