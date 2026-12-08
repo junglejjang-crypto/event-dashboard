@@ -438,6 +438,7 @@
   .dr-num.win { color: var(--primary); }
   .dr-num.wait { color: var(--accent); }
   .notice-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; background: var(--amber-soft); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .notice-row[hidden] { display: none; }
   .notice-row b { color: var(--amber); }
   .notice-row .nr-go { color: var(--amber); font-weight: 800; flex: 0 0 auto; }
   .m-sec { font-size: 11.5px; font-weight: 800; color: var(--text-sub); margin: 14px 0 6px; }
@@ -1863,6 +1864,7 @@ function showUnreceived() {
 const nudgeUnreceived = document.getElementById("old-unreceived");
 if (nudgeUnreceived) nudgeUnreceived.addEventListener("click", showUnreceived);
 
+renderWins();
 renderRequests();renderRecommended();
 renderPending();
 renderPublic();
