@@ -979,13 +979,13 @@ function getPendState(it) { return localStorage.getItem("pending_status_" + it.i
 /* ============================================================
    🗓️ 목록 표시 규칙 (봉자 님 2026-12-08 요청)
    - 수령 완료: 수령일(win_done_date_<id> → doneDate → date)부터 3일만 목록에 남기고 숨긴다.
-   - 그 외 당첨: 당첨 확인일로부터 최신 5일만 목록에 보여 준다.
+   - 그 외 당첨: 당첨 확인일로부터 최신 7일만 목록에 보여 준다(2026-12-09 봉자 님 요청으로 5일 → 7일).
    - 숨긴 건도 삭제하지 않고 📅 월간 누적·필터에서 그대로 볼 수 있다.
-   - 아직 받지 않은 건(폼 제출·확인 필요)은 5일이 지나면 상단 '받을 경품'과
-     당첨 탭의 알림 줄에서 바로 들어갈 수 있게 한다.
+   - 아직 받지 않은 건(폼 제출·확인 필요)은 날짜 제한 없이 '받을 경품' 칩에서 전부 나온다.
+     7일이 지난 미수령 건은 당첨 탭의 알림 줄에서도 바로 들어갈 수 있다.
    ============================================================ */
 const DONE_KEEP_DAYS = 3;
-const LIST_MAX_DAYS = 5;
+const LIST_MAX_DAYS = 7;
 function todayIso() {
   const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -1021,7 +1021,7 @@ function updateWinCounts() {
   const recent = WINS.filter(inRecentList);
   const unreceived = unreceivedWins();
   const doneFresh = WINS.filter(it => getWinState(it) === "done" && !isDoneOld(it));
-  set("win-chip-all", "최근 5일 " + recent.length);
+  set("win-chip-all", "최근 " + LIST_MAX_DAYS + "일 " + recent.length);
   set("win-chip-b", "봉자 " + recent.filter(it => it.owner === "b").length);
   set("win-chip-m", "빅맘 " + recent.filter(it => it.owner === "m").length);
   set("win-chip-yt", "📺 유튜브 " + recent.filter(it => it.ch === "yt").length);
@@ -1086,7 +1086,7 @@ function renderWins() {
     if (curFilter === "b") return inRecentList(it) && it.owner === "b";
     if (curFilter === "m") return inRecentList(it) && it.owner === "m";
     if (curFilter === "yt") return inRecentList(it) && it.ch === "yt";
-    if (curFilter === "todo") return st === "form" || st === "wait";
+    if (curFilter === "todo") return st === "form" || st === "wait"; // 받을 경품은 날짜 제한 없음(7일 밖 미수령도 전부)
     if (curFilter === "done") return st === "done" && !isDoneOld(it);
     return inRecentList(it);
   });
@@ -1098,7 +1098,7 @@ function renderWins() {
     list.sort((a, b) => rank(a) - rank(b) || String(b.date).localeCompare(String(a.date)));
   }
   box.innerHTML = list.map(winCardHtml).join("") ||
-    `<div class="empty-msg">${curFilter === "all" ? "최근 5일 새 당첨은 없어요. 위 월간 누적에서 지난 내역을 볼 수 있어요." : "조건에 맞는 내역이 없어요."}</div>`;
+    `<div class="empty-msg">${curFilter === "all" ? "최근 " + LIST_MAX_DAYS + "일 새 당첨은 없어요. 위 월간 누적에서 지난 내역을 볼 수 있어요." : "조건에 맞는 내역이 없어요."}</div>`;
 
   box.querySelectorAll("[data-win-id]").forEach(b => b.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -1113,7 +1113,7 @@ function renderWins() {
   if (nr) {
     if (stale.length && curFilter !== "todo") {
       nr.hidden = false;
-      nr.innerHTML = `<span>⚠️ 최근 5일 밖 <b>받을 경품 ${stale.length}건</b>이 남아 있어요</span><span class="nr-go">보기 ›</span>`;
+      nr.innerHTML = `<span>⚠️ 최근 ${LIST_MAX_DAYS}일 밖 <b>받을 경품 ${stale.length}건</b>이 남아 있어요</span><span class="nr-go">보기 ›</span>`;
     } else { nr.hidden = true; nr.innerHTML = ""; }
   }
   updateWinCounts();
