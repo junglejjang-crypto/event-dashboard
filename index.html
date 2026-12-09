@@ -906,7 +906,7 @@ const PUBLIC_APPS = [
   { id:"pub33", brand:"전남광주통합특별시 광산구", title:"2026 SNS 채널 만족도 조사", prize:"배달앱 1만원 쿠폰 100명", date:"12-05 응모", announce:"12-15 발표", status:"done" }
 ];
 
-// 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-09 09:45 갱신 · 빅맘 님 유튜브 7건 추가)
+// 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-09 15:40 갱신 · 빅맘 님 공공기관 6건 + 직접 접수 2건 추가)
 // cat: yt(유튜브) · insta(인스타) · pub(공공·설문) · contest(공모전)
 const RECOMMENDED = [
   { id:"rec_yt_aussie", cat:"yt", brand:"호주청정우", title:"〈채고의 식탁 3 EP.1〉", prize:"와규 선물세트·올리브영 1만원 등", due:"2026-12-09", announce:"12/16", cond:"댓글 + 구글폼 제출", meta:"빅맘 님 12/5 08:56 공유 (미선택)", url:"https://www.youtube.com/watch?v=IP6c8S8lomY" },
@@ -922,6 +922,16 @@ const RECOMMENDED = [
   { id:"rec_yt_culture_cost", cat:"yt", brand:"문화비 소득공제", title:"문화비 소득공제 이벤트", prize:"네이버페이 5,000원 100명", due:"2026-12-18", announce:"12/22", cond:"영상 댓글", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=zjDCpLwfqQA" },
   { id:"rec_yt_pyeongchang", cat:"yt", brand:"평창군", title:"〈평창그린톡톡〉 6행시 이벤트", prize:"사과주스 세트 등 10명", due:"2026-12-20", announce:"12/25 추정", cond:"'평창그린톡톡' 6행시 댓글 · 마감 12/20 18시", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=4VVj2wBsNgk" },
   { id:"rec_yt_seodaemun", cat:"yt", brand:"서대문구", title:"2027 서대문구 홍보대사 퀴즈", prize:"애플워치 시리즈12 1명 · 올리브영 30명 · 투썸 20명", due:"2026-12-21", announce:"12/23", cond:"정답 '전소미' 댓글 + 구글폼 제출 필수", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=oQboTqwNVqg" },
+  // === 2026-12-09 15:40 추가 — 빅맘 님 공유 공공기관 6건(네이버폼·구글폼) + 직접 접수만 남은 2건 ===
+  // (마감일·경품·조건은 공유 원문과 폼 화면에서 직접 확인 · 폼 ID로 대시보드 내 중복 없음 확인)
+  { id:"rec_pub_inje", cat:"pub", brand:"인제군", title:"〈SNS 겨울에 가고 싶은 인제 여행지 TOP3〉 이벤트", prize:"네이버페이 1만원권 146명", due:"2026-12-09", announce:"12/11", cond:"네이버폼 직접 접수 · 여행지 3곳(자작나무숲·곰배령·백담사) 선택 + 구독 SNS 닉네임(블로그·페북·인스타·유튜브 중 1개 이상, 미구독은 X)", meta:"빅맘 님 12/8 14:17 공유 · 폼 종료 12/10 00:00(오늘 밤)", url:"https://form.naver.com/response/GFA9sIwBrTp" },
+  { id:"rec_yt_busan_daily", cat:"yt", brand:"부산광역시(VISIT BUSAN)", title:"송경의 일일알바 — 이흥용과자점 쿠키세트", prize:"이흥용과자점 쿠키세트 15명", due:"2026-12-10", announce:"12/14", cond:"영상 댓글은 이미 완료('두실점') · 네이버폼만 미제출 — 폼이 네이버 로그인 필요(직접 접수)", meta:"빅맘 님 12/8 08:55 공유 · 영상 https://www.youtube.com/watch?v=jTAsahcntpk", url:"https://naver.me/5QsbBLeh" },
+  { id:"rec_pub_kape", cat:"pub", brand:"축산물품질평가원", title:"2026 홍보 만족도 조사 이벤트", prize:"투썸플레이스 5,000원권 40명", due:"2026-12-10", announce:"12/11", cond:"구글폼 설문(Q1~Q12, Q11은 박람회 참여 시에만) 제출", meta:"빅맘 님 12/9 14:14 공유 · 참여 12/1~12/10", url:"https://docs.google.com/forms/d/e/1FAIpQLScGpcvcNAPQ39ay2ciCGOhfX0al0kcPTYWb_tYW_TALra6yCA/viewform" },
+  { id:"rec_pub_jongno", cat:"pub", brand:"종로문화재단", title:"2026 홍보채널 만족도 조사", prize:"모바일 쿠폰 100명", due:"2026-12-10", announce:"12/15", cond:"네이버폼 직접 접수 · 18번 이메일 항목은 실제 필수(입력 시 뉴스레터 수신 동의)", meta:"빅맘 님 12/9 14:14 공유 · 마감 12/10 23:30 · 쿠폰 12/26 이후 일괄 발송", url:"https://form.naver.com/response/9fhzYxV8Bel" },
+  { id:"rec_pub_tongyeong", cat:"pub", brand:"통영시", title:"통영 명품 수산물 선정 설문조사", prize:"스타벅스 5,000원권 100명", due:"2026-12-11", announce:"12/23", cond:"네이버폼 직접 접수(10문항) · 대표 수산물 3개(우럭·참돔·가리비) 선택", meta:"빅맘 님 12/8 14:17 공유 · 마감 12/11 09:00 · 발표 누리집·개별 문자", url:"https://form.naver.com/response/JNGZ0eABOxH" },
+  { id:"rec_pub_gangbuk", cat:"pub", brand:"서울 강북구", title:"2026년 강북구 캐릭터 선호도 조사", prize:"모바일 상품권 1만원권 150명", due:"2026-12-11", announce:"12/16", cond:"네이버폼 직접 접수 · 하로(수리부엉이) 선택 + 이유·활용 아이디어 작성(강북구 유튜브 구독 확인)", meta:"빅맘 님 12/8 14:17 공유 · 마감 12/11 23:30 · 발표 강북구 블로그", url:"https://form.naver.com/response/EJiIF4QygiX" },
+  { id:"rec_pub_nier", cat:"pub", brand:"국립환경과학원", title:"2026 대표홈페이지 서비스 만족도 조사", prize:"기프티콘 50명", due:"2026-12-13", announce:"홈페이지 공지", cond:"네이버폼 직접 접수(6페이지) · 당첨 시 12/14~20 추가정보 입력 필수", meta:"빅맘 님 12/9 14:14 공유 · 마감 12/13 18:00 · 기프티콘 12/23 발송", url:"https://form.naver.com/response/AzVRgpv7cus" },
+  { id:"rec_insta_ttareung", cat:"insta", brand:"서울 따릉이", title:"산타 해치의 크리스마스 선물 배달 이벤트", prize:"파리바게뜨 1만원권 20명", due:"2026-12-31", announce:"", cond:"댓글은 완료(정답 3번 브레이크) · 블로그 이웃 추가만 미이행 — 네이버 로그인 후 직접", meta:"빅맘 님 12/8 20:25 공유 · 게시물에 마감일 없음('12월 중' → 정렬용 임시일 12/31)", url:"https://www.instagram.com/p/DggXeTECd9g/" },
 ];
 
 const WIN_STATES = [
