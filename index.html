@@ -348,6 +348,7 @@
   .due-badge.soon { background: var(--rose-soft); color: var(--rose); }
   .due-badge.over { background: var(--surface-alt); color: var(--text-sub); opacity: .65; }
   .rec-memo { font-size: 11.5px; font-weight: 700; color: var(--amber); line-height: 1.45; }
+  .url-none { font-size: 11.5px; font-weight: 700; color: var(--text-sub); opacity: .7; }
   .rec-tools { display: flex; flex-wrap: wrap; gap: 6px; }
   /* 🖱️ 누르면 상세현황 — KPI·타일·당첨 카드 */
   .kpi-box { border: 0; font-family: inherit; text-align: left; width: 100%; cursor: pointer; position: relative; transition: transform .12s ease, background .12s ease; }
@@ -904,7 +905,7 @@ const PUBLIC_APPS = [
   { id:"pub33", brand:"전남광주통합특별시 광산구", title:"2026 SNS 채널 만족도 조사", prize:"배달앱 1만원 쿠폰 100명", date:"12-05 응모", announce:"12-15 발표", status:"done" }
 ];
 
-// 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-08 11:56 갱신 · 유튜브 14건 응모 완료분 제외)
+// 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-09 09:45 갱신 · 빅맘 님 유튜브 7건 추가)
 // cat: yt(유튜브) · insta(인스타) · pub(공공·설문) · contest(공모전)
 const RECOMMENDED = [
   { id:"rec_yt_aussie", cat:"yt", brand:"호주청정우", title:"〈채고의 식탁 3 EP.1〉", prize:"와규 선물세트·올리브영 1만원 등", due:"2026-12-09", announce:"12/16", cond:"댓글 + 구글폼 제출", meta:"빅맘 님 12/5 08:56 공유 (미선택)", url:"https://www.youtube.com/watch?v=IP6c8S8lomY" },
@@ -912,6 +913,14 @@ const RECOMMENDED = [
   { id:"rec_pub_pocheon", cat:"pub", brand:"포천시", title:"2026 포천시 10대 뉴스 선정 및 시민 의견 수렴", prize:"CU 1만원 100명 + 캐릭터 키링 20명(150자 이상)", due:"2026-12-10", announce:"12/14", cond:"설문 + 자유의견 150자 이상 작성", meta:"빅맘 님 12/7 14:09 공유 · 평일 마감(봉자 님 직접 접수)", url:"https://form.naver.com/response/JeNoRB6NWod" },
   { id:"rec_pub_seoulmetro", cat:"pub", brand:"서울교통공사", title:"교통약자 배려문화·임산부 배려석 설문", prize:"올리브영 5천원 50명", due:"2026-12-20", announce:"12/30", cond:"설문 + 자유의견 작성", meta:"빅맘 님 12/7 14:09 공유 · 주말 고단가 후보", url:"https://form.naver.com/response/ILvbAn4zlZu" },
   // === 2026-12-08 빅맘 님 유튜브 9건 공유 → 8건 반영 (연구개발특구진흥재단 '인턴 Vlog'는 12-03 응모 #265와 중복이라 제외) ===
+  // === 2026-12-09 빅맘 님 유튜브 7건 공유 → 7건 모두 신규 반영 (기존 응모·추천과 중복 없음) ===
+  { id:"rec_yt_natv", cat:"yt", brand:"국회방송", title:"연말 감사 댓글 이벤트", prize:"에어팟5 5명 · BBQ 130명 · 스타벅스 150명", due:"2026-12-13", announce:"12/16", cond:"채널 게시물 댓글 + 구글폼 구독·댓글 인증샷 2장 제출 필수", meta:"빅맘 님 12/9 08:52 공유 · URL 미기재(채널에서 확인)", url:"" },
+  { id:"rec_yt_yangju", cat:"yt", brand:"양주시", title:"회암사지 유네스코 등재 기원 이벤트", prize:"배스킨라빈스 2만원권 35명", due:"2026-12-13", announce:"12/14", cond:"영상 댓글", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=yrQEhfOH7sA" },
+  { id:"rec_yt_kyobo_rebecca", cat:"yt", brand:"교보문고", title:"뮤지컬 〈레베카〉 낭독 영상", prize:"뮤지컬 레베카 S석 10명", due:"2026-12-18", announce:"12/21", cond:"영상 댓글", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=MdpKv1Ubxq4" },
+  { id:"rec_yt_sori", cat:"yt", brand:"서울우리소리박물관", title:"민요프로젝트 V", prize:"치킨 세트 30명", due:"2026-12-18", announce:"", cond:"영상 댓글 (당첨자는 개별 답글로 발표)", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=UHgHqd-UVTU" },
+  { id:"rec_yt_culture_cost", cat:"yt", brand:"문화비 소득공제", title:"문화비 소득공제 이벤트", prize:"네이버페이 5,000원 100명", due:"2026-12-18", announce:"12/22", cond:"영상 댓글", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=zjDCpLwfqQA" },
+  { id:"rec_yt_pyeongchang", cat:"yt", brand:"평창군", title:"〈평창그린톡톡〉 6행시 이벤트", prize:"사과주스 세트 등 10명", due:"2026-12-20", announce:"12/25 추정", cond:"'평창그린톡톡' 6행시 댓글 · 마감 12/20 18시", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=4VVj2wBsNgk" },
+  { id:"rec_yt_seodaemun", cat:"yt", brand:"서대문구", title:"2027 서대문구 홍보대사 퀴즈", prize:"애플워치 시리즈12 1명 · 올리브영 30명 · 투썸 20명", due:"2026-12-21", announce:"12/23", cond:"정답 '전소미' 댓글 + 구글폼 제출 필수", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=oQboTqwNVqg" },
 ];
 
 const WIN_STATES = [
@@ -1262,7 +1271,7 @@ function renderRecommended() {
         <div class="item-title">${it.title}</div>
         <div class="item-prize">${it.prize}</div>
         <div class="rec-memo">${it.cond}</div>
-        <div class="item-foot"><span>${it.meta}${it.announce ? " · 발표 " + it.announce : ""}</span><span class="foot-right"><a class="ext-link" href="${it.url}" target="_blank" rel="noopener noreferrer">원문 보기</a><button class="del-btn" data-del-rec="${it.id}">삭제</button></span></div>
+        <div class="item-foot"><span>${it.meta}${it.announce ? " · 발표 " + it.announce : ""}</span><span class="foot-right">${it.url ? `<a class="ext-link" href="${it.url}" target="_blank" rel="noopener noreferrer">원문 보기</a>` : `<span class="url-none">URL 미기재</span>`}<button class="del-btn" data-del-rec="${it.id}">삭제</button></span></div>
       </div>
     </div>`;
   }).join("") || `<div class="empty-msg">표시할 추천 항목이 없어요.</div>`;
