@@ -585,7 +585,7 @@
 
   <!-- 1-3. 추천·미응모 (아직 응모하지 않은 추천 이벤트 선택 응모) -->
   <section id="tab-rec" class="hidden">
-    <p class="hint">아직 응모하지 않은 <strong>추천 이벤트·공모전</strong>입니다. 응모할 항목을 체크한 뒤 위 버튼을 누르면 지니에게 그대로 요청이 전달돼요. 체크 상태는 미니앱에 저장됩니다.</p>
+    <p class="hint">아직 응모하지 않은 <strong>추천 이벤트·공모전</strong>입니다. 응모할 항목을 체크한 뒤 위 버튼을 누르면 지니에게 그대로 요청이 전달돼요. 체크 상태는 미니앱에 저장됩니다. · 📌 2026-12-28 기준 <strong>마감일이 지난 추천 이벤트는 목록에서 제외</strong>했어요(아카이브 보관).</p>
     <div class="toolbar">
       <div class="chip-group" id="rec-filters">
         <button class="chip active" data-rec-cat="all">전체 <span data-rec-cnt="all">18</span></button>
@@ -613,7 +613,7 @@
         <button class="chip" data-pfilter="insta">📸 인스타</button>
       </div>
     </div>
-    <p class="hint">배지를 탭하면 <strong>대기 중 → 당첨 🎉 → 미당첨</strong> 순으로 상태가 저장돼요.</p>
+    <p class="hint">배지를 탭하면 <strong>대기 중 → 당첨 🎉 → 미당첨</strong> 순으로 상태가 저장돼요. · 📌 2026-12-28 기준 <strong>미당첨·발표일 7일 경과 건 제외</strong> (제외분은 archive/excluded_2026-12-28.json에 보관 · 발표일 미상 건은 유지)</p>
     <div id="pending-list"></div>
     <div id="pending-deleted"></div>
   </section>
@@ -627,6 +627,7 @@
         <button class="chip" data-pub="dup">⚠️ 기응모 유지</button>
       </div>
     </div>
+    <p class="hint">📌 2026-12-28 기준 <strong>발표일이 7일 이상 지난 공공기관 응모는 목록에서 제외</strong>했어요(아카이브 보관 · 발표일 미상 건은 유지).</p>
     <div class="list-grid" id="public-list"></div>
     <div id="public-deleted"></div>
   </section>
@@ -665,22 +666,6 @@
 
 <!-- 🔗 정적 외부 링크 풀 — 미니앱은 파일에 적힌 <a href>만 링크로 열어 주므로, innerHTML 재생성 전에 원본 <a> 노드를 여기로 회수했다가 카드 슬롯에 그대로 옮겨 붙인다 -->
 <div id="rec-link-pool" hidden>
-  <a class="ext-link" data-rec-link="rec_yt_aussie" href="https://www.youtube.com/watch?v=IP6c8S8lomY" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_pub_yeonje" href="https://form.naver.com/response/FK6PWxCVmrW" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_pub_pocheon" href="https://form.naver.com/response/JeNoRB6NWod" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_yt_natv" href="https://www.youtube.com/post/UgkxNaK4LEdycd2g2SWIfwe1lRNfR0rhhOup" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_yt_yangju" href="https://www.youtube.com/watch?v=yrQEhfOH7sA" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_yt_kyobo_rebecca" href="https://www.youtube.com/watch?v=MdpKv1Ubxq4" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_yt_sori" href="https://www.youtube.com/watch?v=UHgHqd-UVTU" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_yt_culture_cost" href="https://www.youtube.com/watch?v=zjDCpLwfqQA" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_yt_pyeongchang" href="https://www.youtube.com/watch?v=4VVj2wBsNgk" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_yt_seodaemun" href="https://www.youtube.com/watch?v=oQboTqwNVqg" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_pub_inje" href="https://form.naver.com/response/GFA9sIwBrTp" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_yt_busan_daily" href="https://naver.me/5QsbBLeh" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_pub_kape" href="https://docs.google.com/forms/d/e/1FAIpQLScGpcvcNAPQ39ay2ciCGOhfX0al0kcPTYWb_tYW_TALra6yCA/viewform" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_pub_jongno" href="https://form.naver.com/response/9fhzYxV8Bel" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_pub_tongyeong" href="https://form.naver.com/response/JNGZ0eABOxH" target="_blank" rel="noopener noreferrer">원문 보기</a>
-  <a class="ext-link" data-rec-link="rec_pub_gangbuk" href="https://form.naver.com/response/EJiIF4QygiX" target="_blank" rel="noopener noreferrer">원문 보기</a>
   <a class="ext-link" data-rec-link="rec_insta_ttareung" href="https://www.instagram.com/p/DggXeTECd9g/" target="_blank" rel="noopener noreferrer">원문 보기</a>
 </div>
 <div id="req-link-pool" hidden>
@@ -808,73 +793,32 @@ const EXTRA_REQUESTS = [
   { id:"req_kdb_yt", urgent:true, tag:"내일(12/4) 마감 · 네이버폼", status:"✔ 이미 참여 완료 · 네이버폼이 '이미 참여한 설문입니다'로 열림(nefjins 계정 기참여) · 피클지원봇 전담 → 추가 제출 없음", brand:"한국산업은행 유튜브", title:"정답: ② SMR (유튜브봇 중복 확인 필요)", prize:"네이버페이 5,000원 (20명)", info:"필요 정보: 네이버 로그인/폼 (피클지원봇 전담 여부 확인)", url:"https://www.youtube.com/watch?v=q50ZMWdiRAc" }
 ];
 
+// 📦 2026-12-28 정리: 미당첨(def:"miss") 86건 + 발표일 7일 이상 경과(<2026-12-21) 18건을 목록에서 제외 → archive/excluded_2026-12-28.json (무손실 보관 · 발표일 미상 건 유지)
 const PENDING = [
   { date:"2026-12-08 (화) · 대시보드 선택 유튜브 14건 응모 결과", today:false, items:[
-    { id:"p_rec_yt14_01", ch:"yt", brand:"제일기획(채널일) 띠키타카 EP.8 특별편", detail:"추억 여행지 댓글", prize:"밥스누 단백질바 1BOX (10명)", def:"miss", note:"11:39 좋아요·댓글 · 마감 12/8 23:59 · 발표 12/9 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_rec_yt14_02", ch:"yt", brand:"대구 동구청 팔공TV 투어코스", detail:"동구 투어코스 댓글", prize:"투썸 디저트 (50명)", def:"miss", note:"11:39 구독·좋아요·댓글 · 마감 12/9 · 발표 12/11 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/11)**" },
-    { id:"p_rec_yt14_03", ch:"yt", brand:"화성특례시 화성온TV 어쩌다화성 EP.2-1", detail:"시청 소감 댓글", prize:"투썸 디저트 (30명)", def:"miss", note:"11:40 구독·좋아요·댓글 · 마감 12/9 · 발표 12/11 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/11)**" },
-    { id:"p_rec_yt14_04", ch:"yt", brand:"CH.이노엔 회식플래너 7화", detail:"정답 퀴즈 댓글", prize:"세븐일레븐 5,000원 (10명)", def:"miss", note:"11:41 정답 댓글 · 마감 12/8 · 발표 12/9 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_rec_yt14_05", ch:"yt", brand:"코오롱 #EVENT 페이스메이커", detail:"서울 코스 추천 댓글", prize:"네페 3만·투썸 (10명씩)", def:"miss", note:"12-19 10:10 확인 · @KOLONYOUTUBE 고정댓글 당첨자 명단(20명) 대조 — @빠우삐롱·john G·@팡피2012 없음 → 미당첨 · 11:42 좋아요·댓글 · 마감 12/10 · 발표 12/17" },
-    { id:"p_rec_yt14_06", ch:"yt", brand:"넥센타이어 이상적 토크 2화", detail:"날씨 운전 경험 댓글", prize:"배민 1만원 (20명)", def:"miss", note:"12-17 09시 확인 · 고정댓글 당첨자 명단(20명) 대조 — john G·@빠우삐롱·@팡피2012 없음 → 미당첨 · 11:47 구독·좋아요·댓글 · 마감 12/10 · 발표 12/16" },
-    { id:"p_rec_yt14_07", ch:"yt", brand:"롯데캐슬 부탁캐요 EP.02", detail:"댓글 + 구글폼", prize:"롯데백화점 1만원 (10명)", def:"miss", note:"12-18 08시 확인 · @Lotte_Castle 고정댓글 당첨자 명단(10명) 대조 — @빠우삐롱 없음 → 미당첨 · 11:44 댓글·11:47 구글폼 제출 · 마감 12/10 · 발표 12/17" },
-    { id:"p_rec_yt14_08", ch:"yt", brand:"부산광역시(VISIT BUSAN) 송경의 일일알바", detail:"정답 '두실점' 댓글", prize:"이흥용과자점 쿠키세트 (15명)", def:"miss", note:"12-19 10:10 확인 · @visitbusan_travel 게시물 당첨자 15명 휴대폰 뒷자리 명단에 9229 없음 → 미당첨 · 11:48 댓글 완료 · **네이버폼 미제출(봉자 님 직접 접수 필요)** · 마감 12/10 · 발표 12/14" },
-    { id:"p_rec_yt14_09", ch:"yt", brand:"한국발명진흥회 프응TV 꿀브랜드", detail:"시청 소감 댓글", prize:"네이버페이 1만원 (10명)", def:"miss", note:"12-19 10:10 확인 · @kipa1018 게시물 당첨자 10명 마스킹 아이디 목록에 없음 → 미당첨 · 11:49 좋아요·댓글 · 마감 12/11 · 발표 12/14 커뮤니티" },
-    { id:"p_rec_yt14_10", ch:"yt", brand:"이노션 트렌드 뒷담화 2027", detail:"기대 트렌드 댓글", prize:"도서·파바 케이크 (각 5명)", def:"miss", note:"11:50 구독·좋아요·댓글 · 마감 12/11 · 발표 12/16 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/16)**" },
-    { id:"p_rec_yt14_11", ch:"yt", brand:"CJ그룹 요즘그거어때 EP.4", detail:"사내식당 메뉴 댓글", prize:"CJ 10만·BHC·투썸", def:"wait", note:"11:51 좋아요·댓글 · 마감 12/13 · 발표 12/18 대댓글" },
-    { id:"p_rec_yt14_12", ch:"yt", brand:"골프존 2026 차이나 오픈", detail:"기대평 댓글", prize:"커피 1만원 (10명)", def:"miss", note:"12-18 08시 확인 · @GOLFZON 고정댓글 당첨자 명단(10명) 대조 — @빠우삐롱 없음 → 미당첨 · 11:52 구독·좋아요·댓글 · 마감 12/13 · 발표 12/18 대댓글" },
-    { id:"p_rec_yt14_13", ch:"yt", brand:"롯데그룹 롯데타운 라이트", detail:"함께 보고 싶은 사람 댓글", prize:"롯데백화점 1만원 (10명)", def:"wait", note:"11:53 구독·좋아요·댓글 · 마감 12/15 · 발표 12/22 대댓글" },
-    { id:"p_rec_yt14_14", ch:"yt", brand:"월드비전 자립선배 김아영", detail:"기억 남는 장면 댓글", prize:"CGV 3만(3명)·투썸(5명)", def:"miss", note:"11:54 좋아요·댓글 · 마감 12/20 · 발표 12/25 18시 커뮤니티 · **12-25 21:35 확인: @WorldVisionKorea 커뮤니티 게시물(3시간 전, post/Ugkx-8LcG1FGW_rnL7HzlbTCiicdx6GDMA69) 당첨 8명 명단(@이명자-c8u·@dongssam_play·@JamesHAN-k9m·@히죽히죽-z2v·@cussiiooii·@서성한·@하루-t2s·@ssin0319) 대조 — @팡피2012·john G·@빠우삐롱·김*승·김*진·5803·9229 없음 → 미당첨 확정**" }
+    { id:"p_rec_yt14_13", ch:"yt", brand:"롯데그룹 롯데타운 라이트", detail:"함께 보고 싶은 사람 댓글", prize:"롯데백화점 1만원 (10명)", def:"wait", note:"11:53 구독·좋아요·댓글 · 마감 12/15 · 발표 12/22 대댓글" }
   ]},
   { date:"2026-12-07 (월) · 오늘 발표 점검 (21:50 마감)", today:true, items:[
-    { id:"p_daesang_bm", ch:"yt", brand:"대상그룹 (@daesang_official)", detail:"유튜브 댓글 (배민 1만원 이벤트)", prize:"배민 1만원 10명", def:"miss", note:"12-07 09:12 빅맘 님 측 검증 · 고정댓글(3일 전) 당첨자 10명 명단 대조 — 표시 이름 'john G'(@빠우삐롱) 없음 → 미당첨" },
-    { id:"p_bok_final", ch:"yt", brand:"한국은행 (유튜브)", detail:"커뮤니티 게시물 당첨 명단", prize:"투썸 모바일상품권 1만원 (50명)", def:"miss", note:"12-07 09:12 빅맘 님 측 검증 · 고정댓글→커뮤니티 게시물(/post/Ugkx6RaF5oMiW…) 명단 대조 완료, @빠우삐롱 없음 → 미당첨 확정" },
-    { id:"p_mods_final", ch:"yt", brand:"국가데이터처 (@MODS_korea)", detail:"게시물 내 구글시트 명단", prize:"네이버페이 (인원 미확인)", def:"miss", note:"12-07 09:12 빅맘 님 측 검증 · 게시물(2일 전) 구글시트 명단 대조 완료 → 미당첨 확정" },
-    { id:"p_tongil_final", ch:"yt", brand:"통일부 (@mounikorea)", detail:"카드뉴스 1~2페이지 명단", prize:"추첨 30명 선물", def:"miss", note:"12-07 09:12 빅맘 님 측 검증 · 카드뉴스(5일 전) 70명 명단 대조 완료 → 미당첨" },
     { id:"p_khoa_survey", ch:"pub", brand:"국립해양측위정보원 인지도 설문", detail:"모두의 광장 설문 (11/16~11/30)", prize:"모바일상품권 1만원 (10명)", def:"wait", note:"12-07 21:10 확인 · 공식 블로그(mofndgps) 최신 글 12-02(당첨 공지 없음) · 모두의광장 설문 안내에도 공개 명단 없음 → 발표 전 · 경품 12월 중 개별 문자 발송" },
-    { id:"p_nhis", ch:"pub", brand:"국민건강보험공단 건강모아", detail:"건강모아 서비스 만족도 조사 (공공 설문 · 11/23 응모)", prize:"GS25 모바일상품권 1만원 (250명)", def:"miss", note:"12-07 21:15 확인 · 공단 공지사항 '2026년 하반기 건강모아 만족도 조사 경품 당첨자 안내'(12-04 등록, articleNo=11015702) 첨부 PDF 250명 명단 대조 — 전화 뒷자리 9229 없음 → 미당첨" },
-    { id:"p_jb_gas", ch:"pub", brand:"JB주식회사 가스안전 릴레이 보너스(6회차)", detail:"인스타 릴레이 댓글+네이버폼 인증 (11/19 응모)", prize:"신세계상품권 5만원 (50명)", def:"miss", note:"12-07 21:11 확인 · 한국가스안전공사 @kgs_safety 당첨자 발표 게시(6시간 전, /p/Dgosv2Yk3TM) — 신세계 5만원 50명 명단(성명·전화 뒷자리) 대조 9229 없음 → 미당첨 · CU 1만원 300명 명단에도 @woobro2025 없음" },
-    { id:"p_seafood", ch:"insta", brand:"한국수산회 (수산대전 장바구니 결산)", detail:"인스타 댓글 (12/3 응모)", prize:"맘스터치 싸이순살 (30명)", def:"miss", note:"12-07 21:14 확인 · @korea_seafood_info 당첨자 발표 게시(4시간 전, /p/Dgo-MnQkuyK) 30명 명단(아이디 마스킹)에 @woobro2025 없음 → 미당첨 · 당첨자는 12/8 DM, 12/11 18시까지 네이버폼" },
     { id:"p_hanbok", ch:"pub", brand:"한복진흥센터 (한국공예·디자인문화진흥원)", detail:"SNS 만족도 조사 (11/29 응모)", prize:"올리브영 2만원권 (25명)", def:"wait", note:"12-07 21:12 확인 · @hackr.official 최신 게시물 12/01(당첨 공지 없음) · 이벤트 게시물 고정댓글에도 발표 없음 → 발표 전 · 개별 DM·카카오채널 대기" },
     { id:"p_namgu", ch:"pub", brand:"전남광주 북구 제43회 정책퀴즈", detail:"구청 홈페이지 정책퀴즈 (12/6 응모)", prize:"상품권 5천원 (30명)", def:"wait", note:"12-07 21:13 확인 · 북구청 소통광장>참여마당>정책퀴즈>당첨자발표 게시판 최신이 '제42회'(11/30) → 제43회 게시 전(매주 월요일 게시 방식)" },
-    { id:"p_panasonic", ch:"insta", brand:"파나소닉 코리아 (@panasonic.kr)", detail:"초성퀴즈 댓글 (12/3 응모)", prize:"네페 2만(2명)·스벅 아메(3명)", def:"miss", note:"12-07 21:16 확인 · 계정 최신 게시물은 제품 포스팅 · 이벤트 캡션 '당첨자 발표 12/7, 개별 DM' → 공개 명단 없음 · DM 미수신 → 발표 전 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/7)**" },
     { id:"p_insai", ch:"insta", brand:"인사이 (@insai_official)", detail:"초성퀴즈 댓글 (12/3 08시 응모)", prize:"배민 5천원 (10명)", def:"wait", note:"12-07 21:17 확인 · 계정 최신 게시물 12/06, 당첨 공지 게시 없음 · DM 미수신 → 발표 전" },
     { id:"p_kakao", ch:"insta", brand:"카카오뱅크 (@kakaobank.official)", detail:"스텔스통장 댓글 (12/2 응모)", prize:"BBQ 황올반+양념반+콜라 (30명)", def:"wait", note:"12-07 21:16 확인 · 계정 최신 게시물 12/04 이후 신규 없음(당첨 공지 없음) · DM 미수신 → 발표 전" },
     { id:"p_gumc", ch:"insta", brand:"광주도시관리공사 (@gumc_official)", detail:"교촌 반반 댓글 (12/2 응모)", prize:"교촌 반반+콜라 (25명)", def:"wait", note:"12-07 21:18 확인 · 12/7 게시물은 ERA 수질 관련 홍보 · 당첨자 발표 게시 없음 → 발표 전" },
-    { id:"p_pororo", ch:"insta", brand:"뽀로로 극장판 (@pororo_movie)", detail:"댓글 이벤트 (12/2 08시 응모)", prize:"공차 블랙 밀크티+펄 기프티콘", def:"miss", note:"12-07 21:19 확인 · 최신 게시물 12/06 · 캡션 '당첨 발표 12/7 DM' → DM 미수신 → 발표 전 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/7)**" },
     { id:"p_rice", ch:"insta", brand:"한국쌀가공식품협회 (@krfa_ricefood)", detail:"쌀토리 초성퀴즈 (11/29 응모)", prize:"네이버페이 1만원 (20명)", def:"wait", note:"12-07 21:20 확인 · 12/7 게시물은 신규 유튜브 구독 이벤트(발표 12/14) · 이번 건 당첨 공지 없음 · DM 미수신 → 발표 전" },
-    { id:"p_barbour", ch:"insta", brand:"바버 (@barboursouthkorea)", detail:"#바버크리스마스 댓글 (12/5 응모)", prize:"타탄 캔버스백 (30명)", def:"miss", note:"12-07 21:21 확인 · 이벤트 캡션 '당첨 발표 12.07 개별 DM' · 12/7 게시물은 어드벤트 2일차 · DM 미수신 → 발표 전 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/7)**" },
-    { id:"p_hanwha", ch:"yt", brand:"한화자산운용 연말정산 EP.04", detail:"유튜브 댓글+폼 (11/28 응모)", prize:"굽네/투썸/메가커피 (26명)", def:"miss", note:"12-07 발표일 · 공개 당첨자 명단·공지가 검색으로 확인되지 않음 → 발표 전 · 개별 안내 대기 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/7 · note의 '12-07 발표일' 표기)**" },
     { id:"p_ilovewood", ch:"pub", brand:"산림청 I LOVE WOOD 대국민 설문", detail:"구글폼 설문 (11/29 응모)", prize:"GS25 5천원 (100명)", def:"wait", note:"12-07 21:22 확인 · 공식 @ilovewood_korea 최신 게시물 12/06, 당첨 공지 없음 → 발표 전(원문에 발표 방법 미안내)" }
   ]},
   { date:"2026-12-06 (일)~12-07 (월) · 발표 점검 결과", today:false, items:[
-    { id:"p_geochang", ch:"yt", brand:"거창군 (@geochanggun)", detail:"유튜브 영상 댓글 (11/20 응모)", prize:"네이버페이 1만원 (50명)", def:"miss", note:"12-06 09:55 확인 · 12/5 커뮤니티 당첨자 50명 명단에 @빠우삐롱 없음 → 미당첨 · 당첨자는 12/7(월) 자정까지 구글폼 제출" },
-    { id:"p_kfc_chu", ch:"yt", brand:"추성웅 KFC 둠스데이 리뷰", detail:"영상 댓글 'KFC 먹을래요' (12/2 응모)", prize:"KFC 1만원 상품권 (3명)", def:"miss", note:"12-07 07:39 확인 · 발표 완료 — 채널(@추성웅_chuseongwoong)이 당첨자 댓글에 7시간 전(≈12/7 00:3x) '당첨을 축하드립니다 … 12일까지 제출' 대댓글 게시(확인: @조이-i9u 댓글 아래). 내 댓글(@빠우삐롱, 4일 전)에는 답글 0, 고정댓글도 참여안내 그대로, 커뮤니티 게시물에도 당첨 공지 없음 → 미당첨" },
-    { id:"p_keyberduck", ch:"yt", brand:"키버덕 VARO HV108 구독자 이벤트", detail:"영상 댓글 (12/1 응모)", prize:"VARO HV108 키보드 1명(리뷰품·착불)", def:"miss", note:"12-06 22:37 확인 · 제목 '이벤트 종료/당첨자 발표'로 변경 + 22:33경 고정댓글에 '@PLCL369 프리크리'님 1명 발표 → 미당첨 · 내 댓글(@빠우삐롱)에 답글 0" },
-    { id:"p_parkgomhee", ch:"yt", brand:"박곰희TV 연금 절세 공식", detail:"영상 댓글 (11/30 응모)", prize:"연금 절세 공식 책 (10명)", def:"miss", note:"12-06 22:36 확인 · 커뮤니티 당첨자 발표 게시(약 1시간 전, 응모 758명) · 당첨 표시 10명(sunny·꼭슬·김민재·오늘도즐겁게·to Thanks·민트포테이토·서효정·알레르드림.·석선미·영희)에 표시 이름 'john G'(=@빠우삐롱) 없음 → 미당첨" },
-    { id:"p_baemin_square", ch:"yt", brand:"배민외식업광장 장사과몰입 EP.18", detail:"영상 댓글 (12/3 응모)", prize:"커피 상품권 1만원 (10명)", def:"miss", note:"12-12 20:10 확인 · 채널(@baeminsquare)이 참가자 댓글에 당첨 대댓글을 달아 발표 완료(≈12/7, '축하합니다 … 정보 입력 폼 ~12/13') · 답글 달린 스레드 10개(각 1개)=경품 10명 · 내 댓글(@빠우삐롱, 9일 전)에는 답글 0('답글 N개' 없음) → 미당첨 · 총 댓글 797개" },
     { id:"p_gangnam_short", ch:"yt", brand:"강남구 정책공감 숏폼드라마", detail:"유튜브 댓글 (12/3 응모)", prize:"올리브영 1만원 (20명)", def:"wait", note:"12-06 09:55 확인 · 마감 12/6 · 시트에 발표일·주소 미기재 → 발표 여부 확인 불가(개별 공지 확인 필요)" }
   ]},
   { date:"2026-12-05 (토) · 대시보드 선택 11건 응모 결과", today:false, items:[
     { id:"p_rec_warmemorial", ch:"insta", brand:"전쟁기념관 어린이박물관", detail:"SNS 이벤트 (팔로우·좋아요·댓글)", prize:"네이버페이 1만원 (30명)", def:"wait", note:"12/5 22:16 응모 완료 · 마감 12/6 · 발표 미정" },
     { id:"p_rec_dongnae", ch:"insta", brand:"동래더존한방병원", detail:"2행시 이벤트 (팔로우·좋아요·댓글)", prize:"배민 1만원 (10명)", def:"wait", note:"12/5 22:17 응모 완료 · 마감 12/6" },
-    { id:"p_rec_saemaul", ch:"pub", brand:"새마을운동중앙회", detail:"2026 SNS 만족도 설문 (구글폼)", prize:"투썸 스초생·올리브영 5천원·투썸 아아", def:"wait", note:"12/5 22:25 제출 완료 · 마감 12/14 · 발표 12/17" },
-    { id:"p_rec_gyeyang_sns", ch:"pub", brand:"인천 계양구", detail:"2026 계양구 공식 SNS 만족도 조사", prize:"파리바게뜨 티라미수 케이크 (30명)", def:"wait", note:"12/5 봉자 님 직접 접수 완료(설문+완료댓글, 지니는 네이버 로그인 보안확인으로 보류했던 건) · 마감 12/11 · 발표 12/17" },
-    { id:"p_rec_mirae", ch:"yt", brand:"미래에셋 스마트머니", detail:"〈두 친구 EP.1〉 댓글 + 네이버폼", prize:"버거킹 몬스터와퍼세트 (80명)", def:"miss", note:"12/5 22:26 구독·좋아요·댓글 + 봉자 님 네이버폼 직접 접수 · 마감 12/8 · 발표 12/10 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/10)**" },
-    { id:"p_rec_library", ch:"yt", brand:"법원도서관", detail:"〈판례 대 판례 3화〉 영상 댓글", prize:"네이버페이 5천원 (30명)", def:"miss", note:"12/5 22:27 응모 완료 · 마감 12/9 · 발표 12/10 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/10)**" },
-    { id:"p_rec_hsad", ch:"yt", brand:"HSAD", detail:"〈영업비밀 EP.2〉 댓글+구글폼", prize:"네이버페이 1만원 (15명)", def:"miss", note:"12/5 22:29 응모 완료(폼 참여캡처 첨부) · 마감 12/10 · 발표 12/11 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/11)**" },
-    { id:"p_rec_nh", ch:"yt", brand:"NH농협중앙회", detail:"〈제철대첩 EP.12〉 정답 댓글", prize:"농협맛선 과일 미니 (50명)", def:"miss", note:"12-22 10:35 확인 · 고정댓글(6일 전) 당첨자 50명 명단 대조 — john G·@빠우삐롱·@팡피2012 없음 → 미당첨 · 12/5 22:31 응모 완료(정답 순무청) · 마감 12/10 · 발표 12/15" },
-    { id:"p_rec_lg", ch:"yt", brand:"LG그룹", detail:"〈스마일 모먼트〉 영상 댓글", prize:"네이버페이 1만원 (50명)", def:"miss", note:"12-22 10:32 확인 · 고정댓글(5일 전) 당첨자 50명 명단(구글폼 안내) 대조 — john G·@빠우삐롱 없음 → 미당첨 · 12/5 22:32 응모 완료 · 마감 12/13 · 발표 12/16" },
     { id:"p_rec_baemin", ch:"yt", brand:"배달의민족", detail:"〈12월 배민소식〉 영상 댓글", prize:"커피 기프티콘 (10명)", def:"wait", note:"12/5 22:33 응모 완료 · 마감 12/15 · 발표 12/21" }
   ]},
   { date:"2026-12-03 (목) · 발표 점검 결과", today:false, items:[
     { id:"p_lotte", ch:"insta", brand:"롯데웰푸드 | 푸드채널", detail:"인스타 DM", prize:"파스퇴르 그릭 3EA", def:"win", note:"16:20경 당첨 DM 수신 · 배송정보 12/10(목) 자정까지 구글폼 제출 (forms.gle/ZDxjWSjjRd7Jr6sz8)" },
     { id:"p_pure", ch:"insta", brand:"퓨어 (@pure_official_kr)", detail:"인스타 개별 DM", prize:"퓨어 핸드솝 코튼향 500mL", def:"win", note:"10:00경 당첨 DM 수신 · 배송정보 12/6(일)까지 제출 (forms.gle/xqTJeNbjZ8m2XKWo6)" },
-    { id:"p_kocca", ch:"pub", brand:"한국콘텐츠진흥원", detail:"공공 웹폼", prize:"배달의민족 10,000원권 (200명)", def:"miss", note:"당첨자 200명 명단(공고 2026-1069호) 확인 · 휴대폰 뒷자리 9229 없음" },
-    { id:"p_yt_kwq", ch:"yt", brand:"과정평가형 국가기술자격", detail:"영상 고정댓글", prize:"교촌 허니+콜라 1.25L (15명)", def:"miss", note:"고정댓글 당첨자 15명 명단 확인 · @빠우삐롱 없음" },
-    { id:"p_yt_bok", ch:"yt", brand:"한국은행 (유튜브)", detail:"커뮤니티 게시물", prize:"투썸 모바일상품권 1만원 (50명)", def:"wait", note:"10:31 발표 게시물 게시 · 명단 이미지에 10명만 노출, 노출분에 @빠우삐롱 없음(전수 확인 불가) · 17시 재확인 동일" },
-    { id:"p_kto", ch:"pub", brand:"한국관광공사 DMZ", detail:"공공 네이버폼", prize:"올리브영 10,000원권 (100명)", def:"wait", note:"12/3 발표 · 입력한 번호로 쿠폰 개별 발송 → 문자 수신 확인 필요(17시까지 미확인)" },
-    { id:"p_sokcho", ch:"pub", brand:"속초시 10대뉴스", detail:"공공 네이버폼", prize:"편의점 기프티콘 30,000원 (100명)", def:"wait", note:"12-05 확인 · 공식 인스타(@sokchocity) 12-03 게시물에 당첨자 명단 없음 · 뉴스는 \"12-03 발표·12-09까지 개별 발송\" → 문자 확인 필요" },
-    { id:"p_haatz", ch:"insta", brand:"하츠 (@haatz_korea)", detail:"인스타 고정댓글", prize:"올리브영 5,000원권 (5명)", def:"miss", note:"12:33 고정댓글로 당첨자 5명 공개(@nang_man_artist·@johgme·@1800__g·@chaew0n184·@mo.u.em) · @woobro2025 없음" },
     { id:"p_daegu", ch:"insta", brand:"대구맛집일보 (@fooddaegu)", detail:"게시글·DM", prize:"5만원 식사권 (2팀)", def:"wait", note:"16:50 확인 · 프로필 최신글 12/2 · 발표 게시물·DM 없음" },
     { id:"p_bonghwa", ch:"insta", brand:"봉화장터 (@bonghwamall)", detail:"인스타 게시물", prize:"신세계 5만·뿌링클·다이소·컴포즈", def:"wait", note:"16:52 확인 · 최신글이 12/2 광고 영상뿐 · 발표 게시물·DM 없음" },
     { id:"p_bobae", ch:"insta", brand:"보배반점 (@bobaebanjum_kr)", detail:"인스타", prize:"모바일상품권 3만원 (5명)", def:"wait", note:"13:35 확인 · 신규 당첨 DM·멘션 없음" },
@@ -892,56 +836,18 @@ const PENDING = [
     { id:"p_sk", ch:"insta", brand:"SK하이닉스", detail:"인스타 DM", prize:"개별 DM 발표", def:"wait", note:"13:35 확인 · 신규 DM 없음" },
     { id:"p_nut", ch:"insta", brand:"넛티브", detail:"인스타", prize:"호두정과 4종 SET (20명)", def:"wait", note:"13:35 확인 · 신규 DM 없음" },
     { id:"p_yt_hanwha", ch:"yt", brand:"한화솔루션 × 사랑의열매", detail:"영상 댓글", prize:"재생 플라스틱 공유우산 (40명)", def:"wait", note:"16:57 확인 · 고정댓글·발표 댓글 없음(댓글 548개) · 발표 전" },
-    { id:"p_yt_nh", ch:"yt", brand:"NH농협손해보험 올원더풀 1주년", detail:"영상 댓글", prize:"또래오래 치킨세트(50명)·스벅 라떼(100명)", def:"miss", note:"발표일 12/3 · 17시 고정댓글·채널 댓글에 당첨 공지 없음 → 발표 전 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/3)**" },
-    { id:"p_yt_ansan", ch:"yt", brand:"안산시 청춘드랍 퀴즈", detail:"영상 댓글", prize:"투썸 아메리카노 10명", def:"miss", note:"발표일 12/3 · 17시 고정댓글·설명란에 당첨 공지 없음 → 발표 전 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/3)**" },
-    { id:"p_yt_yeonje", ch:"yt", brand:"부산 연제구청 구독 감사", detail:"당첨자 명단(설명란)", prize:"다이소 1만원 모바일상품권 100명", def:"miss", note:"12/3 발표 영상 설명란에 당첨자 100명 번호 게재 · 우리 번호 미포함 → 미당첨 (12/4 지급 안내)" },
-    { id:"p_yt_pulmuone", ch:"yt", brand:"풀무원 아이 CAN EAT EP.02", detail:"당첨자 명단(구글폼)", prize:"샵풀무원 2만·1만원권·투썸 아아 35명", def:"miss", note:"@pulmuone.official 고정댓글 12/3 당첨 발표 · 명단(35명)에 @빠우삐롱 없음 → 미당첨" },
-    { id:"p_yt_daesang", ch:"yt", brand:"대상그룹 디튜브", detail:"영상 댓글", prize:"배달의민족 1만원권 (10명)", def:"miss", note:"12:4x @DTUBE 고정댓글로 당첨자 10명 공개(폼 12/10까지) · @빠우삐롱 없음" },
     { id:"p_yt_dalpaengi", ch:"yt", brand:"사랑의달팽이 (히어 위 아)", detail:"개별 답글", prize:"투썸 커피쿠폰 (50명)", def:"wait", note:"고정공지: 이벤트 기간 12/3 23:59까지 연장 → 발표는 마감 후 · 17시 내 댓글 답글 없음" },
-    { id:"p_yt_deb", ch:"yt", brand:"뎁씨네 (장애인기업종합지원센터)", detail:"영상 댓글", prize:"네페 3만(3명)·메가커피 5천(15명)", def:"miss", note:"17:00 확인 · 고정댓글·발표 댓글 없음(댓글 933개) · 발표 전 · **12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/3 · 응모기록 #194 뎁씨네 CEO열전 4화 발표 2026-12-03(경품 일치) · #165는 11-30)**" },
     { id:"p_yt_ipk", ch:"yt", brand:"국가지식재산위원회 춘무로 EP.19", detail:"대댓글 안내", prize:"기념품(종류·인원 미확인)", def:"wait", note:"17:02 확인 · 댓글 52개 · 내 댓글(@빠우삐롱) 답글 0 · 발표 전" }
   ]},
   { date:"2026-12-04 (금) 발표 점검 결과", today:false, items:[
     { id:"p_yeongdo", ch:"pub", brand:"부산 영도구", detail:"공공+인스타", prize:"배민 2만 원(20명) · 네페 3만 원(2명)", def:"wait", note:"12-05 확인 · 구청 인스타 12-03 게시물에 명단 없이 \"경품은 12/11(금)까지 발송\" 안내만 → 개별 DM·문자 확인 필요" },
     { id:"p_nemc", ch:"pub", brand:"중앙응급의료센터", detail:"공공 구글폼", prize:"네이버페이 1만 원 / 아아" },
-    { id:"p_yt_mohw", ch:"yt", brand:"보건복지부TV", detail:"유튜브+폼", prize:"배달의민족 10,000원권 (100명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/4 · 응모기록 #94 보건복지부 발표 2026-12-04(경품 일치) · 12-04 점검 그룹)**" },
     { id:"p_culture", ch:"insta", brand:"문화요일", detail:"인스타", prize:"네이버페이 10,000원 (30명)" },
     { id:"p_pul", ch:"insta", brand:"풀무원", detail:"인스타", prize:"김치냉장고 148L (1명) 등" },
     { id:"p_bok", ch:"insta", brand:"한국은행 (@thebankofkorea)", detail:"인스타 DM (12/2 08시 응모)", prize:"2027 캘린더 세트 (100명)", def:"win", note:"12-08 10:30경 당첨 DM 수신 · 2027 캘린더 세트(벽걸이+탁상) · 배송폼 입력 완료(수령 대기) — 당첨 내역에 반영" }
   ]},
-  { date:"2026-12-07 (월) ~ 12-08 (화)", items:[
-    { id:"p_yt_molit", ch:"yt", brand:"국토교통부", detail:"유튜브+폼", prize:"배달의민족 10,000원권 (500명)", def:"miss", note:"11/29 응모(유튜브 댓글+구글폼) · 마감 11/30 · 발표 12/7 · **12-25 10:28 발표 확인: 채널 게시물 「우리의 내일을 짓는 당신에게」(2주 전) 당첨자 500명 구글시트 명단 대조 — @팡피2012·john G·@빠우삐롱·김*승·김*진·5803·9229 없음 → 미당첨 확정(빅맘 님 측 확인 일치)**" },
-    { id:"p_yt_ktv", ch:"yt", brand:"KTV국민방송", detail:"유튜브+폼", prize:"파파존스 L+콜라 (100명 · 12/8)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_ifac", ch:"pub", brand:"인천문화재단 파도파도", detail:"공공 구글폼 (12/8)", prize:"신세계 10만 · CGV 3만 · 스벅", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_visitjeju", ch:"pub", brand:"제주관광공사 VISIT JEJU", detail:"공공 구글폼 (12/8)", prize:"신세계 5만 · 컴포즈 140명", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_kiost", ch:"pub", brand:"한국해양과학기술원(KIOST) (12/8)", detail:"공공 네이버폼 12-05 응모", prize:"올리브영 3만 10명 · 배민 5천 20명", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_aikekute", ch:"insta", brand:"아이깨끗해 (12/8)", detail:"인스타 12/3 08시", prize:"투썸 홀케이크 (5명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_ovslo", ch:"insta", brand:"오브슬로 (12/8)", detail:"인스타 12/3 08시 DM", prize:"판테놀 3종 중 1개", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_kelim", ch:"insta", brand:"계림바스 (12/8)", detail:"인스타 15시", prize:"배달의민족 10,000원 (20명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_sto", ch:"insta", brand:"서울관광재단 (12/8)", detail:"인스타 15시", prize:"치킨 세트", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_choi", ch:"insta", brand:"초이락 (12/8)", detail:"인스타 15시", prize:"제트밴더 (3명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-    { id:"p_mcee", ch:"insta", brand:"기후에너지환경부 (12/8)", detail:"인스타", prize:"네이버페이 10,000원 (10명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/8)**" },
-  ]},
-  { date:"2026-12-09 (수) ~ 12-11 (금)", items:[
-    { id:"p_sejong", ch:"pub", brand:"세종시교육청 (12/9)", detail:"공공 웹폼", prize:"신세계 50,000원 등", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_ggtour", ch:"pub", brand:"경기관광공사 (12/9)", detail:"공공 구글폼", prize:"여기어때 5만 (50명) · 커피", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_yt_kolon", ch:"yt", brand:"코오롱 KOLON (12/9)", detail:"유튜브", prize:"헬리녹스 자켓 · 네페 1만", def:"miss", note:"12-18 08시 확인 · @KOLONYOUTUBE 고정댓글 당첨자 명단 대조 — @빠우삐롱 없음 → 미당첨" },
-    { id:"p_yt_gn", ch:"yt", brand:"강남구 Shorts (12/9)", detail:"유튜브+폼", prize:"올리브영 10,000원 (20명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_yt_ic", ch:"yt", brand:"인천관광공사 (12/9)", detail:"유튜브", prize:"네페 5천 · 메가커피", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_yt_skt", ch:"yt", brand:"SK텔레콤 (12/10)", detail:"유튜브", prize:"네이버페이 10,000원 (45명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/10)**" },
-    { id:"p_yt_mpva", ch:"yt", brand:"국가보훈부 (12/11)", detail:"유튜브", prize:"커피 기프티콘 (50명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/11)**" },
-    { id:"p_namu", ch:"insta", brand:"나무엑스 (12/9)", detail:"인스타 DM", prize:"네이버페이 30,000원 (5명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_kjbank", ch:"insta", brand:"광주은행 (12/9)", detail:"인스타 12/3 08시", prize:"투썸 30,000원 (5명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_ririnco", ch:"insta", brand:"리리앤코 (12/9)", detail:"인스타 12/3 08시", prize:"PICK 상품 (3명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_musinsa", ch:"insta", brand:"무신사 스토어 (12/9)", detail:"인스타", prize:"오프라인 5만 원 할인쿠폰 (50명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_frank", ch:"insta", brand:"프랭크버거 (12/9)", detail:"인스타 15시", prize:"모바일쿠폰 10,000원 (5명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/9)**" },
-    { id:"p_hyub", ch:"insta", brand:"현대불교신문 (12/10)", detail:"인스타 15시", prize:"배달의민족 30,000원 (10명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/10)**" },
-    { id:"p_bcf", ch:"pub", brand:"부천문화재단 (12/11 발송)", detail:"공공 구글폼", prize:"치킨 10명 · 커피 45명", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/11 · brand의 '(12/11 발송)' 표기 — 발송일 기준)**" },
-    { id:"p_seosan", ch:"pub", brand:"서산시 SNS (12/11)", detail:"공공 네이버폼", prize:"네이버페이 10,000원 (100명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/11)**" },
-  ]},
   { date:"2026-12-14 (월) ~ 12-31 (목)", items:[
     { id:"p_1216_asics", ch:"insta", brand:"아식스 스포츠스타일 (12/22)", detail:"인스타 20시", prize:"젤-카야노 12.1 1명·젤-벤트엑스 3명·스포츠스타일 CAP 5명·LOGO ZIP-UP HOODIE 2명", note:"12/16 20시 응모 · 마감 12/16 · 발표 12/22 개별 DM · 스토리 공유 완료" },
-    { id:"p_1216_haesoo", ch:"insta", brand:"해수엘 (12/18)", detail:"인스타 20시", prize:"큐빅 후프 귀걸이 JE1651 (25명)", note:"12/16 20시 응모 · 마감 12/16 · 발표 12/18 개별 DM·댓글" },
     { id:"p_1216_eastar", ch:"insta", brand:"이스타항공 (12/22)", detail:"인스타 15시", prize:"올리브영 모바일 상품권 1만원권 (10명)", note:"12/16 15시 응모 · 마감 12/16 · 발표 12/22 개별 DM" },
     { id:"p_1216_gumc", ch:"insta", brand:"광주도시관리공사 (12/21)", detail:"인스타 15시", prize:"메가커피 모바일 금액권 5천원권 (30명)", note:"12/16 15시 응모 · 마감 12/16 · 발표 12/21" },
     { id:"p_1216_kier", ch:"insta", brand:"한국에너지기술연구원 (12/22)", detail:"인스타 15시", prize:"네이버페이 5천원 모바일쿠폰 (20명)", note:"12/16 15시 응모 · 마감 12/18 · 발표 12/22 개별 DM" },
@@ -952,30 +858,13 @@ const PENDING = [
     { id:"p_1216_bosch", ch:"insta", brand:"보쉬가전 (12/28)", detail:"인스타 15시", prize:"투썸 스트로베리 초콜릿 생크림+아메리카노 (40명)", note:"12/16 15시 응모 · 마감 12/21 · 발표 12/28" },
     { id:"p_1216_milkt", ch:"insta", brand:"밀크T아이 (12/23)", detail:"인스타 15시", prize:"투썸 스트로베리 초콜릿 생크림 케이크 (10명)", note:"12/16 15시 응모 · 마감 12/22 · 발표 12/23 개별 DM·스토리" },
     { id:"p_1216_baeksan", ch:"insta", brand:"백산동물병원 (12/30)", detail:"인스타 15시", prize:"캣타워 V2 3명·숨숨집 5명·네이버포인트 1만원 10명", note:"12/16 15시 응모 · 마감 12/25 · 발표 12/30" },
-    { id:"p_mmca", ch:"pub", brand:"국립현대미술관 뮤클리 (12/14)", detail:"공공 네이버폼", prize:"아티제 10,000원권 (63명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/14)**" },
-    { id:"p_yt_sp", ch:"yt", brand:"송파구 송파TV (12/14)", detail:"유튜브 설문", prize:"마샬 스탠모어3 · CJ 10만", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/14)**" },
-    { id:"p_scourt", ch:"insta", brand:"대법원 (12/14)", detail:"인스타 15시", prize:"네페 5만 · BHC · 올리브영", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/14)**" },
-    { id:"p_ksd", ch:"insta", brand:"한국예탁결제원 (12/14)", detail:"인스타", prize:"배민 30,000원 (5명) 등", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/14)**" },
-    { id:"p_hola", ch:"insta", brand:"올라미나 (12/15)", detail:"인스타 15시", prize:"스페인 미술 500년 관람권 (15명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/15)**" },
-    { id:"p_qmir", ch:"insta", brand:"큐미르 (12/16)", detail:"인스타 15시", prize:"투썸 케이크 (20명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/16)**" },
-    { id:"p_e2u", ch:"pub", brand:"한국에너지정보문화재단 (12/18)", detail:"공공 구글폼", prize:"맥북 네오 · 에어팟 프로3" },
-    { id:"p_kalis", ch:"pub", brand:"국토안전관리원 (12/18)", detail:"공공 구글폼", prize:"네이버페이 5,000원 (150명)" },
-    { id:"p_gg", ch:"pub", brand:"경기도뉴스포털 (12/18)", detail:"공공 웹설문", prize:"네이버페이 5,000원 (400명)" },
-    { id:"p_modu", ch:"pub", brand:"대한민국 정부 〈모두의 카드〉 (12/18)", detail:"공공 네이버폼", prize:"백화점 3만 원 · 치킨 · 커피" },
     { id:"p_yt_ys", ch:"yt", brand:"용산구청 (12/21)", detail:"유튜브", prize:"CJ 4만 · 쿠팡 5천 · 담요" },
     { id:"p_tmdf", ch:"pub", brand:"전통시장육성재단 (12/21)", detail:"공공 구글폼", prize:"온누리상품권 10만 (5명) · 커피" },
     { id:"p_mok", ch:"insta", brand:"목수와가구쟁이 (12/31)", detail:"인스타 15시", prize:"네이버페이 5,000원 (10명)" },
-    { id:"p_hyundaiquming", ch:"insta", brand:"현대큐밍 (12/13)", detail:"인스타 12/3 08시", prize:"배민 10,000원 (5명)", def:"miss", note:"**12/23 기준 발표일 7일↑ 경과 미당첨 간주(발표일 12/13)**" },
-    { id:"p_hyosung", ch:"insta", brand:"효성 (12/17)", detail:"인스타 12/3 08시", prize:"배민 1만(5명)+컴포즈 5천" },
-    { id:"p_seoga", ch:"insta", brand:"서가앤쿡 (12/18)", detail:"인스타 12/3 08시", prize:"갤럭시 Z 플립8 · iPad A16 · 3만원권" },
     { id:"p_hotelpass", ch:"insta", brand:"호텔패스 (12/24)", detail:"인스타 12/3 08시", prize:"다이소 5,000원 (30명)" },
     { id:"p_grainon", ch:"insta", brand:"그레인온 (12/31)", detail:"인스타 12/3 08시", prize:"투썸 스초생 (30명)" },
     { id:"p_heedol", ch:"insta", brand:"삼성희망디딤돌 (12월 중순)", detail:"인스타 12/3 08시 DM", prize:"크리스마스 케이크 (10명)" },
     { id:"p_bulro", ch:"insta", brand:"불로구마 (발표 미기재)", detail:"인스타 12/3 08시", prize:"피자 한 판" },
-    { id:"p_1217_panasonic", ch:"insta", brand:"파나소닉 코리아 (12/18)", detail:"인스타 08시", prize:"네이버페이 2만원권 2명·스타벅스 아이스 아메리카노 3명", note:"12/17 08시 응모 · 마감 12/17 · 발표 12/18 개별 DM · 퀴즈 정답 ② 120,000회" },
-    { id:"p_1217_hanil", ch:"insta", brand:"한일카페트 (12/18)", detail:"인스타 08시", prize:"밍크퍼 양털러그 (10명)", note:"12/17 08시 응모 · 마감 12/17 · 발표 12/18 개별 DM · 친구 태그 2명" },
-    { id:"p_1217_qone", ch:"insta", brand:"큐원 (12/18)", detail:"인스타 08시", prize:"알룰로스 트라이얼 키트 (24명)", note:"12/17 08시 응모 · 마감 12/17 · 발표 12/18 · 친구 태그 2명" },
-    { id:"p_1217_milktouch", ch:"insta", brand:"밀크터치 (12/18)", detail:"인스타 08시", prize:"글로우 레이어 듀오 밤 2종 (4명)", note:"12/17 08시 응모 · 마감 12/17 · 발표 12/18 개별 DM" },
     { id:"p_1217_volvo", ch:"insta", brand:"에이치모터스 볼보 (12월 넷째 주)", detail:"인스타 08시", prize:"2027 볼보 캘린더&다이어리 세트 10명·스타벅스 아아 20명", note:"12/17 08시 응모 · 마감 12/20 · 발표 12월 넷째 주 개별 DM · 당첨 후 기한 내 정보 회신" },
     { id:"p_1217_golden", ch:"insta", brand:"골든악기사 (12/26)", detail:"인스타 08시", prize:"상품권 10만원권 2명·활털 교환권 6명·댐핏 5명·맙사송진 20명", note:"12/17 08시 응모 · 마감 12/26 · 발표 12/26 개별 DM" },
     { id:"p_1217_icn", ch:"insta", brand:"인천국제공항 (12/30)", detail:"인스타 08시", prize:"올리브영 모바일 상품권 1만원권 (10명)", note:"12/17 08시 응모 · 마감 12/27 · 발표 12/30 개별 DM · 퀴즈 정답 ② SAF" },
@@ -989,7 +878,6 @@ const PENDING = [
     { id:"p_1217_15_fss", ch:"insta", brand:"금융감독원 (12/23)", detail:"인스타 15시", prize:"배달의민족 모바일상품권 5천원 40명", note:"12/17 15시 응모 · 마감 12/21 · 별도 발표 없이 당첨자만 개별 DM(12/23)" },
     { id:"p_1217_15_lavazza", ch:"insta", brand:"라바짜 코리아 (12/24)", detail:"인스타 15시", prize:"네이버페이 2만원 10명", note:"12/17 15시 응모 · 마감 12/22 · 발표 12/24 개별 DM · 친구 태그 2명(확률 UP)" },
     { id:"p_1217_15_jihaksa", ch:"insta", brand:"지학사 (12/30)", detail:"인스타 15시", prize:"네이버페이 5천원 10명", note:"12/17 15시 응모 · 마감 12/27 · 발표 12/30 개별 · 친구 태그 2명(확률 UP)" },
-    { id:"p_1217_15_minidaily", ch:"insta", brand:"미니데일리베이커리 (12/19)", detail:"인스타 15시", prize:"미공개 길쭉이미넛쿠키 1개 1명", note:"12/17 15시 응모 · 마감 12/19 · 발표 12/19 개별 DM" },
     { id:"p_1217_15_hankyung", ch:"insta", brand:"한경아트 (12/22)", detail:"인스타 15시", prize:"올라미나 프리오르데이 아르베키나 올리브오일 250ml 10명", note:"12/17 15시 응모 · 마감 12/20 · 발표 12/22 개별 DM · 친구 태그 필수" },
     { id:"p_1217_15_milton", ch:"insta", brand:"밀턴로이드 런던 (12/21)", detail:"인스타 15시", prize:"컬러미 향수 50ml 본품 20명", note:"12/17 15시 응모 · 마감 12/20 · 발표 12/21 계정 공지+개별 DM" },
     { id:"p_1218_08_airgokr", ch:"insta", brand:"국가미세먼지정보센터 (12/24)", detail:"인스타 08시", prize:"편의점 기프티콘 5,000원권 (15명)", note:"12/18 08시 응모 · 마감 12/18 · 발표 12/24 · 퀴즈 정답 ① 대중교통 · 친구 태그 2명(확률 UP)" },
@@ -1040,7 +928,6 @@ const PENDING = [
     { id:"p_1221_08_kyochon", ch:"insta", brand:"교촌치킨 (12/24)", detail:"인스타 08시", prize:"교촌치킨 3만원 상품권 (3명)", note:"12/21 08시 응모 · 마감 12/23 · 발표 12/24 개별 DM · 최애 교촌 메뉴(반반윙콤보) · 기존 팔로잉+좋아요" },
     { id:"p_1221_08_cjfreshway", ch:"insta", brand:"CJ프레시웨이 (12/28)", detail:"인스타 08시", prize:"CJ기프트카드 1만원권 (3명)", note:"12/21 08시 응모 · 마감 12/23 · 발표 12/28 개별 DM · 에피타이저 추천(칠리 프라이즈) · 기존 팔로잉+좋아요" },
     { id:"p_1221_08_hanwhains", ch:"insta", brand:"한화손보 (12/24)", detail:"인스타 08시", prize:"배달의민족 모바일 상품권 3만원권 (5명)", note:"12/21 08시 응모 · 마감 12/23 · 발표 12/24 개별 DM · 손편지 안내 연말인사 댓글 · 신규 팔로우+좋아요" },
-    { id:"p_1221_11_rejuran", ch:"insta", brand:"리쥬란 (12/22)", detail:"인스타 11시", prize:"델리카한스 과일 생크림 케이크 (15명, 7만원 상당)", def:"miss", note:"12/21 11시 즉시 응모 · 마감 12/21 · 발표 12/22 17:00 스토리+개별 DM · 신규 팔로우+좋아요+댓글(크리스마스 소원+친구 태그 @newheekim·@tomuch00) · 스토리 공유 확률 UP은 웹 미수행 · **12/23 15시 확인: 12-22 17:00 스토리 당첨자 15명(마스킹: mypp·chae1_·sono.·imyour·carpedie·kukuku_·myfavear·j_na·d·jaum_·hanys·baby_mi·myej·_9oc·jiwoung) 대조 — 없음 → 미당첨 확정**" },
     { id:"p_1221_11_hanbitlib", ch:"insta", brand:"진영한빛도서관 (12/22)", detail:"인스타 11시", prize:"투썸플레이스 2만원권 (15명)", note:"12/21 11시 즉시 응모 · 마감 12/21 · 발표 12/22 · 신규 팔로우+좋아요+댓글(2026년 도서관 인상 깊었던 순간) · 태그 조건 없음" },
     { id:"p_1221_14_ggagri", ch:"pub", brand:"경기도농수산진흥원 (12/23)", detail:"공공 구글폼 14시", prize:"메가MGC커피 아메리카노 (50명)", note:"12/21 14:30 즉시 응모 · 마감 12/21 · 발표 12/23 · 10대 사업 5개 선택·이유 3개·2027 수요 3개 선택·의견 136자 · 구글폼 제출" },
     { id:"p_1221_14_sh_clean", ch:"pub", brand:"서울주택도시개발공사(SH) 청렴일보 팩트체커 (미고지)", detail:"공공 네이버폼 14시", prize:"메가커피 카페라떼 기프티콘 (100명)", note:"12/21 14:31 즉시 응모 · 마감 12/24 18:00 · 발표 미고지 · 정답 ①부패방지·규범준수 국제표준 통합인증 ②모바일 청렴 클린콜 ③SH 퇴직자의 윤리적 행동지침 · 시책투표(시민 의견 수렴 활성화)" },
@@ -1054,11 +941,9 @@ const PENDING = [
     { id:"p_1221_15_worldjob", ch:"insta", brand:"월드잡플러스 (12/30)", detail:"인스타 15시", prize:"네이버페이 포인트 5천원 (50명)", note:"12/21 15시 응모 · 마감 12/23 · 발표 12/30 개별 DM · 신규 팔로우+좋아요+댓글(해외취업 희망 국가: 핀란드) · 태그 조건 없음" },
     { id:"p_1221_15_hanwharesort", ch:"insta", brand:"한화리조트 (12/24)", detail:"인스타 15시", prize:"네이버페이 포인트 5천원 (10명)", note:"12/21 15시 응모 · 마감 12/23 · 발표 12/24 · 신규 팔로우+좋아요+댓글(크리스마스에 받고 싶은 선물) · 태그 조건 없음" },
     { id:"p_1221_15_nhmembers", ch:"insta", brand:"NH멤버스 (12/29)", detail:"인스타 15시", prize:"NH포인트 2만P (5명)·투썸플레이스 2만원권 (5명)", note:"12/21 15시 응모 · 마감 12/23 · 발표 12/29 개별 안내 · 신규 팔로우+좋아요+댓글(나의 소비 유형: 포인트 수집가형) · NH멤버스 회원만 지급" },
-    { id:"p_1222_08_conrad", ch:"insta", brand:"콘래드 서울 (12/23)", detail:"인스타 08시", prize:"힐튼 오키나와 세소코 리조트 1박 숙박권 (1매)", def:"miss", note:"12/22 08시 응모 · 마감 12/22 23:59 · 발표 12/23 개별 DM·스토리 · 신규 팔로우+좋아요+댓글(정답 '힐튼 오키나와 세소코 리조트') · 태그 조건 없음 · **12/23 15시 확인: 스토리 공지 당첨자 @jhan****622 1명 → 미당첨 확정**" },
     { id:"p_1222_08_prielle", ch:"insta", brand:"쁘리엘르 (12/24)", detail:"인스타 08시", prize:"쁘리엘르 적립금 3만원 (10명)", note:"12/22 08시 응모 · 마감 12/22 · 발표 12/24 개별 DM · 신규 팔로우+좋아요+댓글(연말 페스타 응원) · 태그 조건 없음" },
     { id:"p_1222_08_high1", ch:"insta", brand:"하이원리조트 (12/28)", detail:"인스타 08시", prize:"하이원 2027 다이어리·캘린더 세트 (30명)", note:"12/22 08시 응모 · 마감 12/22 · 발표 12/28 · 기존 팔로잉+좋아요+댓글(올해 칭찬 순간+내년 하이원 함께 갈 사람·할 일) · 태그 조건 없음" },
     { id:"p_1222_08_byniq", ch:"insta", brand:"바이닉 (12/23)", detail:"인스타 08시", prize:"더마바이옴 댄드러프 커스텀 샴푸 350ml (10명)", note:"12/22 08시 응모 · 마감 12/22 · 발표 12/23 개별 DM · 신규 팔로우+좋아요+댓글(친구 태그+각인 문구 '올해도 고마웠어') · 친구 태그 필수 · 비공개 계정 제외" },
-    { id:"p_1222_08_malltail", ch:"insta", brand:"몰테일 (12/23)", detail:"인스타 08시", prize:"던킨 미니도넛세트 (5명)·배스킨라빈스 파인트 (5명)", def:"miss", note:"12/22 08시 응모 · 마감 12/22 · 발표 12/23 댓글 공지·개별 DM · 신규 팔로우+좋아요+댓글(필수 문구 '직구는 몰테일이 최고야') · 태그 조건 없음 · **12/23 15시 확인: 게시물 고정댓글 당첨 10명 명단(@vino_uu_o·@altlantis85·@cadiloc_·@trust_joo·@2two_hani·@nore_cipe·@dond.on2339·@1earnin9_runnin9·@dore.oez·@bjh1230) 대조 — 없음 → 미당첨 확정**" },
     { id:"p_1222_08_designh", ch:"insta", brand:"디자인H (12/24)", detail:"인스타 08시", prize:"투썸 스트로베리 초콜릿 생크림 홀케이크 (1명)·떠먹는 케이크+아메리카노 R (10명)", note:"12/22 08시 응모 · 마감 12/22 23:59 · 발표 12/24 개별 DM · 신규 팔로우(프로필)+좋아요+댓글(현관 수납) · 친구 태그 확률 UP · 비공개·팔로우 취소 제외" },
     { id:"p_1222_08_dookki", ch:"insta", brand:"두끼×요거트월드 (12/24)", detail:"인스타 08시", prize:"두끼 성인 2인 식사권+요거트월드 1만원권 (10명)", note:"12/22 08시 응모 · 마감 12/23 · 발표 12/24 개별 DM · 신규 팔로우(@yogurtworld_official)+기존 팔로잉(@topokki_dookki)+좋아요+댓글(친구 태그+조합 기대평) · 친구 태그 필수" },
     { id:"p_1222_08_anyang", ch:"insta", brand:"안양시 (12/29)", detail:"인스타 08시", prize:"배달의민족 2만원 기프티콘 (25명·인스타 5명)", note:"12/22 08시 응모 · 마감 12/24 · 발표 12/29 · 기존 팔로잉+좋아요+댓글(2026년 가장 잘한 일·좋았던 일) · 태그 조건 없음" },
@@ -1073,18 +958,14 @@ const PENDING = [
     { id:"p_1222_yt_rolldrop", ch:"yt", brand:"롤드랍 (12/29)", detail:"유튜브 댓글", prize:"메가커피 1잔 (5명)", note:"12/22 09:50 응모 · 마감 12/27 23:59 · 발표 12/29 고정댓글 · 보고 싶은 선수·팀 댓글 · 구독 신규+좋아요" },
     { id:"p_1222_yt_boiso", ch:"yt", brand:"보이소TV (2027-01-07)", detail:"유튜브 댓글", prize:"메가커피 아메리카노 (200명)", note:"12/22 09:51 응모 · 마감 12/31 · 발표 2027-01-07 · 12월 댓글 이벤트 · 구독 신규+좋아요" },
     { id:"p_1222_yt_mobis", ch:"yt", brand:"현대모비스 (2027-01-06)", detail:"유튜브 댓글", prize:"네이버페이 1만원권 (20명)", note:"12/22 09:52 응모 · 마감 2027-01-03 · 발표 2027-01-06 대댓글 · 베스트 플레이어 댓글 · 구독 신규+좋아요" },
-    { id:"p_1222_10_yt_cc", ch:"yt", brand:"국민권익위원회 권익비전 (12/24)", detail:"유튜브 원픽 투표+구글폼", prize:"CGV 영화관람권 3만원 20명·교촌치킨 세트 20명·투썸 1만원 20명", def:"miss", note:"12/22 10:34 응모 · 마감 12/22 · 발표 12/24 게시글 공지 · 최애 챌린저 번호+응원 댓글+구글폼 · 구독 신규+좋아요 · **12-25 10:40 발표 확인: 채널 게시물 「노을과 함께하는 원픽 투표 이벤트 당첨자 발표」(18시간 전) 60명 명단(성명 마스킹·전화 가운데 자리) 대조 — 김*승 없음·김*진(2**4)은 뒷자리 불일치·5803·9229 없음 → 미당첨 확정**" },
     { id:"p_1222_10_yt_cj", ch:"yt", brand:"CJ그룹 (12/28)", detail:"유튜브 댓글", prize:"퀴진케이 빌롱 식사권 2인 1명·뚜레쥬르 2만원 3명·메가커피 5명", note:"12/22 10:37 응모 · 마감 12/22 · 발표 12/28 대댓글 · K-푸드 메뉴와 이유 댓글 · 구독 신규+좋아요" },
     { id:"p_1222_10_yt_dawso", ch:"yt", brand:"기후에너지환경부×다우소 (12/29)", detail:"유튜브 댓글+구글폼(마감)", prize:"배달의민족 다회용기 전용 1만원권 (50명)", note:"12/22 10:38 댓글 응모 · 마감 12/22 · 발표 12/29 고정댓글 · 구글폼은 응답 마감(미제출)" },
-    { id:"p_1222_10_yt_bok", ch:"yt", brand:"한국은행 (12/24)", detail:"유튜브 OX 퀴즈", prize:"메가커피 모바일상품권 1만원권 (50명)", def:"miss", note:"12/22 10:41 응모 · 마감 12/22 · 발표 12/24 고정댓글 · OX 정답 X·X·X 댓글 · 구독 신규+좋아요 · **12-25 10:20 발표 확인: 고정댓글 링크 게시물 「궁금한은 당첨자 발표」 이미지 3장 50명 명단 대조 — @팡피2012·john G·@빠우삐롱·김*승·김*진·5803·9229 없음 → 미당첨 확정(빅맘 님 측 확인 일치)**" },
     { id:"p_1222_10_yt_lc", ch:"yt", brand:"롯데캐슬 (12/28)", detail:"유튜브 댓글+구글폼", prize:"롯데백화점 모바일교환 1만원 (10명)", note:"12/22 10:42 응모 · 마감 12/22 · 발표 12/28 고정댓글 · 최악의 꼰대 썰 댓글+구글폼(인증 2장) · 구독 신규+좋아요" },
     { id:"p_1222_10_yt_nb", ch:"yt", brand:"노브랜드 (12/29)", detail:"유튜브 댓글", prize:"이마트 상품권 5천원권 (10명)", note:"12/22 10:48 응모 · 마감 12/22 · 발표 12/29 · 와인 vs 맥주 선택 댓글 · 구독 신규+좋아요" },
-    { id:"p_1222_10_yt_mirae", ch:"yt", brand:"미래에셋 스마트머니 (12/24)", detail:"유튜브 댓글+네이버폼", prize:"버거킹 몬스터와퍼세트 (80명)", def:"miss", note:"12/22 10:49 댓글·구독·좋아요 완료 · 마감 12/22 · 발표 12/24 커뮤니티 · 네이버폼 로그인 필요(봉자 님 직접 https://naver.me/5nhmC0QK) · **12-24 10:20 발표 확인: 커뮤니티 「두 친구」 3화 당첨자 안내 명단 대조 — @팡피2012·john G·@빠우삐롱·김*승·김*진·5803·9229 없음 → 미당첨 확정**" },
     { id:"p_1222_10_yt_inno", ch:"yt", brand:"CH.이노엔 (12/24)", detail:"유튜브 댓글", prize:"세븐일레븐 모바일 상품권 5,000원권 (10명)", note:"12/22 10:51 응모 · 마감 12/22 · 발표 12/24 개별 답글 · 정답 날개+시청 소감 댓글 · 12-27 10:36 재확인 미게시: 알림함 CH.이노엔 답글 없음·고정댓글은 퀴즈 공지뿐 → 대기 유지 · 12-28 10:44 재확인 미게시: 알림함 CH.이노엔 답글 없음 → 대기 유지" },
     { id:"p_1222_10_yt_moef", ch:"yt", brand:"재정경제부 (12/28)", detail:"유튜브 댓글+구글폼(마감)", prize:"생활용품 모바일 금액권 1만원 (30명)", note:"12/22 10:52 구독·좋아요·댓글 응모 · 마감 12/22 · 발표 12/28 커뮤니티 · 구글폼은 응답 마감(미제출)" },
     { id:"p_1222_10_yt_jobplus", ch:"yt", brand:"잡플러스TV (12/29)", detail:"유튜브 댓글+네이버폼", prize:"배달의민족 모바일 기프티콘 1만원권 (10명)", note:"12/22 10:54 구독·좋아요·댓글 응모 · 마감 12/22 · 발표 12/29 · 네이버폼 로그인 필요(봉자 님 직접 https://naver.me/G1pYQ8mI)" },
     { id:"p_1222_11_hanwha", ch:"insta", brand:"한화자산운용 (12/28)", detail:"인스타 11시", prize:"투썸플레이스 아메리카노 R (10명)", note:"12/22 11시 응모 · 마감 12/22 · 발표 12/28 개별 안내 · 기존 팔로잉+좋아요+댓글(월배당 ETF 계좌별 세금·세제 혜택 투자 고민) · 태그 조건 없음" },
-    { id:"p_1222_11_mrviet", ch:"insta", brand:"미스터비엣 (12/23)", detail:"인스타 11시", prize:"미스터비엣 코코넛 커피 본품 (5명)", def:"miss", note:"12/22 11시 응모 · 마감 12/22 · 발표 12/23 · 신규 팔로우+좋아요+댓글(겨울 커피 취향 HOT) · 태그 조건 없음 · **12/23 15시 확인: 고정댓글(5시간 전) 당첨 5명(@chajin_home·@hello339855·@sun8654_·@kominsuh·@s_jin5874) 대조 — 없음 → 미당첨 확정**" },
     { id:"p_1222_11_seoni", ch:"insta", brand:"서니툰 (12/23)", detail:"인스타 11시", prize:"후드티(XL) (1명)·부적 키링 4종 각 2명 (8명)·머그컵 (2명)", def:"win", note:"12/22 11시 응모 · 마감 12/22 · 발표 12/23 개별 DM · 신규 팔로우+좋아요+댓글(성공부적) · 태그 조건 없음 · DM 3일 내 미회신 시 재추첨 · **12/23 13:31 당첨 DM 수신(성공부적 키링) · 배송정보 DM 회신 완료(수령 대기) → 당첨 내역(WINS b0-34) 반영**" },
     { id:"p_1222_11_darda", ch:"insta", brand:"다르다 (12/23)", detail:"인스타 11시", prize:"씨네마 믹스팝콘 30g 15개입 1BOX (5명)", note:"12/22 11시 응모 · 마감 12/22 · 발표 12/23 개별 DM · 신규 팔로우+좋아요+댓글(크리스마스 이모지) · 태그 조건 없음" },
     { id:"p_1222_14_nps", ch:"pub", brand:"국민연금공단 (12/31)", detail:"공공 폼 14시", prize:"커피 기프티콘 (15명)", note:"12/22 14:53 즉시 응모 · 마감 12/25 23:30 · 발표 12/31 17:00 · 정답 '치매안심 재산관리서비스' · 구독 여부 미구 · 네이버폼 비로그인 제출" },
@@ -1138,7 +1019,6 @@ const PENDING = [
     { id:"p_1223_08_nodeul", ch:"insta", brand:"프로젝트서울 노들섬 (12/29)", detail:"인스타 08시", prize:"맘스터치 싸이버거 세트 (20명)·메가커피 5천원권 (9명)", note:"12/23 08시 응모 · 마감 12/23 · 발표 12/29 · 신규 팔로우+좋아요+댓글(노들섬에 생겼으면 하는 공간) · 친구에게 소문내기" },
     { id:"p_1223_08_livmom", ch:"insta", brand:"리브맘 (12/24)", detail:"인스타 08시", prize:"리브맘 웜매트 (3명)", note:"12/23 08시 응모 · 마감 12/23 23:59 · 발표 12/24 본 게시물 댓글·개별 DM · 신규 팔로우+좋아요+댓글(따뜻한 휴식) · 태그 조건 없음" },
     { id:"p_1223_08_miero", ch:"insta", brand:"미에로화이바 (12/24)", detail:"인스타 08시", prize:"투썸플레이스 스초생(R) (1명)·미에로화이바 350mL 1box (5명)·스파클링 제로 슈가 1box (5명)", note:"12/23 08시 응모 · 마감 12/23 · 발표 12/24 · 기존 팔로잉+좋아요+댓글(연말 파티 계획) · 태그 조건 없음" },
-    { id:"p_1223_yt_byeolsan", ch:"yt", brand:"양주 별산 (12/24)", detail:"유튜브 댓글(선플)", prize:"BBQ 황금올리브 반마리+소떡+콜라 (20명)", def:"miss", note:"12/23 08:56 응모 · 마감 12/23 · 발표 12/24 · 발송 12/28 · 구독(신규)+좋아요+댓글(양주 겨울 이야기 선플) · 폼 없음 · **12-25 10:32 발표 확인: 「별산 선셋 파티, 양주 겨울이야기 이벤트 발표」(12/24 업로드) 설명란 양주 겨울 이야기 당첨자 20명 명단 대조 — @팡피2012·john G·@빠우삐롱·김*승·김*진·5803·9229 없음 → 미당첨 확정**" },
     { id:"p_1223_10_yt_lgu_story", ch:"yt", brand:"LG유플러스 고객 이야기 (1/7)", detail:"유튜브 댓글(3번 소방관 이야기)", prize:"아웃백 커플세트 2명·뚜레쥬르 케이크 5명·던킨 핫초코 30명", note:"12/23 10:10 응모 · 마감 12/24 · 발표 1/7 고정댓글 · 구독(신규)+좋아요+댓글(3번 소방관의 통신 이야기) · 폼 없음" },
     { id:"p_1223_10_yt_haatz", ch:"yt", brand:"하츠 하츠가이드 EP.6 (12/29)", detail:"유튜브 댓글 퀴즈", prize:"네이버페이 5천원 (10명)", note:"12/23 10:12 응모 · 마감 12/24 · 발표 12/29 대댓글 · 구독(신규)+좋아요+댓글(정답 티오람 미니플러스) · 폼 없음" },
     { id:"p_1223_10_yt_kaist", ch:"yt", brand:"KAIST 팟KAI스트 EP.11 (12/25)", detail:"유튜브 댓글 감상평", prize:"배스킨라빈스 싱글킹 (10명)", def:"wait", note:"12/23 10:14 응모 · 마감 12/24 · 발표 12/25 답글 · 구독(신규)+좋아요+댓글(닥터 시티 5:27) · 폼 없음 · 12-25 21시 재확인 미게시: 우리 댓글(@팡피2012) 답글 0·최신 댓글 6시간 전 정지·알림함 KAIST 답글 없음 → 발표 답글 미도착(대기 유지) · 12-26 10:31 재확인 미게시: 우리 댓글(@팡피2012)에 답글 0·알림함 KAIST 답글 없음 → 발표 답글 미도착(대기 유지) · 12-27 10:35 재확인 미도착: 우리 댓글(@팡피2012)에 답글 0·알림함 KAIST 답글 없음 → 대기 유지 · 12-28 10:44 재확인 미도착: 알림함 KAIST 답글 없음 → 대기 유지" },
@@ -1154,7 +1034,6 @@ const PENDING = [
     { id:"p_1223_14_kmca", ch:"pub", brand:"한국만화영상진흥원 SNS 설문 (12/29)", detail:"공공 폼 14시", prize:"아메리카노 커피 쿠폰 (20명)", note:"12/23 14:28 즉시 응모 · 마감 12/27 · 발표 12/29 · 주관식 3문항 · 네이버폼 비로그인 제출" },
     { id:"p_1223_14_gm", ch:"pub", brand:"광명시 시민과의 대화 사전 설문 (미고지)", detail:"공공 폼 14시", prize:"커피 쿠폰 (50명)", note:"12/23 14:29 즉시 응모 · 마감 2027-01-08 18:00 · 발표 미고지 · 지역경제·철도 교통 선택 · 건의사항 115자 · 네이버폼 비로그인 제출" },
     { id:"p_1223_15_phoenix", ch:"insta", brand:"휘닉스 (12/31)", detail:"인스타 15시", prize:"휘닉스 파크 숙박권 1명·스노우빌리지 입장권 2매 5명", note:"12/23 15시 응모 · 마감 12/24 · 발표 12/31 · 신규 팔로우+좋아요+댓글(최애 휘닉스 프렌즈: 썰매 타는 펭귄 펭이) · 태그 조건 없음" },
-    { id:"p_1223_15_revoem", ch:"insta", brand:"레보엠 (12/25)", detail:"인스타 15시", prize:"100W 4포트 접지형 초고속 충전기+5A 케이블 1명·100W 3포트 2명·65W 3포트 초소형 3명·100W 패브릭 케이블 14명 (총 20명)", def:"miss", note:"12/23 15시 응모 · 마감 12/24 23:59 · 발표 12/25 · 신규 팔로우+좋아요+댓글(100W 4포트 충전기+후기 참여) · 태그 조건 없음 · 1인 1회·국내 배송만 · **12-25 21:40 확인: 12/24 23:30 당첨자 발표 게시물(DhVXgbFn558) 마스킹 명단 20명(you*******·hir******·tri************·mik********·gjo********·kku*********·pic***********·jh_******·one*******·trh****·tae******·cha*********·non*******·hid*****·eas*******·sop*********·chl*******·eat*************·hhk****·cam**********)에 woo* 없음 + DM 미수신(인박스·요청·숨겨진 요청 0, 레보엠 대화방 없음) → 미당첨 확정**" },
     { id:"p_1223_15_xon", ch:"insta", brand:"엑스온 (12/30)", detail:"인스타 15시", prize:"네이버페이 5천원권 (10명)", note:"12/23 15시 응모 · 마감 12/27 23:59 · 발표 12/30 · 신규 팔로우+좋아요+댓글(A/B 한 글자: A) · 태그 조건 없음 · 계정당 1회" },
     { id:"p_1223_15_jiwoo", ch:"insta", brand:"지우 jiw_oo.k (12/27)", detail:"인스타 15시", prize:"네이버페이 포인트 5,000원권 (5명)", note:"12/23 15시 응모 · 마감 12/27 · 발표 12/27 DM · 신규 팔로우+좋아요+댓글(@newheekim 이벤트참여!) · 친구 태그 필수 · 팔로우 취소·비공개 제외" },
     { id:"p_1223_15_sparkplus", ch:"insta", brand:"스파크플러스 (12/30)", detail:"인스타 15시", prize:"네이버페이 2만원권 (10명)", note:"12/23 15시 응모 · 마감 12/27 · 발표 12/30 고정댓글+개별 DM · 신규 팔로우+좋아요+댓글(10년 후 목표와 다짐) · 태그 조건 없음" },
@@ -1220,7 +1099,6 @@ const PENDING = [
     { id:"p_1225_14_gwang", ch:"pub", brand:"광명시 공공자전거(광명이) 이용실태·시민 만족도 조사 (2027-01-09)", detail:"공공 폼 14시", prize:"모바일 커피 쿠폰 (50명)", note:"12/25 14:44 즉시 응모 · 마감 12/31 23:30 · 발표 2027-01-09 · 네이버폼 비로그인 제출(2페이지·21문항) · 거주지 '광명시 외 지역'·이용 경험 '없음'" },
     { id:"p_1225_14_kbch", ch:"pub", brand:"한국바이오안전성정보센터(KBCH) 바이오세이프티 6호 퀴즈 (2027년 1월호)", detail:"공공 폼 14시", prize:"아메리카노 Tall (30명)", note:"12/25 14:45 즉시 응모 · 마감 2027-01-31 · 발표 2027년 1월호(2027년 2월 중) · 정답 ①생물다양성 ②카르타헤나의정서 · 이메일 입력(웹진 구독 자동 신청)" },
     { id:"p_1225_15_hy", ch:"insta", brand:"hy (1/4)", detail:"인스타 15시", prize:"네이버페이 포인트 5천원 (30명)", note:"12/25 15시 응모 · 마감 12/25 · 발표 1/4 개별 DM+댓글+프로필 링크 · 기존 팔로잉+좋아요+댓글('메리 쿠리스마스' 문구) · 태그 조건 없음" },
-    { id:"p_1225_15_ayoun", ch:"insta", brand:"에이윤마켓 (개별 DM)", detail:"인스타 15시", prize:"캐시미어 목도리 5만원 상당 (3명·블랙/모카/아이보리)", def:"miss", note:"12/25 15시 응모 · 마감 12/25 · 발표 개별 DM · 신규 팔로우+좋아요+댓글('참여 완료' 문구) · 태그 조건 없음 · **12-26 11시 확인: 당첨자 발표 게시물(DhYHottzFBJ, 12/26 00:46)에 4명(kimvidia._·solfficial_·nukim0227·ddam.byungki)만 공개 — @woobro2025 없음 + 인박스·메시지 요청·숨겨진 요청 DM 미수신 → 미당첨 확정**" },
     { id:"p_1225_15_brother", ch:"insta", brand:"브라더 (1/7)", detail:"인스타 15시", prize:"네이버페이 포인트 5,000원 (10명)", note:"12/25 15시 응모 · 마감 12/31 · 발표 2027-01-07 개별 DM · 신규 팔로우+좋아요+댓글(2026년의 나를 표현하는 한 단어 '버팀'+이유) · 1인 1회" },
     { id:"p_1225_15_philips", ch:"insta", brand:"필립스워터 (1/8)", detail:"인스타 15시", prize:"파워드 Plus 3L (1명)·파워드 Plus Max 4.8L (1명)", note:"12/25 15시 응모 · 마감 2027-01-04 · 발표 2027-01-08 · 신규 팔로우+좋아요+댓글(5인 가구·Plus Max 4.8L·선택 이유) · 스토리 공유 미수행 · 대체 투입" },
     { id:"p_1225_15_yongja", ch:"insta", brand:"용자라이브 (1/1)", detail:"인스타 15시", prize:"삼성 무빙스타일 M5 32인치 스마트모니터+이동식 스탠드 (1명)", note:"12/25 15시 응모 · 마감 12/31 · 발표 2027-01-01 20시 스토리+개별 DM · 신규 팔로우+좋아요+댓글('참여완료') · 친구 3명 태그(+3장) · 라이브 인증 미수행" },
@@ -1315,65 +1193,23 @@ const PENDING = [
 ];
 
 const PUBLIC_APPS = [
-  { id:"pub1", brand:"부천문화재단", title:"2026 홍보 채널 만족도 조사", prize:"치킨 10명 · 커피 45명", date:"12-02 응모", announce:"12-11 개별발송", status:"done" },
   { id:"pub2", brand:"행정안전부 착한가격업소", title:"이용자 만족도 설문조사", prize:"편의점 5천원 100명 · 아이스크림 1만", date:"12-02 응모", announce:"12월 중 공지", status:"done" },
-  { id:"pub3", brand:"국립현대미술관 뮤클리", title:"뮤클리 2026 하반기 설문조사", prize:"아티제 10,000원권 63명", date:"12-02 확인", announce:"12-14 발표", status:"dup" },
   { id:"pub4", brand:"보건복지부 중앙응급의료센터", title:"SNS 이용 및 만족도 조사", prize:"네페 1만 5명 · 메가커피 30명", date:"12-01 응모", announce:"개별 안내", status:"done" },
   { id:"pub5", brand:"한국원자력통제기술원(KINAC)", title:"뉴스레터 서비스 만족도 조사", prize:"BHC 3만 · 교보 2만 · 네페 1만", date:"12-01 확인", announce:"마감 12-18", status:"dup" },
-  { id:"pub6", brand:"대한민국 정부 〈모두의 카드〉", title:"정책 홍보 캠페인 설문조사", prize:"백화점 3만 · 치킨 · 커피", date:"12-01 확인", announce:"12-18 발표", status:"dup" },
-  { id:"pub7", brand:"한국콘텐츠진흥원", title:"핫딜헌터 비로그인 이벤트", prize:"배달의민족 10,000원권", date:"12-01 응모", announce:"12-03 발표 · 미당첨(9229 없음)", status:"done" },
-  { id:"pub8", brand:"한국관광공사 DMZ", title:"핫딜헌터 비로그인 설문", prize:"올리브영 10,000원권", date:"12-01 응모", announce:"12-03 발표 · 문자 개별 발송", status:"done" },
-  { id:"pub9", brand:"세종특별자치시교육청", title:"만족도 조사 이벤트", prize:"신세계상품권 50,000원 등", date:"12-01 응모", announce:"12-09 발표", status:"done" },
-  { id:"pub10", brand:"부산 영도구", title:"2026 SNS 만족도 설문 + 인스타 댓글", prize:"배민 2만(20명) · 네페 3만(2명)", date:"11-30 응모", announce:"12-04 발표", status:"done" },
-  { id:"pub11", brand:"한복진흥센터", title:"2026 SNS 만족도 조사", prize:"올리브영 20,000원권 25명", date:"11-30 응모", announce:"12-07 발표일 · @hackr.official 12/1 이후 게시 없음 → 발표 전(개별 DM·카카오채널 대기)", status:"done" },
-  { id:"pub12", brand:"서산시", title:"2026 SNS 채널 만족도 설문조사", prize:"네이버페이 10,000원 100명", date:"11-30 응모", announce:"12-11 발표", status:"done" },
   { id:"pub13", brand:"서울 중랑구", title:"2026 중랑구 10대 뉴스 투표", prize:"서울사랑상품권 1만 200명", date:"11-30 확인", announce:"12월 중", status:"dup" },
   { id:"pub14", brand:"고양특례시", title:"시정소식지 〈고양소식〉 만족도 조사", prize:"모바일 상품권 20,000원 125명", date:"11-27 응모", announce:"미고지", status:"done" },
-  { id:"pub15", brand:"속초시", title:"2026 속초시 10대뉴스 투표", prize:"편의점 기프티콘 30,000원 100명", date:"11-27 확인", announce:"12-03 발표 예정 · 13:50 공식 SNS 미게시", status:"dup" },
-  { id:"pub16", brand:"국립해양측위정보원", title:"기관 인지도 및 홍보 설문조사", prize:"모바일 상품권 10,000원 10명", date:"11-27 확인", announce:"12-07 발표일 · 블로그 12-02 최신·공개 명단 없음 → 발표 전(12월 중 개별 문자 발송)", status:"dup" },
-  { id:"pub17", brand:"경기도", title:"경기도뉴스포털 만족도 조사", prize:"네이버페이 5,000원 400명", date:"11-26 확인", announce:"12-18 발표", status:"dup" },
   { id:"pub18", brand:"국가데이터처(KOSIS)", title:"11월 통계찾기 퀴즈 (100점)", prize:"모바일상품권 10,000원 150명", date:"11-25 응모", announce:"12-27 이내", status:"done" },
-  { id:"pub19", brand:"제주관광공사(VISIT JEJU)", title:"2026 SNS 만족도 조사", prize:"신세계 5만 10명 · 컴포즈 140명", date:"11-25 응모", announce:"12-08 발표", status:"done" },
-  { id:"pub20", brand:"인천문화재단", title:"뉴스레터 〈파도파도〉 만족도 조사", prize:"신세계 10만 · CGV 3만 · 스벅", date:"11-25 응모", announce:"12-08 발표", status:"done" },
   { id:"pub21", brand:"전통시장육성재단", title:"2026 청년상인 홍보 설문조사", prize:"온누리상품권 10만 5명 · 커피", date:"11-25 응모", announce:"12-21 발송", status:"done" },
   { id:"pub22", brand:"보건복지부", title:"복지급여 신청주의 개선 공모전", prize:"3만 원 상당 상품권 약 100명", date:"11-25 응모", announce:"미고지", status:"done" },
-  { id:"pub23", brand:"국민건강보험공단", title:"건강모아 서비스 만족도 조사", prize:"GS25 10,000원권 250명", date:"11-23 응모", announce:"12-07 발표 · 공단 공지(12-04) 250명 명단에 9229 없음 → 미당첨", status:"done" },
-  { id:"pub24", brand:"한국건강가정진흥원", title:"다누리포털 만족도 조사", prize:"백화점 10만 · 치킨 2만 · 편의점", date:"11-22 응모", announce:"11-27 발표", status:"done" },
-  { id:"pub25", brand:"한국에너지정보문화재단", title:"E2U 홍보캠페인 퀴즈+만족도", prize:"맥북 네오 · 에어팟 프로3", date:"11-21 응모", announce:"12-18 발표", status:"done" },
-  { id:"pub26", brand:"경기관광공사", title:"경기관광플랫폼 만족도 조사", prize:"여기어때 5만 50명 · 커피", date:"11-21 응모", announce:"12-09 발표", status:"done" },
-  { id:"pub27", brand:"국토안전관리원", title:"2026 공공기관 인지도조사", prize:"네이버페이 5,000원 150명", date:"11-21 응모", announce:"12-18 발표", status:"done" },
-  { id:"pub28", brand:"JB주식회사", title:"가스안전 릴레이 보너스(6회차)", prize:"신세계상품권 50,000원 50명", date:"11-19 응모", announce:"12-07 발표 · @kgs_safety 50명 명단에 9229 없음 → 미당첨", status:"done" },
-  { id:"pub29", brand:"한국해양과학기술원(KIOST)", title:"2026 SNS채널 만족도 조사", prize:"올리브영 3만 10명 · 배민 5천 20명", date:"12-05 응모", announce:"12-08 발표", status:"done" },
   { id:"pub30", brand:"인천광역시 계양구", title:"관광 활성화 설문 이벤트 (퀴즈 6문항)", prize:"네페 1만 100명 · 투썸 200명", date:"12-05 응모", announce:"12-21 발표", status:"done" },
-  { id:"pub31", brand:"충청남도(충남관광)", title:"2026 SNS 만족도 조사", prize:"올리브영 1만원권 30명", date:"12-05 응모", announce:"12-11 발표", status:"done" },
-  { id:"pub32", brand:"부산관광공사(비짓부산)", title:"올 겨울, 나에게 필요한 부산처방은?", prize:"부산 온기 꾸러미 150명", date:"12-05 응모", announce:"2027-01-07 발표", status:"done" },
-  { id:"pub33", brand:"전남광주통합특별시 광산구", title:"2026 SNS 채널 만족도 조사", prize:"배달앱 1만원 쿠폰 100명", date:"12-05 응모", announce:"12-15 발표", status:"done" }
+  { id:"pub32", brand:"부산관광공사(비짓부산)", title:"올 겨울, 나에게 필요한 부산처방은?", prize:"부산 온기 꾸러미 150명", date:"12-05 응모", announce:"2027-01-07 발표", status:"done" }
 ];
 
 // 💡 추천·미응모 — 아직 응모하지 않은 추천 이벤트·공모전 (2026-12-09 15:40 갱신 · 빅맘 님 공공기관 6건 + 직접 접수 2건 추가)
 // cat: yt(유튜브) · insta(인스타) · pub(공공·설문) · contest(공모전)
+// 💡 추천·미응모 — 2026-12-28 정리: 마감일이 종료된 추천 16건은 archive/excluded_2026-12-28.json으로 이동(무손실) · 진행 중 1건 유지
 const RECOMMENDED = [
-  { id:"rec_yt_aussie", cat:"yt", brand:"호주청정우", title:"〈채고의 식탁 3 EP.1〉", prize:"와규 선물세트·올리브영 1만원 등", due:"2026-12-09", announce:"12/16", cond:"댓글 + 구글폼 제출", meta:"빅맘 님 12/5 08:56 공유 (미선택)", url:"https://www.youtube.com/watch?v=IP6c8S8lomY" },
-  { id:"rec_pub_yeonje", cat:"pub", brand:"부산광역시 연제구", title:"2026년 11월 〈분리배출 올바로 알기〉 퀴즈", prize:"문화상품권 (당첨 인원 미공지 · 매월 추첨)", due:"2026-12-09", announce:"", cond:"정답 ③번 '유색페트병도 투명페트병으로 배출한다'", meta:"빅맘 님 12/7 14:09 공유 · 평일 마감(봉자 님 직접 접수)", url:"https://form.naver.com/response/FK6PWxCVmrW" },
-  { id:"rec_pub_pocheon", cat:"pub", brand:"포천시", title:"2026 포천시 10대 뉴스 선정 및 시민 의견 수렴", prize:"CU 1만원 100명 + 캐릭터 키링 20명(150자 이상)", due:"2026-12-10", announce:"12/14", cond:"설문 + 자유의견 150자 이상 작성", meta:"빅맘 님 12/7 14:09 공유 · 평일 마감(봉자 님 직접 접수)", url:"https://form.naver.com/response/JeNoRB6NWod" },
-  // === 2026-12-08 빅맘 님 유튜브 9건 공유 → 8건 반영 (연구개발특구진흥재단 '인턴 Vlog'는 12-03 응모 #265와 중복이라 제외) ===
-  // === 2026-12-09 빅맘 님 유튜브 7건 공유 → 7건 모두 신규 반영 (기존 응모·추천과 중복 없음) ===
-  { id:"rec_yt_natv", cat:"yt", brand:"국회방송", title:"연말 감사 댓글 이벤트", prize:"에어팟5 5명 · BBQ 130명 · 스타벅스 150명", due:"2026-12-13", announce:"12/16", cond:"채널 게시물 댓글 + 구글폼 구독·댓글 인증샷 2장 제출 필수", meta:"빅맘 님 12/9 08:52 공유 · 공식 게시물 URL 보완(공개 출처 교차 확인)", url:"https://www.youtube.com/post/UgkxNaK4LEdycd2g2SWIfwe1lRNfR0rhhOup" },
-  { id:"rec_yt_yangju", cat:"yt", brand:"양주시", title:"회암사지 유네스코 등재 기원 이벤트", prize:"배스킨라빈스 2만원권 35명", due:"2026-12-13", announce:"12/14", cond:"영상 댓글", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=yrQEhfOH7sA" },
-  { id:"rec_yt_kyobo_rebecca", cat:"yt", brand:"교보문고", title:"뮤지컬 〈레베카〉 낭독 영상", prize:"뮤지컬 레베카 S석 10명", due:"2026-12-18", announce:"12/21", cond:"영상 댓글", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=MdpKv1Ubxq4" },
-  { id:"rec_yt_sori", cat:"yt", brand:"서울우리소리박물관", title:"민요프로젝트 V", prize:"치킨 세트 30명", due:"2026-12-18", announce:"", cond:"영상 댓글 (당첨자는 개별 답글로 발표)", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=UHgHqd-UVTU" },
-  { id:"rec_yt_culture_cost", cat:"yt", brand:"문화비 소득공제", title:"문화비 소득공제 이벤트", prize:"네이버페이 5,000원 100명", due:"2026-12-18", announce:"12/22", cond:"영상 댓글", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=zjDCpLwfqQA" },
-  { id:"rec_yt_pyeongchang", cat:"yt", brand:"평창군", title:"〈평창그린톡톡〉 6행시 이벤트", prize:"사과주스 세트 등 10명", due:"2026-12-20", announce:"12/25 추정", cond:"'평창그린톡톡' 6행시 댓글 · 마감 12/20 18시", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=4VVj2wBsNgk" },
-  { id:"rec_yt_seodaemun", cat:"yt", brand:"서대문구", title:"2027 서대문구 홍보대사 퀴즈", prize:"애플워치 시리즈12 1명 · 올리브영 30명 · 투썸 20명", due:"2026-12-21", announce:"12/23", cond:"정답 '전소미' 댓글 + 구글폼 제출 필수", meta:"빅맘 님 12/9 08:52 공유 · 미응모", url:"https://www.youtube.com/watch?v=oQboTqwNVqg" },
-  // === 2026-12-09 15:40 추가 — 빅맘 님 공유 공공기관 6건(네이버폼·구글폼) + 직접 접수만 남은 2건 ===
-  // (마감일·경품·조건은 공유 원문과 폼 화면에서 직접 확인 · 폼 ID로 대시보드 내 중복 없음 확인)
-  { id:"rec_pub_inje", cat:"pub", brand:"인제군", title:"〈SNS 겨울에 가고 싶은 인제 여행지 TOP3〉 이벤트", prize:"네이버페이 1만원권 146명", due:"2026-12-09", announce:"12/11", cond:"네이버폼 직접 접수 · 여행지 3곳(자작나무숲·곰배령·백담사) 선택 + 구독 SNS 닉네임(블로그·페북·인스타·유튜브 중 1개 이상, 미구독은 X)", meta:"빅맘 님 12/8 14:17 공유 · 폼 종료 12/10 00:00(오늘 밤)", url:"https://form.naver.com/response/GFA9sIwBrTp" },
-  { id:"rec_yt_busan_daily", cat:"yt", brand:"부산광역시(VISIT BUSAN)", title:"송경의 일일알바 — 이흥용과자점 쿠키세트", prize:"이흥용과자점 쿠키세트 15명", due:"2026-12-10", announce:"12/14", cond:"영상 댓글은 이미 완료('두실점') · 네이버폼만 미제출 — 폼이 네이버 로그인 필요(직접 접수)", meta:"빅맘 님 12/8 08:55 공유 · 영상 https://www.youtube.com/watch?v=jTAsahcntpk", url:"https://naver.me/5QsbBLeh" },
-  { id:"rec_pub_kape", cat:"pub", brand:"축산물품질평가원", title:"2026 홍보 만족도 조사 이벤트", prize:"투썸플레이스 5,000원권 40명", due:"2026-12-10", announce:"12/11", cond:"구글폼 설문(Q1~Q12, Q11은 박람회 참여 시에만) 제출", meta:"빅맘 님 12/9 14:14 공유 · 참여 12/1~12/10", url:"https://docs.google.com/forms/d/e/1FAIpQLScGpcvcNAPQ39ay2ciCGOhfX0al0kcPTYWb_tYW_TALra6yCA/viewform" },
-  { id:"rec_pub_jongno", cat:"pub", brand:"종로문화재단", title:"2026 홍보채널 만족도 조사", prize:"모바일 쿠폰 100명", due:"2026-12-10", announce:"12/15", cond:"네이버폼 직접 접수 · 18번 이메일 항목은 실제 필수(입력 시 뉴스레터 수신 동의)", meta:"빅맘 님 12/9 14:14 공유 · 마감 12/10 23:30 · 쿠폰 12/26 이후 일괄 발송", url:"https://form.naver.com/response/9fhzYxV8Bel" },
-  { id:"rec_pub_tongyeong", cat:"pub", brand:"통영시", title:"통영 명품 수산물 선정 설문조사", prize:"스타벅스 5,000원권 100명", due:"2026-12-11", announce:"12/23", cond:"네이버폼 직접 접수(10문항) · 대표 수산물 3개(우럭·참돔·가리비) 선택", meta:"빅맘 님 12/8 14:17 공유 · 마감 12/11 09:00", url:"https://form.naver.com/response/JNGZ0eABOxH" },
-  { id:"rec_pub_gangbuk", cat:"pub", brand:"서울 강북구", title:"2026년 강북구 캐릭터 선호도 조사", prize:"모바일 상품권 1만원권 150명", due:"2026-12-11", announce:"12/16", cond:"네이버폼 직접 접수 · 하로(수리부엉이) 선택 + 이유·활용 아이디어 작성(강북구 유튜브 구독 확인)", meta:"빅맘 님 12/8 14:17 공유 · 마감 12/11 23:30", url:"https://form.naver.com/response/EJiIF4QygiX" },
-  { id:"rec_insta_ttareung", cat:"insta", brand:"서울 따릉이", title:"산타 해치의 크리스마스 선물 배달 이벤트", prize:"파리바게뜨 1만원권 20명", due:"2026-12-31", announce:"", cond:"댓글은 완료(정답 3번 브레이크) · 블로그 이웃 추가만 미이행 — 네이버 로그인 후 직접", meta:"빅맘 님 12/8 20:25 공유 · 게시물에 마감일 없음('12월 중' → 정렬용 임시일 12/31)", url:"https://www.instagram.com/p/DggXeTECd9g/" },
+  { id:"rec_insta_ttareung", cat:"insta", brand:"서울 따릉이", title:"산타 해치의 크리스마스 선물 배달 이벤트", prize:"파리바게뜨 1만원권 20명", due:"2026-12-31", announce:"", cond:"댓글은 완료(정답 3번 브레이크) · 블로그 이웃 추가만 미이행 — 네이버 로그인 후 직접", meta:"빅맘 님 12/8 20:25 공유 · 게시물에 마감일 없음('12월 중' → 정렬용 임시일 12/31)", url:"https://www.instagram.com/p/DggXeTECd9g/" }
 ];
 
 const WIN_STATES = [
@@ -1562,7 +1398,8 @@ function renderWins() {
 }
 function renderPending() {
   const box = document.getElementById("pending-list");
-  const groups = PENDING.map(g => ({ ...g, items: g.items.filter(it => !isDeleted("pend", it.id)) }));
+  // 2026-12-28: 미당첨(miss) 상태로 바뀐 항목은 발표대기 목록·숫자에서 제외(당첨 기록·아카이브는 보존)
+  const groups = PENDING.map(g => ({ ...g, items: g.items.filter(it => !isDeleted("pend", it.id) && getPendState(it) !== "miss") }));
   box.innerHTML = groups.map(grp => {
     const items = grp.items.filter(it => curPFilter === "all" || it.ch === curPFilter);
     if (!items.length) return "";
