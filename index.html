@@ -613,7 +613,7 @@
         <button class="chip" data-pfilter="insta">📸 인스타</button>
       </div>
     </div>
-    <p class="hint">배지를 탭하면 <strong>대기 중 → 당첨 🎉 → 미당첨</strong> 순으로 상태가 저장돼요. · 🧹 2026-12-28 기준 <strong>발표기한 종료 또는 미확인·응모 후 2주(14일) 경과 자동 제외</strong> · 당첨·미래 발표일 항목은 유지 (제외분은 archive/excluded_2026-12-28.json · archive/excluded_2026-12-28_round2.json에 보관)</p>
+    <p class="hint">배지를 탭하면 <strong>대기 중 → 당첨 🎉 → 미당첨</strong> 순으로 상태가 저장돼요. · 🧹 2026-12-28 기준 <strong>당첨·미당첨·발표기한 종료·미확인(응모 후 2주 경과) 자동 제외 · 최신 발표순</strong> 표시 · 장기 미래 발표일 항목은 유지 (제외분은 archive/excluded_2026-12-28.json · archive/excluded_2026-12-28_round2.json에 보관)</p>
     <div id="pending-list"></div>
     <div id="pending-deleted"></div>
   </section>
@@ -794,15 +794,8 @@ const EXTRA_REQUESTS = [
 ];
 
 // 📦 2026-12-28 1차 정리: 미당첨(def:"miss") 86건 + 발표일 7일 이상 경과(<2026-12-21) 18건 → archive/excluded_2026-12-28.json
-// 🧹 2026-12-28 2차 정리(봉자 님 지시): 발표기한 종료(발표일 < 2026-12-28) 92건 + 발표 미확인·응모 후 2주(14일) 경과(응모일 <= 2026-12-14) 36건 → archive/excluded_2026-12-28_round2.json (무손실 보관 · 당첨·미래 발표일 유지)
+// 🧹 2026-12-28 2차 정리(봉자 님 지시): 발표기한 종료(발표일 < 2026-12-28) 92건 + 발표 미확인·응모 후 2주(14일) 경과(응모일 <= 2026-12-14) 36건 + 이미 당첨(already_won) 4건 → archive/excluded_2026-12-28_round2.json (무손실 보관 · 미래 발표일 유지 · 발표일 가까운 순 정렬)
 const PENDING = [
-  { date:"2026-12-03 (목) · 발표 점검 결과", today:false, items:[
-    { id:"p_lotte", ch:"insta", brand:"롯데웰푸드 | 푸드채널", detail:"인스타 DM", prize:"파스퇴르 그릭 3EA", def:"win", note:"16:20경 당첨 DM 수신 · 배송정보 12/10(목) 자정까지 구글폼 제출 (forms.gle/ZDxjWSjjRd7Jr6sz8)" },
-    { id:"p_pure", ch:"insta", brand:"퓨어 (@pure_official_kr)", detail:"인스타 개별 DM", prize:"퓨어 핸드솝 코튼향 500mL", def:"win", note:"10:00경 당첨 DM 수신 · 배송정보 12/6(일)까지 제출 (forms.gle/xqTJeNbjZ8m2XKWo6)" }
-  ]},
-  { date:"2026-12-04 (금) 발표 점검 결과", today:false, items:[
-    { id:"p_bok", ch:"insta", brand:"한국은행 (@thebankofkorea)", detail:"인스타 DM (12/2 08시 응모)", prize:"2027 캘린더 세트 (100명)", def:"win", note:"12-08 10:30경 당첨 DM 수신 · 2027 캘린더 세트(벽걸이+탁상) · 배송폼 입력 완료(수령 대기) — 당첨 내역에 반영" }
-  ]},
   { date:"2026-12-14 (월) ~ 12-31 (목)", items:[
     { id:"p_1216_baduk", ch:"insta", brand:"바둑TV (12월 마지막 주)", detail:"인스타 15시", prize:"신세계상품권 5만원권 4명·네이버페이 2만원권 10명·스타벅스 1만원권 20명", note:"12/16 15시 응모 · 마감 12/19 · 발표 12월 마지막 주 개별 DM" },
     { id:"p_1216_imegg", ch:"insta", brand:"아이엠에그 (12/31)", detail:"인스타 15시", prize:"현대백화점·배민·올리브영 5만원권 택1 5명 + 액란키트 25명", note:"12/16 15시 응모 · 마감 12/21 · 발표 12/31 개별 DM" },
@@ -857,7 +850,6 @@ const PENDING = [
     { id:"p_1222_10_yt_moef", ch:"yt", brand:"재정경제부 (12/28)", detail:"유튜브 댓글+구글폼(마감)", prize:"생활용품 모바일 금액권 1만원 (30명)", note:"12/22 10:52 구독·좋아요·댓글 응모 · 마감 12/22 · 발표 12/28 커뮤니티 · 구글폼은 응답 마감(미제출)" },
     { id:"p_1222_10_yt_jobplus", ch:"yt", brand:"잡플러스TV (12/29)", detail:"유튜브 댓글+네이버폼", prize:"배달의민족 모바일 기프티콘 1만원권 (10명)", note:"12/22 10:54 구독·좋아요·댓글 응모 · 마감 12/22 · 발표 12/29 · 네이버폼 로그인 필요(봉자 님 직접 https://naver.me/G1pYQ8mI)" },
     { id:"p_1222_11_hanwha", ch:"insta", brand:"한화자산운용 (12/28)", detail:"인스타 11시", prize:"투썸플레이스 아메리카노 R (10명)", note:"12/22 11시 응모 · 마감 12/22 · 발표 12/28 개별 안내 · 기존 팔로잉+좋아요+댓글(월배당 ETF 계좌별 세금·세제 혜택 투자 고민) · 태그 조건 없음" },
-    { id:"p_1222_11_seoni", ch:"insta", brand:"서니툰 (12/23)", detail:"인스타 11시", prize:"후드티(XL) (1명)·부적 키링 4종 각 2명 (8명)·머그컵 (2명)", def:"win", note:"12/22 11시 응모 · 마감 12/22 · 발표 12/23 개별 DM · 신규 팔로우+좋아요+댓글(성공부적) · 태그 조건 없음 · DM 3일 내 미회신 시 재추첨 · **12/23 13:31 당첨 DM 수신(성공부적 키링) · 배송정보 DM 회신 완료(수령 대기) → 당첨 내역(WINS b0-34) 반영**" },
     { id:"p_1222_14_nps", ch:"pub", brand:"국민연금공단 (12/31)", detail:"공공 폼 14시", prize:"커피 기프티콘 (15명)", note:"12/22 14:53 즉시 응모 · 마감 12/25 23:30 · 발표 12/31 17:00 · 정답 '치매안심 재산관리서비스' · 구독 여부 미구 · 네이버폼 비로그인 제출" },
     { id:"p_1222_14_fira", ch:"pub", brand:"한국수산자원공단(FIRA) (미고지)", detail:"공공 폼 14시", prize:"커피 쿠폰 (30명)", note:"12/22 14:56 즉시 응모 · 마감 12/27 · 발표 미고지 · 68문항 분기형(비구독 경로) · 구글폼 제출" },
     { id:"p_1222_14_visitgw", ch:"pub", brand:"강원특별자치도 비짓강원 (12/30)", detail:"공공 폼 14시", prize:"투썸플레이스 아메리카노 (20명)", note:"12/22 14:59 즉시 응모 · 마감 12/27 · 발표 12/30 · 9페이지 · 강원 방문·채널 이벤트 경유·강릉·속초" },
@@ -1120,10 +1112,11 @@ function getPendState(it) { return localStorage.getItem("pending_status_" + it.i
 
 /* ============================================================
    🧹 발표대기 자동 제외 (2026-12-28 봉자 님 지시 · 2주 기준)
-   - 당첨(win) 항목은 유지.
-   - 구체적 발표일이 있고 오늘(KST)보다 과거면 자동 제외(발표기한 종료).
+   - 당첨(win)·미당첨(miss) 항목은 renderPending에서 제외(당첨 탭 WINS는 별도 보존).
+   - 구체적 발표일이 있고 오늘보다 과거면 자동 제외(발표기한 종료).
    - 발표일이 없거나 미확인(개별 DM·미공지·추후 공지·월/주 단위)이면
-     응모일로부터 14일(2주) 이상 경과한 건을 자동 제외(당첨 미확인).
+     응모일로부터 14일(2주) 이상 경과한 건을 자동 제외.
+   - 표시 순서: 발표일 확정 항목은 가까운 날짜(오늘→12/29→…) 순, 미확인은 응모 최신순.
    ============================================================ */
 const PEND_AUTO_NO_ANN_DAYS = 14;
 function pendIsoFromMd(m, d) {
@@ -1334,10 +1327,29 @@ function renderWins() {
 }
 function renderPending() {
   const box = document.getElementById("pending-list");
-  // 2026-12-28: 미당첨(miss)·발표기한 종료·발표 미확인 2주 경과 항목은 발표대기 목록·숫자에서 자동 제외(당첨 기록·아카이브는 보존)
-  const groups = PENDING.map(g => ({ ...g, items: g.items.filter(it => !isDeleted("pend", it.id) && getPendState(it) !== "miss" && !isAutoExpiredPending(it, g.date)) }));
-  box.innerHTML = groups.map(grp => {
-    const items = grp.items.filter(it => curPFilter === "all" || it.ch === curPFilter);
+  // 2026-12-28 봉자 님 지시: 당첨(win)·미당첨(miss)·발표기한 종료·발표 미확인 2주 경과 항목은
+  // 발표대기 목록·숫자에서 자동 제외하고, 발표일이 가까운(최신) 순으로 정렬해 보여 준다.
+  const groups = PENDING.map(g => ({ ...g, items: g.items.filter(it => !isDeleted("pend", it.id) && getPendState(it) !== "miss" && getPendState(it) !== "win" && !isAutoExpiredPending(it, g.date)) }));
+  const total = groups.reduce((a, g) => a + g.items.length, 0);
+  // 정렬: ① 발표일 확정 항목은 오늘(12/28) → 12/29 → … → 먼 날짜 오름차순
+  //        ② 발표일 미확인 항목은 응모일 최신순으로 아래에 배치
+  const flat = [];
+  groups.forEach(grp => grp.items.forEach(it => flat.push({ it, ann: getPendAnnounceDate(it), app: getPendAppliedDate(it, grp.date) || "" })));
+  flat.sort((a, b) => {
+    if (a.ann && b.ann) return a.ann < b.ann ? -1 : a.ann > b.ann ? 1 : 0;
+    if (a.ann) return -1;
+    if (b.ann) return 1;
+    return b.app.localeCompare(a.app);
+  });
+  const buckets = [];
+  flat.forEach(row => {
+    const key = row.ann || "__unknown__";
+    let bk = buckets.find(b => b.key === key);
+    if (!bk) { bk = { key, iso: row.ann, rows: [] }; buckets.push(bk); }
+    bk.rows.push(row);
+  });
+  box.innerHTML = buckets.map(bk => {
+    const items = bk.rows.map(r => r.it).filter(it => curPFilter === "all" || it.ch === curPFilter);
     if (!items.length) return "";
     const cards = items.map(it => {
       const st = PEND_STATES.find(s => s.key === getPendState(it)) || PEND_STATES[0];
@@ -1356,12 +1368,13 @@ function renderPending() {
         ${it.note ? `<div class="item-foot"><span>${it.note}</span></div>` : ""}
       </div>`;
     }).join("");
+    const isToday = bk.iso && bk.iso === TODAY_ISO;
+    const header = bk.iso ? `${koDate(bk.iso)} 발표` : "발표일 미확인 · 응모 최신순";
     return `<div class="date-group">
-      <div class="date-header"><span>${grp.date}</span>${grp.today ? '<span class="today-tag">TODAY</span>' : ''}</div>
+      <div class="date-header"><span>${header}</span>${isToday ? '<span class="today-tag">TODAY</span>' : ''}</div>
       <div class="list-grid">${cards}</div>
     </div>`;
   }).join("") || `<div class="empty-msg">표시할 발표 대기 항목이 없어요.</div>`;
-  const total = groups.reduce((a, g) => a + g.items.length, 0);
   document.getElementById("kpi-pending").textContent = total + "건";
   const pendTab = document.querySelector('.tab-btn[data-tab="pending"]');
   if (pendTab) pendTab.textContent = "📅 발표대기 (" + total + ")";
@@ -1379,6 +1392,7 @@ function renderPending() {
     renderPending();
   }));
 }
+
 
 function renderPublic() {
   const box = document.getElementById("public-list");
