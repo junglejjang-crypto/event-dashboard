@@ -535,11 +535,6 @@
     <div id="week-list" class="week-list"></div>
   </section>
 
-  <div class="action-bar">
-    <a class="prompt-btn" href="prompt:지니·빅맘·피클지원봇 공유 시트와 최근 응모내역을 확인해서 이벤트 대시보드를 최신화해 줘.">🔄 응모현황 최신화 요청</a>
-    <a class="prompt-btn sec" href="prompt:오늘 발표 예정인 이벤트 당첨 결과를 확인해서 대시보드에 업데이트해 줘.">🔍 오늘 발표 확인</a>
-    <a class="prompt-btn sec" href="prompt:경품·당첨 배송폼 보드 열어줘.">🎁 배송폼 보드</a>
-  </div>
 
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="wins" id="tab-wins-btn">🏆 당첨</button>
@@ -583,9 +578,6 @@
 
   <!-- 1-2. 추가 응모 / 개인정보 필요 항목 -->
   <section id="tab-requests" class="hidden">
-    <div class="action-bar">
-      <a class="prompt-btn" href="prompt:이벤트 대시보드에서 내가 체크한 추가응모·개인정보 항목들을 진행해 줘.">✅ 체크한 항목 응모/제출 요청 (<span id="req-checked-cnt">0</span>건)</a>
-    </div>
     <p class="hint">자동 응모에서 보류된 항목이에요. 체크한 뒤 위 버튼을 누르면 기본 명의로 지니가 접수해 드립니다.</p>
     <div class="list-grid" id="requests-list"></div>
     <div id="req-deleted"></div>
@@ -593,9 +585,6 @@
 
   <!-- 1-3. 추천·미응모 (아직 응모하지 않은 추천 이벤트 선택 응모) -->
   <section id="tab-rec" class="hidden">
-    <div class="action-bar">
-      <a class="prompt-btn" href="prompt:이벤트 당첨·응모 대시보드 '추천·미응모' 탭에서 내가 선택한 항목들을 응모해 줘.">🚀 선택한 항목 지니에게 응모 요청 (<span id="rec-checked-cnt">0</span>건)</a>
-    </div>
     <p class="hint">아직 응모하지 않은 <strong>추천 이벤트·공모전</strong>입니다. 응모할 항목을 체크한 뒤 위 버튼을 누르면 지니에게 그대로 요청이 전달돼요. 체크 상태는 미니앱에 저장됩니다. · 📌 2026-12-28 기준 <strong>마감일이 지난 추천 이벤트는 목록에서 제외</strong>했어요(아카이브 보관).</p>
     <div class="toolbar">
       <div class="chip-group" id="rec-filters">
@@ -708,6 +697,8 @@
 
 <script>
 const WINS = [
+  // === 2026-12-29 봉자 님 수협 이벤트 배달의민족 1만원권 당첨 (봉자 님 직접 알림 · 12/29 14:57 '수협 이벤트 당첨 배민1만원' · 세부 이벤트명 미기재 · 기존 Sh수협보험 올리브영 1만원 빅맘 님 m15와 별개) ===
+  { id:"b0-37", owner:"b", brand:"수협", event:"수협 이벤트 당첨 (12/29 봉자 님 확인 · 세부 이벤트명 미기재)", date:"2026-12-29", prize:"배달의민족 1만원권", val:10000, def:"wait", ch:"other" },
   // === 2026-12-26 빅맘 님 에이윤마켓(@ayoun_market) 오픈 기념 캐시미어 목도리 50,000원 상당 당첨 (12/25 15시 인스타 응모 · 12/26 00:46 개별 DM · 빅맘 님 계정 @nukim0227 · 12/28 주최 측 발송 안내 답장 도착) ===
   { id:"m23", owner:"m", brand:"에이윤마켓 (@ayoun_market)", event:"에이윤마켓 오픈 기념 목도리 이벤트 (12/25 15시 인스타 응모 · 12/26 00:46 개별 DM 당첨 · 빅맘 님 @nukim0227)", date:"2026-12-26", prize:"캐시미어 목도리 (50,000원 상당 · 블랙/모카/아이보리 택1) · 12/26 00:46 당첨 DM 수신 · 12/28 주최 측 발송 안내 답장 도착(첨부 DM 1건 미열람) · 수령 대기 (@nukim0227 계정)", val:50000, def:"wait", ch:"insta" },
   // === 2026-12-24 봉자 님 하기스 아기홀로집에(BABY ALONE) 이벤트 CGV 영화 예매권 2매 당첨 (봉자 님 직접 알림 · CGV 2D 영화관람권 1매 13,000원 × 2매 = 26,000원) ===
@@ -1920,6 +1911,7 @@ function openPendingDetail(state) {
 
 // 당첨 카드 보강 정보(근거·링크)
 const WIN_EXTRA = {
+  "b0-37": { memo: "2026-12-29 봉자 님 직접 전달('수협 이벤트 당첨 배민1만원') · 기존 Sh수협보험 올리브영 1만원(빅맘 님 m15)과는 별개" },
   "m23": { url: "https://www.instagram.com/p/Dg--kVKTMcj/", memo: "12/26 00:46 에이윤마켓(@ayoun_market) 인스타그램 개별 DM 당첨 · 빅맘 님 계정 @nukim0227 · 12/25 15시 회차 응모분(댓글 '참여 완료') · 경품: 캐시미어 목도리 50,000원 상당(블랙/모카/아이보리 택1) · 12/26 11시 확인: 당첨자 발표 게시물 DhYHottzFBJ(12/26 00:46)에 당첨자 4명 @kimvidia._·@solfficial_·@nukim0227·@ddam.byungki 공개, 캡션에 '당첨자분들께는 개별 DM을 드릴 예정' · DM 본문·원본 게시물·발표 게시물에 회신 기한 표기 없음 · 에이윤마켓 활성 스토리 없음 → 기한 미확인 · 빅맘 님이 직접 DM 회신 예정(수령 미완료) · 12/28 11:49 빅맘 님 비서 공유: 주최 측 발송 안내 답장 도착 확인(첨부 DM 1건 미열람 유지) · 수령 대기" },
   "m21": { url: "https://forms.gle/hPGgr5fFMUcReN6A8", memo: "12/18 20:06 빅맘 님 비서 공유 — 사이좋은 디지털 세상 「우리가 지켜야 할 디지털·AI 시민성 초성 퀴즈 이벤트」 교촌치킨 허니한마리 세트(30명 추첨) · 12/5 인스타 응모분 · 수령 구글폼 링크 공유 · 제출 기한 12/20(일) 경과·제출 여부 미확인 · 가액 미확정" },
   "m20": { url: "https://www.instagram.com/p/DgEGKL2Hcou", memo: "12/16 14:57 빅맘 님 비서 공유 — 2·28민주운동기념사업회 「이모지 퀴즈 EVENT」 GS25 모바일 상품권 3천원권(35명 추첨 · 12/13 마감 · 12/16 발표) · 빅맘 님 당첨 폼 입력 완료 · 11/24 20시 인스타 응모분" },
